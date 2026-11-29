@@ -34,6 +34,7 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
 @media(min-width:880px){.portals{grid-template-columns:1fr 1fr}.pcard h3{font-size:1.45em}.pcard.lone{grid-column:1/-1}}
 
 /* Neu-Schild (am jeweils neuesten Portal): sanftes Schaukeln und Vor/Zurück */
+.flg{display:inline-block;width:1.45em;height:.97em;vertical-align:-.12em;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .newb{position:absolute;top:1%;right:-1%;z-index:4;width:25%;min-width:84px;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 5px 6px #0007);transform:rotate(-7deg);animation:neuw 5.5s ease-in-out infinite}
 .newb svg{display:block;width:100%;height:100%}
 @keyframes neuw{0%,100%{transform:rotate(-7deg) scale(.95)}30%{transform:rotate(-1deg) scale(1.05)}55%{transform:rotate(6deg) scale(1.1)}80%{transform:rotate(-3deg) scale(1)}}
@@ -148,6 +149,7 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
 .warp.gr{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0c4a22,#02140a 75%)!important}
 .warp.sp{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0f8f7e,#022b27 75%)!important}
 .warp.st{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0b7f8a,#032a31 75%)!important}
+.warp.by{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#74bdee,#2f7fc4 78%)!important}
 .warp.dt{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#a8713a,#2b170a 78%)!important}
 .warp.bu{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffd166,#ffb703 78%)!important}
 .warp.at{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#b8307a,#1d0b45 75%)!important}
@@ -224,9 +226,15 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
  </div>
 
  <div class="portals">
+ <a class="pcard" id="c-bayern" href="#klasse" aria-label="Heimat Bayern: Karte, Gemeinde und Demokratie. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="bayern" aria-hidden="true"></canvas><span class="badge" id="b-bayern" aria-hidden="true"><small>Klasse</small><b></b></span><span class="newb" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,0.0 58.5,13.0 71.7,5.0 73.7,20.3 89.1,18.8 84.2,33.5 98.7,38.9 88.0,50.0 98.7,61.1 84.2,66.5 89.1,81.2 73.7,79.7 71.7,95.0 58.5,87.0 50.0,100.0 41.5,87.0 28.3,95.0 26.3,79.7 10.9,81.2 15.8,66.5 1.3,61.1 12.0,50.0 1.3,38.9 15.8,33.5 10.9,18.8 26.3,20.3 28.3,5.0 41.5,13.0" fill="#d8283b" stroke="#7a0f1d" stroke-width="3" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Baloo 2,Fredoka,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="29" fill="#fff" stroke="#7a0f1d" stroke-width="1.2" paint-order="stroke">NEU</text></svg></span></div>
+  <h3><span class="sr">Neu: </span><svg class="flg" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#fff"/><path transform="rotate(-45 15 10)" d="M-17.5 -24L-15 -20L-17.5 -16L-20 -20ZM-12.5 -24L-10 -20L-12.5 -16L-15 -20ZM-7.5 -24L-5 -20L-7.5 -16L-10 -20ZM-2.5 -24L0 -20L-2.5 -16L-5 -20ZM2.5 -24L5 -20L2.5 -16L0 -20ZM7.5 -24L10 -20L7.5 -16L5 -20ZM12.5 -24L15 -20L12.5 -16L10 -20ZM17.5 -24L20 -20L17.5 -16L15 -20ZM22.5 -24L25 -20L22.5 -16L20 -20ZM27.5 -24L30 -20L27.5 -16L25 -20ZM32.5 -24L35 -20L32.5 -16L30 -20ZM37.5 -24L40 -20L37.5 -16L35 -20ZM42.5 -24L45 -20L42.5 -16L40 -20ZM-17.5 -16L-15 -12L-17.5 -8L-20 -12ZM-12.5 -16L-10 -12L-12.5 -8L-15 -12ZM-7.5 -16L-5 -12L-7.5 -8L-10 -12ZM-2.5 -16L0 -12L-2.5 -8L-5 -12ZM2.5 -16L5 -12L2.5 -8L0 -12ZM7.5 -16L10 -12L7.5 -8L5 -12ZM12.5 -16L15 -12L12.5 -8L10 -12ZM17.5 -16L20 -12L17.5 -8L15 -12ZM22.5 -16L25 -12L22.5 -8L20 -12ZM27.5 -16L30 -12L27.5 -8L25 -12ZM32.5 -16L35 -12L32.5 -8L30 -12ZM37.5 -16L40 -12L37.5 -8L35 -12ZM42.5 -16L45 -12L42.5 -8L40 -12ZM-17.5 -8L-15 -4L-17.5 0L-20 -4ZM-12.5 -8L-10 -4L-12.5 0L-15 -4ZM-7.5 -8L-5 -4L-7.5 0L-10 -4ZM-2.5 -8L0 -4L-2.5 0L-5 -4ZM2.5 -8L5 -4L2.5 0L0 -4ZM7.5 -8L10 -4L7.5 0L5 -4ZM12.5 -8L15 -4L12.5 0L10 -4ZM17.5 -8L20 -4L17.5 0L15 -4ZM22.5 -8L25 -4L22.5 0L20 -4ZM27.5 -8L30 -4L27.5 0L25 -4ZM32.5 -8L35 -4L32.5 0L30 -4ZM37.5 -8L40 -4L37.5 0L35 -4ZM42.5 -8L45 -4L42.5 0L40 -4ZM-17.5 0L-15 4L-17.5 8L-20 4ZM-12.5 0L-10 4L-12.5 8L-15 4ZM-7.5 0L-5 4L-7.5 8L-10 4ZM-2.5 0L0 4L-2.5 8L-5 4ZM2.5 0L5 4L2.5 8L0 4ZM7.5 0L10 4L7.5 8L5 4ZM12.5 0L15 4L12.5 8L10 4ZM17.5 0L20 4L17.5 8L15 4ZM22.5 0L25 4L22.5 8L20 4ZM27.5 0L30 4L27.5 8L25 4ZM32.5 0L35 4L32.5 8L30 4ZM37.5 0L40 4L37.5 8L35 4ZM42.5 0L45 4L42.5 8L40 4ZM-17.5 8L-15 12L-17.5 16L-20 12ZM-12.5 8L-10 12L-12.5 16L-15 12ZM-7.5 8L-5 12L-7.5 16L-10 12ZM-2.5 8L0 12L-2.5 16L-5 12ZM2.5 8L5 12L2.5 16L0 12ZM7.5 8L10 12L7.5 16L5 12ZM12.5 8L15 12L12.5 16L10 12ZM17.5 8L20 12L17.5 16L15 12ZM22.5 8L25 12L22.5 16L20 12ZM27.5 8L30 12L27.5 16L25 12ZM32.5 8L35 12L32.5 16L30 12ZM37.5 8L40 12L37.5 16L35 12ZM42.5 8L45 12L42.5 16L40 12ZM-17.5 16L-15 20L-17.5 24L-20 20ZM-12.5 16L-10 20L-12.5 24L-15 20ZM-7.5 16L-5 20L-7.5 24L-10 20ZM-2.5 16L0 20L-2.5 24L-5 20ZM2.5 16L5 20L2.5 24L0 20ZM7.5 16L10 20L7.5 24L5 20ZM12.5 16L15 20L12.5 24L10 20ZM17.5 16L20 20L17.5 24L15 20ZM22.5 16L25 20L22.5 24L20 20ZM27.5 16L30 20L27.5 24L25 20ZM32.5 16L35 20L32.5 24L30 20ZM37.5 16L40 20L37.5 24L35 20ZM42.5 16L45 20L42.5 24L40 20ZM-17.5 24L-15 28L-17.5 32L-20 28ZM-12.5 24L-10 28L-12.5 32L-15 28ZM-7.5 24L-5 28L-7.5 32L-10 28ZM-2.5 24L0 28L-2.5 32L-5 28ZM2.5 24L5 28L2.5 32L0 28ZM7.5 24L10 28L7.5 32L5 28ZM12.5 24L15 28L12.5 32L10 28ZM17.5 24L20 28L17.5 32L15 28ZM22.5 24L25 28L22.5 32L20 28ZM27.5 24L30 28L27.5 32L25 28ZM32.5 24L35 28L32.5 32L30 28ZM37.5 24L40 28L37.5 32L35 28ZM42.5 24L45 28L42.5 32L40 28ZM-17.5 32L-15 36L-17.5 40L-20 36ZM-12.5 32L-10 36L-12.5 40L-15 36ZM-7.5 32L-5 36L-7.5 40L-10 36ZM-2.5 32L0 36L-2.5 40L-5 36ZM2.5 32L5 36L2.5 40L0 36ZM7.5 32L10 36L7.5 40L5 36ZM12.5 32L15 36L12.5 40L10 36ZM17.5 32L20 36L17.5 40L15 36ZM22.5 32L25 36L22.5 40L20 36ZM27.5 32L30 36L27.5 40L25 36ZM32.5 32L35 36L32.5 40L30 36ZM37.5 32L40 36L37.5 40L35 36ZM42.5 32L45 36L42.5 40L40 36Z" fill="#0098D4"/><rect x=".5" y=".5" width="29" height="19" fill="none" stroke="#0a3d82" stroke-opacity=".4"/></svg> Heimat Bayern</h3>
+  <p class="sub" id="s-bayern">Karte, Gemeinde und Demokratie · zunächst Klasse 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
  <a class="pcard" id="c-detektiv" href="#klasse" aria-label="Wortdetektive: Rechtschreibung und Grammatik mit Strategien. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="detektiv" aria-hidden="true"></canvas><span class="badge" id="b-detektiv" aria-hidden="true"><small>Klasse</small><b></b></span><span class="newb" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,0.0 58.5,13.0 71.7,5.0 73.7,20.3 89.1,18.8 84.2,33.5 98.7,38.9 88.0,50.0 98.7,61.1 84.2,66.5 89.1,81.2 73.7,79.7 71.7,95.0 58.5,87.0 50.0,100.0 41.5,87.0 28.3,95.0 26.3,79.7 10.9,81.2 15.8,66.5 1.3,61.1 12.0,50.0 1.3,38.9 15.8,33.5 10.9,18.8 26.3,20.3 28.3,5.0 41.5,13.0" fill="#d8283b" stroke="#7a0f1d" stroke-width="3" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Baloo 2,Fredoka,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="29" fill="#fff" stroke="#7a0f1d" stroke-width="1.2" paint-order="stroke">NEU</text></svg></span></div>
-  <h3><span class="sr">Neu: </span>🔍 Wortdetektive</h3>
+  <div class="pt"><canvas data-scene="detektiv" aria-hidden="true"></canvas><span class="badge" id="b-detektiv" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🔍 Wortdetektive</h3>
   <p class="sub" id="s-detektiv">Rechtschreib-Strategien und Lernwörter · Klasse 1 bis 4</p>
   <span class="go">Los geht’s!</span>
  </a>
@@ -671,14 +679,16 @@ const rimBuchstaben=['#ffb703','#fff3c4','#2447d6'];
 
 function szeneDetektiv(g,c,R,t,hov,p){
  const hf=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)},sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
- /* Korkwand */
- let q=g.createRadialGradient(c-R*.35,c-R*.45,R*.1,c,c,R*1.35);q.addColorStop(0,'#d1a066');q.addColorStop(.6,'#b27a43');q.addColorStop(1,'#8a5a2e');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
- for(let i=0;i<170;i++){const x=c+(hf(i)*2-1)*R*1.3,y=c+(hf(i+500)*2-1)*R*1.3,s=R*(.008+hf(i+900)*.022);g.fillStyle=i%3?'rgba(96,58,24,.34)':'rgba(248,214,160,.30)';g.beginPath();g.ellipse(x,y,s*1.3,s,hf(i+77)*3,0,TAU);g.fill()}
+ /* Korkwand (einmal gemalt) */
+ {const cv=zwischen(p||{},'kork',g,R,(k,c0,R0)=>{let q=k.createRadialGradient(c0-R0*.35,c0-R0*.45,R0*.1,c0,c0,R0*1.35);q.addColorStop(0,'#d1a066');q.addColorStop(.6,'#b27a43');q.addColorStop(1,'#8a5a2e');k.fillStyle=q;k.fillRect(0,0,c0*2,c0*2);
+  for(let i=0;i<170;i++){const x=c0+(hf(i)*2-1)*R0*1.3,y=c0+(hf(i+500)*2-1)*R0*1.3,s=R0*(.008+hf(i+900)*.022);k.fillStyle=i%3?'rgba(96,58,24,.34)':'rgba(248,214,160,.30)';k.beginPath();k.ellipse(x,y,s*1.3,s,hf(i+77)*3,0,TAU);k.fill()}});
+  g.drawImage(cv,c-R*1.3,c-R*1.3,R*2.6,R*2.6)}
+ let q;
  /* warmes Licht der Schreibtischlampe */
  const fl=.92+.08*Math.sin(t*1.7)*Math.sin(t*.6);q=g.createRadialGradient(c-R*.55,c-R*.8,0,c-R*.55,c-R*.8,R*1.2);q.addColorStop(0,'rgba(255,226,160,'+(.42*fl).toFixed(2)+')');q.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
  const sw=(k,a)=>Math.sin(t*.8+k*1.9)*a*(1+hov*.5);
  const pin=(x,y,col)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.arc(c+x*R+R*.018,c+y*R+R*.03,R*.042,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.arc(c+x*R,c+y*R,R*.04,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.arc(c+x*R-R*.013,c+y*R-R*.014,R*.014,0,TAU);g.fill()};
- const paper=(x,y,w,h,rot,fill,fn)=>{g.save();g.translate(c+x*R,c+y*R);g.rotate(rot);g.shadowColor='rgba(40,20,0,.45)';g.shadowBlur=R*.07;g.shadowOffsetY=R*.035;g.fillStyle=fill;g.fillRect(-w*R/2,-h*R/2,w*R,h*R);g.shadowColor='transparent';fn&&fn();g.restore()};
+ const paper=(x,y,w,h,rot,fill,fn)=>{g.save();g.translate(c+x*R,c+y*R);g.rotate(rot);g.fillStyle='rgba(40,20,0,.32)';g.fillRect(-w*R/2+R*.01,-h*R/2+R*.04,w*R,h*R);g.fillStyle=fill;g.fillRect(-w*R/2,-h*R/2,w*R,h*R);fn&&fn();g.restore()};
  const txt=(s,x,y,size,col,al)=>{g.font='900 '+(size*R)+'px system-ui,-apple-system,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;if(al!=null)g.globalAlpha=al;g.fillText(s,x*R,y*R);g.globalAlpha=1};
  /* Zettel A: Hun-de (Verlängern) */
  const A={x:-.46,y:-.5,r:-.1+sw(1,.02)};
@@ -728,6 +738,28 @@ function szeneDetektiv(g,c,R,t,hov,p){
  q=g.createRadialGradient(c,c,R*.62,c,c,R*1.08);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(40,18,0,.38)');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
 }
 const rimDetektiv=['#c98b4b','#f6dcb0','#5a3412'];
+function szeneBayern(g,c,R,t,hov,p){
+ const BZ={"MF":[35,24,38.5,24,39.5,27,40.5,28.5,44.5,29,47.5,27,50,28,52,28,51.5,30,51,32,49,34.5,48,36.5,45,38,45.5,39.5,45.5,41.5,47,44,47.5,47,45,46.5,43,48.5,39.5,52,37,50,34,50,33,47.5,30,47,27,47,25,45,25,43,22.5,40,23,38,23,35.5,22,32,21.5,29.5,27,29,27.5,26,33,25],"NB":[83.5,43,88,47,89.5,49.5,94,51,96.5,54.5,95.5,59.5,94,62,89,60.5,88,64,78.5,71,77,68.5,73.5,67,72,67,71,65.5,68.5,65,67,67.5,65.5,68,63,65,60.5,65,59.5,62.5,57,60.5,53.5,58,54,54,54.5,52.5,54,50,52.5,48,55.5,48,58,48,59.5,48.5,62,50.5,62,54,64.5,52.5,67.5,52,68.5,48,70.5,45.5,73.5,44.5,77,43.5,81,43],"OB":[36.5,88,35,87,35.5,84.5,35.5,81,36,79,35.5,76,37,73.5,41,72,41.5,69.5,43.5,67.5,43.5,66,44,63,42.5,59.5,40,57,39.5,53.5,40.5,51,43,47.5,45,47,48,46,50.5,45.5,51.5,48.5,54,50,54.5,52.5,54,54.5,54,58.5,58,60,59,62.5,60.5,65,63.5,65.5,65.5,68,67.5,67.5,69.5,64.5,71.5,65.5,72,67,74.5,68,77.5,69.5,76.5,72.5,78,79,78.5,86.5,81,90,79.5,93.5,75.5,90,72.5,87.5,65,87.5,63.5,90,58.5,89.5,52,91,47.5,94,45,95,37.5,93,38.5,90.5],"OF":[42.5,6.5,43.5,9,45,6.5,45,2.5,48.5,1.5,49.5,4.5,55,5,59,4.5,61.5,7,62,10,64.5,14,61.5,17.5,57.5,18.5,56.5,20,56.5,22,53.5,23,51,25,50,28,47,28,44,29.5,41,27.5,39.5,26.5,37.5,24,33.5,24.5,31,24.5,29.5,23,31,21,32.5,21.5,34.5,19.5,35.5,16,37.5,13,35,11,37,9.5,34.5,6,40,7],"OP":[65,15.5,69.5,17.5,70,21.5,68,25.5,70.5,28.5,72.5,33,77.5,37.5,81,39.5,83,43,78,43,75,43.5,72,44.5,69.5,47,69,50,65.5,52,62.5,54.5,62,51.5,61.5,49.5,58,49,58,47.5,54.5,47,51,48,50.5,45.5,46.5,44,46.5,41.5,45,39.5,45,38,48,36.5,49,34.5,51,32,51.5,30,52,28,51.5,25.5,53,23,56,22,56.5,20.5,56.5,18,61.5,17.5],"SW":[32,46.5,34,49,35,50,37,51,39.5,53.5,40,56,41,59.5,42.5,61,45,64.5,43.5,67,42.5,69.5,40.5,71,37.5,72.5,36,75.5,36.5,77.5,35.5,80,35,83,34.5,87,35.5,88,38.5,89.5,37.5,92,29.5,90.5,28.5,96.5,25,99.5,24.5,96.5,22,95,18.5,92,15,91,13,90,15,89.5,20,87.5,21.5,87.5,21.5,84.5,22,82.5,21.5,79,23,74.5,21.5,70,19.5,66,22,63,26,62,26,59.5,25.5,56.5,28.5,57,29.5,55.5,29,53.5,29,51,28.5,48.5],"UF":[22.5,0.5,24.5,1,27.5,4,29,5.5,32,8,33,10.5,35.5,11.5,37,14,35,16.5,34,20,32,21.5,29,21,29.5,24,30,25,26.5,26.5,24,28.5,22,31,18.5,32.5,17.5,30,17,28,14.5,26,13,25.5,13,24,10.5,24.5,8,24,8,25.5,6,28,4,30,2,27,3,24,1.5,22,1,20,1.5,17.5,3,13.5,6,13,10.5,12.5,10.5,10,14,8.5,15,4.5,19.5,4]},COL={UF:'#f6dfae',OF:'#d3e8b8',OP:'#c4e1ee',NB:'#f2c8c8',OB:'#dccaf1',SW:'#f5eda8',MF:'#b9e6cd'},DX={UF:-1,OF:0,OP:1,NB:1,OB:.4,SW:-.8,MF:-.5},DY={UF:-.6,OF:-1,OP:-.4,NB:.3,OB:1,SW:.9,MF:-.1};
+ /* Rauten wie auf der Landesflagge (hoch gestreckt, um 45° gedreht), Ton in Ton – einmal gemalt */
+ {const cv=zwischen(p||{},'raute',g,R,(k,c0,R0)=>{const sx=R0*.14,sy=R0*.245;k.fillStyle='#eaf6fd';k.fillRect(0,0,c0*2,c0*2);k.fillStyle='#c0e2f6';k.translate(c0,c0);k.rotate(-Math.PI/4);
+  for(let j=-8;j<=8;j++)for(let i=-8;i<=8;i++){const x=(2*i+1)*sx,y=(2*j+1)*sy;k.beginPath();k.moveTo(x,y-sy);k.lineTo(x+sx,y);k.lineTo(x,y+sy);k.lineTo(x-sx,y);k.closePath();k.fill()}});
+  g.drawImage(cv,c-R*1.3,c-R*1.3,R*2.6,R*2.6)}
+ /* die sieben Bezirke, bei Hover rücken sie leicht auseinander */
+ const S=R*1.55,x0=c-S*.485,y0=c-S*.5,ex=hov*R*.045+Math.sin(t*1.2)*R*.008;
+ g.save();g.lineJoin='round';
+ for(const k of ['OB','NB','OP','SW','MF','OF','UF']){const a=BZ[k];g.beginPath();for(let i=0;i<a.length;i+=2){const x=x0+a[i]/100*S+DX[k]*ex,y=y0+a[i+1]/100*S+DY[k]*ex;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
+  g.save();g.translate(0,R*.03);g.fillStyle='rgba(10,50,110,.28)';g.fill();g.restore();g.fillStyle=COL[k];g.fill();g.lineWidth=R*.03;g.strokeStyle='#fff';g.stroke();g.lineWidth=R*.008;g.strokeStyle='#4a6b8f';g.stroke()}
+ g.restore();
+ /* roter Standort-Pin über Nürnberg */
+ const px=x0+.423*S,py=y0+.34*S+Math.sin(t*2.2)*R*.02,r=R*.075;
+ g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(px,py+r*1.55,r*.8,r*.28,0,0,TAU);g.fill();
+ g.fillStyle='#d8283b';g.beginPath();g.arc(px,py-r*.55,r,Math.PI*.82,Math.PI*.18);g.lineTo(px,py+r*1.5);g.closePath();g.fill();
+ g.fillStyle='#fff';g.beginPath();g.arc(px,py-r*.55,r*.38,0,TAU);g.fill();
+ g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(px-r*.35,py-r*.9,r*.22,r*.12,-.6,0,TAU);g.fill();
+ let q=g.createRadialGradient(c,c,R*.62,c,c,R*1.08);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(10,40,100,.1)');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
+}
+const rimBayern=['#0098D4','#ffffff','#0a3d82'];
+
 
 
 /* ---------- Portal-Motor: wabernder Rand, schneller und unregelmäßiger bei Hover ---------- */
@@ -738,8 +770,12 @@ function kante(a,t,h){
  k+=h*(.05*Math.sin(2*a+t*3.3+2*Math.sin(t*.8))+.035*Math.sin(11*a-t*4.6+1.5*Math.sin(t*1.3))+.03*Math.sin(14*a+t*5.7+3*Math.sin(t*1.9)));
  return k}
 function weg(g,c,R,t,h,f){g.beginPath();const n=140;for(let i=0;i<=n;i++){const a=i/n*TAU,r=R*kante(a,t,h)*f,x=c+Math.cos(a)*r,y=c+Math.sin(a)*r;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()}
+/* Unveränderliche Hintergründe werden nur einmal gemalt und danach als Bild eingesetzt (spart Rechenzeit auf dem iPad) */
+function zwischen(p,key,g,R,fn){const w=g.canvas.width,d=g.getTransform().a;p.cc=p.cc||{};let e=p.cc[key];
+ if(!e||e.w!==w){const cv=document.createElement('canvas'),S=Math.ceil(R*2.6*d);cv.width=cv.height=S;const k=cv.getContext('2d');k.scale(d,d);fn(k,R*1.3,R);e=p.cc[key]={w,cv}}
+ return e.cv}
 function zeichne(p,dt){
- const cv=p.cv,w=cv.clientWidth;if(!w)return;const dpr=Math.min(1.5,window.devicePixelRatio||1,680/w);
+ const cv=p.cv,w=cv.clientWidth;if(!w)return;const dpr=Math.min(1.25,window.devicePixelRatio||1,520/w);
  if(p.px!=Math.round(w*dpr)){p.px=Math.round(w*dpr);cv.width=cv.height=p.px}
  const g=p.g;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,w);
  if(!RM)p.h+=(p.tg-p.h)*Math.min(1,dt*5);
@@ -750,8 +786,9 @@ function zeichne(p,dt){
  /* Inhalt im wabernden Rand */
  g.save();weg(g,c,R,p.t,hk,1);g.clip();p.scene(g,c,R,p.t,p.h,p);g.restore();
  /* Rand: heller Kern + laufende Funken */
+ if(p.flag){const lw=u*.017;g.save();weg(g,c,R,p.t,hk,1);g.lineWidth=lw+u*.006;g.strokeStyle='#0a3d82';g.stroke();g.lineWidth=lw;g.strokeStyle='#0098D4';g.stroke();g.setLineDash([lw,lw]);g.lineDashOffset=-p.t*u*.03;g.strokeStyle='#fff';g.stroke();g.restore()}else{
  g.save();weg(g,c,R,p.t,hk,1);g.strokeStyle=p.rim[0];g.globalAlpha=.35;g.lineWidth=u*.03;g.stroke();g.globalAlpha=1;g.lineWidth=u*.012;g.stroke();g.restore();
- g.save();weg(g,c,R,p.t*1.3+2,hk,.965);g.setLineDash([u*.04,u*.05]);g.lineDashOffset=-p.t*u*.18;g.strokeStyle=p.rim[2];g.globalAlpha=.55+.3*p.h;g.lineWidth=u*.006;g.stroke();g.restore();
+ g.save();weg(g,c,R,p.t*1.3+2,hk,.965);g.setLineDash([u*.04,u*.05]);g.lineDashOffset=-p.t*u*.18;g.strokeStyle=p.rim[2];g.globalAlpha=.55+.3*p.h;g.lineWidth=u*.006;g.stroke();g.restore();}
 }
 function neu(cv,scene,rim){
  const a=cv.closest('.pcard'),p={cv,g:cv.getContext('2d'),scene,rim,t:rnd()*50,h:0,tg:0,vis:true,px:0};portals.push(p);
@@ -770,34 +807,36 @@ neu($('canvas[data-scene=sport]'),szeneSport,rimSport);
 neu($('canvas[data-scene=englisch]'),szeneEnglisch,rimEnglisch);
 neu($('canvas[data-scene=buchstaben]'),szeneBuchstaben,rimBuchstaben);
 {const pd=neu($('canvas[data-scene=detektiv]'),szeneDetektiv,rimDetektiv);pd.hs=.45;pd.rk=.5}
+{const pb=neu($('canvas[data-scene=bayern]'),szeneBayern,rimBayern);pb.hs=.45;pb.rk=.5;pb.flag=1}
 let last=performance.now();
 let fr=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;fr++;
  if(!document.body.classList.contains('warping'))for(let i=0;i<portals.length;i++){const p=portals[i];if(!p.vis)continue;
   p.ac=(p.ac||0)+dt;
-  /* ruhende Portale nur mit 30 Bildern pro Sekunde zeichnen, das spart auf dem Handy viel Rechenzeit */
-  if(!p.tg&&p.h<.02&&((fr+i)&1))continue;
+  /* ruhende Portale nur mit 20 Bildern pro Sekunde zeichnen, das spart auf dem Handy viel Rechenzeit */
+  if(!p.tg&&p.h<.02&&((fr+i)%3))continue;
   zeichne(p,Math.min(.05,p.ac));p.ac=0}
  requestAnimationFrame(frame)}
 if(RM){portals.forEach(p=>zeichne(p,0));addEventListener('resize',()=>portals.forEach(p=>zeichne(p,0)))}else requestAnimationFrame(frame);
 
 /* ---------- Warpantrieb ---------- */
-function warp(cx,cy,fertig,modus){const gruen=modus=='dschungel',sp=modus=='sport',strand=modus=='strand',vk=modus=='vulkan',at=modus=='atelier',bu=modus=='buchstaben'||modus=='detektiv',dtm=modus=='detektiv',ko=modus=='konzert',fo=modus=='formen',lo=modus=='london'||modus=='englisch';
- const c=document.createElement('canvas');c.className='warp'+(modus=='detektiv'?' dt':bu?' bu':lo?' lo':gruen?' gr':sp?' sp':strand?' st':vk?' vk':at?' at':ko?' ko':fo?' fo':'');c.style.setProperty('--x',cx+'px');c.style.setProperty('--y',cy+'px');document.body.appendChild(c);
+function warp(cx,cy,fertig,modus){const gruen=modus=='dschungel',sp=modus=='sport',strand=modus=='strand',vk=modus=='vulkan',at=modus=='atelier',bu=modus=='buchstaben'||modus=='detektiv',dtm=modus=='detektiv',ko=modus=='konzert',fo=modus=='formen',lo=modus=='london'||modus=='englisch',by=modus=='bayern';
+ const c=document.createElement('canvas');c.className='warp'+(modus=='detektiv'?' dt':by?' by':bu?' bu':lo?' lo':gruen?' gr':sp?' sp':strand?' st':vk?' vk':at?' at':ko?' ko':fo?' fo':'');c.style.setProperty('--x',cx+'px');c.style.setProperty('--y',cy+'px');document.body.appendChild(c);
  const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
- const diag=Math.hypot(W,H),S=Array.from({length:320},()=>({a:Math.random()*TAU,r:Math.random()*diag*.5,v:.4+Math.random()*.9,h:dtm?24+Math.random()*16:bu?38+Math.random()*10:lo?(Math.random()<.5?222+Math.random()*14:352+Math.random()*10):sp?158+Math.random()*28:fo?190+Math.random()*50:ko?(Math.random()<.6?38+Math.random()*14:350+Math.random()*10):at?(Math.random()<.5?300+Math.random()*50:40+Math.random()*20):vk?4+Math.random()*44:strand?(Math.random()<.5?168+Math.random()*22:38+Math.random()*18):(gruen?80:190)+Math.random()*(gruen?75:80),l:lo?(Math.random()<.4?93:70+Math.random()*14):80+Math.random()*18}));
+ const diag=Math.hypot(W,H),S=Array.from({length:320},()=>({a:Math.random()*TAU,r:Math.random()*diag*.5,v:.4+Math.random()*.9,h:by?200+Math.random()*24:dtm?24+Math.random()*16:bu?38+Math.random()*10:lo?(Math.random()<.5?222+Math.random()*14:352+Math.random()*10):sp?158+Math.random()*28:fo?190+Math.random()*50:ko?(Math.random()<.6?38+Math.random()*14:350+Math.random()*10):at?(Math.random()<.5?300+Math.random()*50:40+Math.random()*20):vk?4+Math.random()*44:strand?(Math.random()<.5?168+Math.random()*22:38+Math.random()*18):(gruen?80:190)+Math.random()*(gruen?75:80),l:lo?(Math.random()<.4?93:70+Math.random()*14):80+Math.random()*18}));
  const DUR=1700,t0=performance.now();
  (function f(now){const tau=Math.min(1,(now-t0)/DUR),sp=1+90*tau*tau*tau,dt=1/60;
   g.clearRect(0,0,W,H);g.lineCap='round';
+  if(by){const k=1+tau*tau*tau*6,ax=24*k,ay=42*k;g.save();g.globalAlpha=Math.min(.6,tau*1.8);g.translate(cx,cy);g.rotate(-Math.PI/4);g.fillStyle='#ffffff';const nx=Math.ceil(diag/(2*ax))+2,ny=Math.ceil(diag/(2*ay))+2;for(let j=-ny;j<=ny;j++)for(let i=-nx;i<=nx;i++){const x=i*2*ax,y=j*2*ay;g.beginPath();g.moveTo(x,y-ay);g.lineTo(x+ax,y);g.lineTo(x,y+ay);g.lineTo(x-ax,y);g.closePath();g.fill()}g.restore()}
   /* Tunnel-Ringe */
-  for(let i=0;i<6;i++){const u=((tau*2.6+i/6)%1),r=u*u*diag*.8;g.strokeStyle=`rgba(${dtm?'205,140,72':bu?'255,183,3':lo?'255,255,255':gruen?'140,255,170':sp?'120,245,210':strand?'140,240,235':vk?'255,150,80':at?'255,150,210':ko?'255,215,130':fo?'150,215,255':'140,170,255'},${(1-u)*.28*(.3+tau)})`;g.lineWidth=2+u*10;g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
+  for(let i=0;i<6;i++){const u=((tau*2.6+i/6)%1),r=u*u*diag*.8;g.strokeStyle=`rgba(${by?'255,255,255':dtm?'205,140,72':bu?'255,183,3':lo?'255,255,255':gruen?'140,255,170':sp?'120,245,210':strand?'140,240,235':vk?'255,150,80':at?'255,150,210':ko?'255,215,130':fo?'150,215,255':'140,170,255'},${(1-u)*.28*(.3+tau)})`;g.lineWidth=2+u*10;g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
   /* Sterne werden zu Streifen */
   for(const s of S){const r0=s.r;s.r+=(s.r+24)*s.v*.8*sp*dt*.9;if(s.r>diag){s.r=Math.random()*40;s.a=Math.random()*TAU}
    const tail=s.r/(1+.06*sp*s.v),ca=Math.cos(s.a),sa=Math.sin(s.a);
    g.strokeStyle=`hsla(${s.h},100%,${s.l}%,${Math.min(1,.35+s.r/diag+tau)})`;g.lineWidth=1+s.r/260*(1+tau*2);
    g.beginPath();g.moveTo(cx+ca*Math.min(tail,r0),cy+sa*Math.min(tail,r0));g.lineTo(cx+ca*s.r,cy+sa*s.r);g.stroke()}
   /* Lichtblitz am Ende */
-  if(tau>.7){const k=Math.pow((tau-.7)/.3,1.6),q=g.createRadialGradient(cx,cy,0,cx,cy,diag*(.15+1.1*k));q.addColorStop(0,`rgba(255,255,255,${Math.min(1,k*1.4)})`);q.addColorStop(.6,`rgba(${dtm?'236,196,150':bu?'255,214,102':lo?'255,240,240':sp?'200,255,240':gruen?'190,255,200':strand?'255,240,200':vk?'255,225,170':at?'255,205,235':ko?'255,235,180':fo?'225,240,255':'190,215,255'},${k*.85})`);q.addColorStop(1,dtm?'rgba(190,125,60,0)':bu?'rgba(255,183,3,0)':lo?'rgba(200,16,46,0)':sp?'rgba(120,245,210,0)':gruen?'rgba(150,255,170,0)':strand?'rgba(160,240,235,0)':vk?'rgba(255,170,90,0)':at?'rgba(255,150,210,0)':ko?'rgba(255,215,130,0)':fo?'rgba(150,215,255,0)':'rgba(150,180,255,0)');g.fillStyle=q;g.fillRect(0,0,W,H);if(tau>.97){g.fillStyle='#fff';g.fillRect(0,0,W,H)}}
+  if(tau>.7){const k=Math.pow((tau-.7)/.3,1.6),q=g.createRadialGradient(cx,cy,0,cx,cy,diag*(.15+1.1*k));q.addColorStop(0,`rgba(255,255,255,${Math.min(1,k*1.4)})`);q.addColorStop(.6,`rgba(${by?'225,240,255':dtm?'236,196,150':bu?'255,214,102':lo?'255,240,240':sp?'200,255,240':gruen?'190,255,200':strand?'255,240,200':vk?'255,225,170':at?'255,205,235':ko?'255,235,180':fo?'225,240,255':'190,215,255'},${k*.85})`);q.addColorStop(1,by?'rgba(60,140,230,0)':dtm?'rgba(190,125,60,0)':bu?'rgba(255,183,3,0)':lo?'rgba(200,16,46,0)':sp?'rgba(120,245,210,0)':gruen?'rgba(150,255,170,0)':strand?'rgba(160,240,235,0)':vk?'rgba(255,170,90,0)':at?'rgba(255,150,210,0)':ko?'rgba(255,215,130,0)':fo?'rgba(150,215,255,0)':'rgba(150,180,255,0)');g.fillStyle=q;g.fillRect(0,0,W,H);if(tau>.97){g.fillStyle='#fff';g.fillRect(0,0,W,H)}}
   tau<1?requestAnimationFrame(f):fertig()})(t0)}
 
 /* ---------- Anmeldung (gilt für alle Portale; wird nur in diesem Browser gemerkt) ---------- */
@@ -833,27 +872,28 @@ let K=0;const KEY='kastner-klasse';
 try{const v=+localStorage.getItem(KEY);if(v>=1&&v<=4)K=v}catch(_){}
 function zeigeK(){
  document.querySelectorAll('.kb').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===K)));
- const T=[['weltall','Lernreise im All','Mathe und Deutsch','weltall-klasse'],['dschungel','Dschungel-Abenteuer','Heimat- und Sachunterricht','dschungel-klasse'],['strand','Strand-Abenteuer','Mathe am Strand','strand-klasse'],['vulkan','Vulkan-Rätsel','Schnelle Rätsel gegen die Zeit','vulkan-klasse'],['atelier','Atelier Montmartre','Farben, Künstler und Kunst','atelier-klasse'],['konzert','Konzerthaus','Musik hören, spielen und erfinden','konzerthaus-klasse'],['formen','Formenland','Geometrie, Tangram und Würfelbauten','formen-klasse'],['sport','Sportfest','Rechnen, Wissen und Bewegen','sport-klasse'],['englisch','Englisch-Welten','Karte, Wörter, Dialoge, London','englisch-klasse'],['buchstaben','Buchstabenland','Buchstaben und Schrift schreiben','buchstaben-klasse'],['detektiv','Wortdetektive','Rechtschreib-Strategien und Lernwörter','detektiv-klasse']];
- for(const [id,nm,fach,pre] of T){const a=$('#c-'+id),bd=$('#b-'+id),low=((id=='englisch')&&K&&K<3)||((id=='buchstaben')&&K>2);a.classList.toggle('na',!!(low&&USER));low&&USER?a.setAttribute('aria-disabled','true'):a.removeAttribute('aria-disabled');
-  if(low&&USER){a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+(id=='buchstaben'?': Das gibt es für Klasse 1 und 2.':id=='detektiv'?': Das gibt es zunächst für Klasse 3.':': Englisch gibt es ab Klasse 3.'));$('#s-'+id).textContent=fach+(id=='buchstaben'?' · Klasse 1 und 2':id=='detektiv'?' · zunächst Klasse 3':' · ab Klasse 3');bd.classList.remove('on')}
+ const T=[['bayern','Heimat Bayern','Karte, Gemeinde und Demokratie','bayern-klasse'],['weltall','Lernreise im All','Mathe und Deutsch','weltall-klasse'],['dschungel','Dschungel-Abenteuer','Heimat- und Sachunterricht','dschungel-klasse'],['strand','Strand-Abenteuer','Mathe am Strand','strand-klasse'],['vulkan','Vulkan-Rätsel','Schnelle Rätsel gegen die Zeit','vulkan-klasse'],['atelier','Atelier Montmartre','Farben, Künstler und Kunst','atelier-klasse'],['konzert','Konzerthaus','Musik hören, spielen und erfinden','konzerthaus-klasse'],['formen','Formenland','Geometrie, Tangram und Würfelbauten','formen-klasse'],['sport','Sportfest','Rechnen, Wissen und Bewegen','sport-klasse'],['englisch','Englisch-Welten','Karte, Wörter, Dialoge, London','englisch-klasse'],['buchstaben','Buchstabenland','Buchstaben und Schrift schreiben','buchstaben-klasse'],['detektiv','Wortdetektive','Rechtschreib-Strategien und Lernwörter','detektiv-klasse']];
+ for(const [id,nm,fach,pre] of T){const a=$('#c-'+id),bd=$('#b-'+id),low=((id=='englisch')&&K&&K<3)||((id=='buchstaben')&&K>2)||((id=='bayern')&&K&&K!=4);a.classList.toggle('na',!!(low&&USER));low&&USER?a.setAttribute('aria-disabled','true'):a.removeAttribute('aria-disabled');
+  if(low&&USER){a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+(id=='buchstaben'?': Das gibt es für Klasse 1 und 2.':id=='bayern'?': Das gibt es zunächst für Klasse 4.':': Englisch gibt es ab Klasse 3.'));$('#s-'+id).textContent=fach+(id=='buchstaben'?' · Klasse 1 und 2':id=='bayern'?' · zunächst Klasse 4':' · ab Klasse 3');bd.classList.remove('on')}
   else if(K&&USER){a.setAttribute('href',pre+K+'.html');a.setAttribute('aria-label',nm+' starten: '+fach+', Klasse '+K);
    $('#s-'+id).textContent=fach+' · Klasse '+K;bd.querySelector('b').textContent=K;bd.classList.add('on')}
   else{a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+': '+fach+(USER?'. Wähle zuerst deine Klasse.':'. Melde dich zuerst an.'));
-   $('#s-'+id).textContent=fach+((id=='englisch')?' · Klasse 3 und 4':(id=='buchstaben')?' · Klasse 1 und 2':' · Klasse 1 bis 4');bd.classList.remove('on')}}
+   $('#s-'+id).textContent=fach+((id=='englisch')?' · Klasse 3 und 4':(id=='buchstaben')?' · Klasse 1 und 2':(id=='bayern')?' · zunächst Klasse 4':' · Klasse 1 bis 4');bd.classList.remove('on')}}
  $('#kl-hint').textContent=K?'Prima! Die Aufgaben passen jetzt zu Klasse '+K+'. Du kannst jederzeit wechseln.':'Tippe auf deine Klasse. Dann passen die Aufgaben zu dir.'
 ;zeigeProg()
 }
 /* ---------- Ruhige Fortschrittszeile: liest nur, was die Portale schon auf diesem Gerät gespeichert haben ---------- */
-const PKEY={weltall:'lernreise3-k',dschungel:'dschungel-k',strand:'strand-k',vulkan:'vulkan',atelier:'atelier',konzert:'konzert',formen:'formen',sport:'sport',englisch:'englisch',buchstaben:'buchstaben',detektiv:'detektiv'};
+const PKEY={bayern:'bayern',weltall:'lernreise3-k',dschungel:'dschungel-k',strand:'strand-k',vulkan:'vulkan',atelier:'atelier',konzert:'konzert',formen:'formen',sport:'sport',englisch:'englisch',buchstaben:'buchstaben',detektiv:'detektiv'};
 const DTAK={1:['schwingen','verlaengern','merken','gross'],2:['schwingen','verlaengern','ableiten','merken','gross','bausteine'],3:['schwingen','verlaengern','ableiten','merken','gross','bausteine','abc','familie','rede'],4:['schwingen','verlaengern','ableiten','merken','gross','bausteine','abc','familie','rede','dass']};
 function aktiv(v){if(typeof v=='number')return v>0;if(typeof v=='string')return false;if(Array.isArray(v))return v.length>0;if(v&&typeof v=='object')return Object.keys(v).some(k=>aktiv(v[k]));return false}
 function zeigeProg(){
  for(const id in PKEY){const a=$('#c-'+id);if(!a)continue;let el=a.querySelector('.prog');if(!el){el=document.createElement('span');el.className='prog';el.hidden=true;const sb=a.querySelector('.sub');sb&&sb.after(el)}
   let t='';
-  try{if(USER&&K){const low=((id=='englisch')&&K<3)||((id=='buchstaben')&&K>2);
+  try{if(USER&&K){const low=((id=='englisch')&&K<3)||((id=='buchstaben')&&K>2)||((id=='bayern')&&K!=4);
    if(!low){const raw=localStorage.getItem(PKEY[id]+K),d=raw&&JSON.parse(raw),u=d&&d.u&&d.u[USER];
     if(u&&aktiv(u)){
      if(id=='detektiv'&&u.st){const L=DTAK[K],n=L.filter(x=>(u.st[x]||0)>0).length;t=n?'✓ '+n+' von '+L.length+' Akten geübt':'✓ Schon dabei'}
+     else if(id=='bayern'&&u.st){const n=Object.keys(u.st).filter(x=>(u.st[x]||0)>0).length;t=n?'✓ '+n+' Stationen geübt':'✓ Schon dabei'}
      else t='✓ Schon dabei'}}}}catch(_){}
   el.textContent=t;el.hidden=!t}}
 
@@ -861,7 +901,7 @@ document.querySelectorAll('.kb').forEach(b=>b.addEventListener('click',()=>{K=+b
 zeigeL();zeigeK();
 
 /* ---------- Filter, Suche und Zufall (Filter wird nur in diesem Browser gemerkt) ---------- */
-const PT={weltall:'Lernreise im All',dschungel:'Dschungel-Abenteuer',strand:'Strand-Abenteuer',vulkan:'Vulkan-Rätsel',atelier:'Atelier Montmartre',konzert:'Konzerthaus',formen:'Formenland',sport:'Sportfest',englisch:'Englisch-Welten',buchstaben:'Buchstabenland',detektiv:'Wortdetektive'};
+const PT={bayern:'Heimat Bayern',weltall:'Lernreise im All',dschungel:'Dschungel-Abenteuer',strand:'Strand-Abenteuer',vulkan:'Vulkan-Rätsel',atelier:'Atelier Montmartre',konzert:'Konzerthaus',formen:'Formenland',sport:'Sportfest',englisch:'Englisch-Welten',buchstaben:'Buchstabenland',detektiv:'Wortdetektive'};
 const FB={Mathe:['🔢','Rechnen & Zahlen','Zeit, Geld & Größen','Geometrie & Formen','Daten & Diagramme','Knobeln & Logik'],
  Deutsch:['📖','Lesen & Verstehen','Rechtschreibung','Wörter & Grammatik','Schreiben & Schrift'],
  Sachunterricht:['🌍','Natur & Umwelt','Körper & Gesundheit','Zusammenleben','Zeit & Geschichte','Raum & Verkehr','Technik & Bauen'],
@@ -871,6 +911,10 @@ const FB={Mathe:['🔢','Rechnen & Zahlen','Zeit, Geld & Größen','Geometrie & 
  Englisch:['🇬🇧','Wortschatz & Hören','Dialoge & Sprechen','Landeskunde','Essen & Trinken']};
 /* Portal, Ort im Portal, Fach, Lernbereich, Suchwörter */
 const EN=[
+['bayern','Bayernkarte','Sachunterricht','Raum & Verkehr','bayern karte regierungsbezirke oberbayern niederbayern oberpfalz oberfranken mittelfranken unterfranken schwaben regierungssitz landkreise städte flüsse berge'],
+['bayern','Unsere Gemeinde','Sachunterricht','Zusammenleben','gemeinde stadt nürnberg fürth erlangen schwabach ansbach roth neustadt höchstadt weißenburg gunzenhausen bürgermeister oberbürgermeister heimat'],
+['bayern','Rathaus & Demokratie','Sachunterricht','Zusammenleben','rathaus stadtverwaltung bürgermeister stadtrat gemeinderat wahlen abstimmungen demokratie grundgesetz'],
+['bayern','Bayern und Deutschland','Sachunterricht','Raum & Verkehr','deutschland bundesländer hauptstädte nachbarländer berlin söder ministerpräsident bundeskanzler bayern alpen donau main'],
 ['weltall','Rechni','Mathe','Rechnen & Zahlen','plus minus addieren subtrahieren rechnen million'],
 ['weltall','Zeitola','Mathe','Zeit, Geld & Größen','uhr zeit geld euro cent längen wochentage'],
 ['weltall','Knobelix','Mathe','Rechnen & Zahlen','einmaleins malnehmen geteilt dividieren brüche zählen'],
@@ -1096,12 +1140,13 @@ function reise(id,idx,pre){
   if(!USER){nudgeLogin();return}
   if(!K){nudge();return}
   if((id=='englisch')&&K<3){sag('🇬🇧 Englisch gibt es ab Klasse 3. Tippe auf 3 oder 4.');const k=$('#klasse');k.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
+  if((id=='bayern')&&K!=4){sag('🔷 Das Heimat Bayern gibt es zunächst für Klasse 4. Tippe auf 4.');const k=$('#klasse');k.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
   if((id=='buchstaben')&&K>2){sag('✏️ Buchstabenland gibt es für Klasse 1 und 2. Tippe auf 1 oder 2.');const k=$('#klasse');k.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
   going=true;const href=pre+K+'.html';try{sessionStorage.setItem('warp','1')}catch(_){}
   if(RM){location.href=href;return}
   portals[idx].tg=1;const[cx,cy]=mitte('#c-'+id+' .pt');
   SH.fly(cx,cy,()=>{document.body.classList.add('warping');warp(cx,cy,()=>{location.href=href},id)})})}
-reise('weltall',0,'weltall-klasse');reise('dschungel',1,'dschungel-klasse');reise('strand',2,'strand-klasse');reise('vulkan',3,'vulkan-klasse');reise('atelier',4,'atelier-klasse');reise('konzert',5,'konzerthaus-klasse');reise('formen',6,'formen-klasse');reise('sport',7,'sport-klasse');reise('englisch',8,'englisch-klasse');reise('buchstaben',9,'buchstaben-klasse');reise('detektiv',10,'detektiv-klasse');
+reise('weltall',0,'weltall-klasse');reise('dschungel',1,'dschungel-klasse');reise('strand',2,'strand-klasse');reise('vulkan',3,'vulkan-klasse');reise('atelier',4,'atelier-klasse');reise('konzert',5,'konzerthaus-klasse');reise('formen',6,'formen-klasse');reise('sport',7,'sport-klasse');reise('englisch',8,'englisch-klasse');reise('buchstaben',9,'buchstaben-klasse');reise('detektiv',10,'detektiv-klasse');reise('bayern',11,'bayern-klasse');
 addEventListener('pageshow',e=>{if(e.persisted){going=false;SH.busy=false;SH.mode='idle';SH.o=0;document.body.classList.remove('warping');document.querySelectorAll('.warp').forEach(x=>x.remove());portals.forEach(p=>p.tg=0)}});
 
 </script>
