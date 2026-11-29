@@ -156,9 +156,49 @@ table{border-collapse:collapse;width:100%;font-size:.85em}th,td{border:1px solid
 @media(max-width:420px){.opts{gap:7px}.opts.c3 .o{font-size:1em;padding:.4em .2em}.opts.c3 .o .big{font-size:1.3em!important}.hud .sm{padding:.35em .55em;font-size:.85em}.tools{gap:6px}.tools>*{width:60px}}
 @media(max-width:560px){.logo span{font-size:2.2em}.cbtn{min-height:118px}.cbtn .cw{font-size:1.25em}.tools>*{width:62px}.pl b{font-size:13px}.pl i{font-size:11px}}
 
+
+/* ===== Neuer Look (wie Weltall, Dschungel, Strand) ===== */
+:root{--ln:#7a3321;--card:#2b100c;--card2:#3a1710}
+#tbar{position:sticky;top:0;z-index:15;background:linear-gradient(180deg,#42180f,#250b08);border-bottom:1px solid var(--ln);box-shadow:0 6px 20px #000a}
+.tpb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;max-width:1100px;margin:0 auto;padding:8px 16px}
+.tt{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1.05em;letter-spacing:.02em;color:#fff;white-space:nowrap}
+.tt .tl{font-size:1.5em;line-height:1}
+.tr{justify-self:end;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;justify-content:flex-end}
+.who{background:#ffffff17;border:1px solid #ffffff33;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.8em;white-space:nowrap}
+.who small{display:inline;font-size:1em;opacity:.8;font-weight:600;color:inherit}
+button.tb{min-height:44px;margin:0;padding:4px 16px;font-size:.8em;background:transparent;color:#fff;border:2px solid #ffffff59;border-radius:999px;box-shadow:none}
+button.tb:hover{background:#ffffff26;filter:none}
+@media(max-width:900px){.who small{display:none}}
+@media(max-width:700px){.tt span:not(.tl){display:none}}
+@media(max-width:520px){.who{display:none}}
+body.inrun #tbar{display:none}
+.card{background:linear-gradient(165deg,#3a1710,#2a0f0b);border:1px solid var(--ln);border-radius:22px;box-shadow:0 12px 30px #000a}
+button,.lnk{border:1px solid #8a4030;background:#3d1911;border-radius:14px;transition:transform .12s,background .15s,border-color .15s}
+button:hover:not(:disabled){filter:none;background:#4d2016;border-color:#c0603a}
+.sec{background:#2a0e09}
+.big{border-radius:14px;box-shadow:0 8px 20px #0007;border:0}.big:active{transform:translateY(2px);box-shadow:0 3px 8px #0007}
+.bar{background:linear-gradient(165deg,#3a1710,#2a0f0b);border:1px solid var(--ln);border-radius:20px;padding:6px 8px;margin:4px 0 10px;box-shadow:0 8px 22px #0008}
+.bar>button{margin:0;min-height:44px;font-size:.85em}
+.mapbar h1{font-size:1.15em}
+.logo span{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;filter:none;font-size:2.2em;letter-spacing:.16em;text-shadow:none}
+.logo small{color:#ffb98a}
+.cbtn{border-radius:22px;min-height:126px}
+.cbtn.a{background:linear-gradient(180deg,#ffd75e,#ffa726);box-shadow:0 10px 24px #0007}
+.cbtn.b{background:linear-gradient(180deg,#ff6b35,#d02a00);box-shadow:0 10px 24px #0007;animation:none}
+.cbtn:active{transform:translateY(2px)}
+.tools>*{width:84px;background:#3a1710;border:1px solid var(--ln);border-radius:16px}
+.o{background:#3a1710;border:2px solid #8a4030;box-shadow:0 3px 0 #1d0807;border-radius:16px}
+.o:hover:not(:disabled){background:#4d2016;border-color:#ff9a2a}
+.o.ok{background:linear-gradient(180deg,#3fd98a,#1f9a58);border-color:#c9ffe0;box-shadow:0 3px 0 #0f5a33}
+.o.no{background:linear-gradient(180deg,#f0594c,#b32a20);border-color:#ffd0ca;box-shadow:0 3px 0 #6e1812}
+.q{font-size:1.4em}
+.pin .pl{border-radius:999px;padding:3px 12px 4px}
+.chip{background:#3a1710;border:1px solid var(--ln)}
+@media(max-width:560px){.tools>*{width:30%}}
 @media print{body{background:#fff!important;color:#000}#emb,.noprint,#ab{display:none!important}.cert{border-color:#000}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><!--KFAV--><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><!--/KFAV-->
+</style><!--KFAV--><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><!--/KFAV-->
+<!--KPWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1040"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lernreise"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script><!--/KPWA-->
 </head><body>
 <canvas id="emb" aria-hidden="true"></canvas>
 <main id="app"></main>
@@ -493,7 +533,9 @@ const CFG={fs:.9,lr:1,arc:[8,.6,4.5],hw:[.25,.6,.9],desc:{hoehle:'Rechnen bis 10
 CFG.fin=[...new Set(Object.values(CFG.pool).flat())];CFG.easy=CFG.fin;
 /* ===== Spiel-Motor ===== */
 const A_=$('#app');
-const show=h=>{A_.innerHTML=h;window.scrollTo(0,0)};
+function tb(){let h=document.getElementById('tbar');if(!h){h=document.createElement('header');h.id='tbar';A_.parentNode.insertBefore(h,A_)}
+ h.innerHTML=`<div class="tpb"><div><button class="tb" onclick="location.href='index.html'">← Startseite</button></div><b class="tt"><span class="tl" aria-hidden="true">🌋</span><span>Vulkan-Rätsel</span></b><div class="tr">${CUR?`<span class="who">👤 ${esc(CUR)}<small> · Klasse ${CLS}${isAd()?' · Admin':''}</small></span>`:''}<button class="tb" onclick="wechseln()">Name wechseln</button></div></div>`}
+const show=h=>{tb();document.body.classList.toggle('inrun',h.indexOf('class="hud"')>=0);A_.innerHTML=h;window.scrollTo(0,0)};
 const plain=s=>String(s).replace(/<[^>]+>/g,'');
 const LV=[
  {id:'hoehle',n:'Lavahöhle',e:'🕳️',s:'Mathe',d:CFG.desc.hoehle,mode:'lava',N:8,pool:CFG.pool.m1,gem:['🔴','Rubin']},
@@ -529,11 +571,11 @@ const heroSvg=()=>`<svg class="hero" viewBox="0 0 400 300" role="img" aria-label
 ${sparks(16,200,96,80,'sp')}</svg>`;
 const noop=0;
 function hub(){stopRun();const st=sumStars(),nm=isAd()?'Herr Kastner':CUR,gems=LV.map(l=>`<span class="gem${U.g[l.id]||isAd()?' on':''}" title="${l.gem[1]}" aria-label="${l.gem[1]}${U.g[l.id]||isAd()?' gefunden':' noch nicht gefunden'}">${U.g[l.id]||isAd()?l.gem[0]:'◇'}</span>`).join('');
- show(`<div class="hubw"><div class="chips"><span class="chip">👤 ${esc(nm)}</span><span class="chip" aria-label="${st} von ${LV.length*3} Sternen">⭐ ${st}/${LV.length*3}</span><span class="chip" aria-label="Arcade-Rekord ${U.hi||0} Punkte">🏆 ${U.hi||0}</span></div>
+ show(`<div class="hubw"><div class="chips"><span class="chip" aria-label="${st} von ${LV.length*3} Sternen">⭐ ${st}/${LV.length*3}</span><span class="chip" aria-label="Arcade-Rekord ${U.hi||0} Punkte">🏆 ${U.hi||0}</span></div>
  <h1 class="logo"><span>VULKAN</span><small>Rätsel · Klasse ${CLS}</small></h1>${heroSvg()}
  <div class="cta"><button class="cbtn a" onclick="mapScr()"><span class="ci">🗺️</span><span class="cw">Abenteuer</span><span class="cs">${cleared()} von ${LV.length-1} Orten</span></button><button class="cbtn b" onclick="arcIntro()"><span class="ci">⚡</span><span class="cw">Arcade</span><span class="cs">${U.hi?'Rekord '+U.hi:'Wie weit kommst du?'}</span></button></div>
  <p class="gemrow" role="group" aria-label="Gesammelte Edelsteine">${gems}</p>
- <nav class="tools" aria-label="Weitere Funktionen"><button onclick="cert()"><span>📜</span>Urkunde</button><button id="cb" class="${DB.calm?'on':''}" aria-pressed="${DB.calm?'true':'false'}" onclick="toggleCalm()" title="Mehr Zeit: Zündschnur brennt länger, Lava steigt langsamer"><span>🐢</span>Mehr Zeit</button><button onclick="wechseln()"><span>👤</span>Wechseln</button><button onclick="resetMe()"><span>🗑️</span>Neu</button><a class="lnk" href="index.html"><span>🏠</span>Start</a></nav></div>`)}
+ <nav class="tools" aria-label="Weitere Funktionen"><button onclick="cert()"><span>📜</span>Urkunde</button><button id="cb" class="${DB.calm?'on':''}" aria-pressed="${DB.calm?'true':'false'}" onclick="toggleCalm()" title="Mehr Zeit: Zündschnur brennt länger, Lava steigt langsamer"><span>🐢</span>Mehr Zeit</button><button onclick="resetMe()"><span>🗑️</span>Neu</button></nav></div>`)}
 function toggleCalm(){DB.calm=DB.calm?0:1;save();hub()}
 function resetMe(){if(confirm('Möchtest du wirklich alle deine Sterne und Edelsteine löschen?')){U.s={};U.g={};U.hi=0;U.f=[];U.n=0;U.r=0;save();hub()}}
 /* ---------- Karte ---------- */
