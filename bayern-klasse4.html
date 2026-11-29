@@ -736,6 +736,14 @@ function declutter(){
   cfg.onPick(n.dataset.id,kind)}
  svg.addEventListener('click',e=>fire(pickEl(e.target)));
  svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=pickEl(e.target);if(n){e.preventDefault();fire(n)}}});
+ /* Beim Überfahren mit der Maus: den Teil unter dem Zeiger hervorheben (nur in der Navigationskarte, nicht in Aufgaben) */
+ if(cfg.pick==='nav'){let ht=0,hv=null;
+  const set=id=>{if(id!==hv){hv=id;api.hilite(id)}};
+  svg.addEventListener('pointerover',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;
+   const n=pickEl(e.target);let id=null;
+   if(n&&((n.classList.contains('bz')&&cur.kind==='all')||(n.classList.contains('cell')&&cur.kind==='lk')))id=n.dataset.id;
+   clearTimeout(ht);if(id)set(id);else ht=setTimeout(()=>set(null),160)});
+  svg.addEventListener('pointerleave',()=>{clearTimeout(ht);ht=setTimeout(()=>set(null),160)})}
  /* Beim Überfahren: Name zeigen (Mausnutzer) */
  api.destroy=()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',onr)};
  const onr=()=>apply();window.addEventListener('resize',onr);
