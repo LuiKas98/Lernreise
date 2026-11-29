@@ -32,6 +32,16 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
 /* Portale */
 .portals{display:grid;grid-template-columns:1fr;justify-items:center;column-gap:20px}
 @media(min-width:880px){.portals{grid-template-columns:1fr 1fr}.pcard h3{font-size:1.45em}.pcard.lone{grid-column:1/-1}}
+
+/* Neu-Schild (am jeweils neuesten Portal): sanftes Schaukeln und Vor/Zurück */
+.newb{position:absolute;top:1%;right:-1%;z-index:4;width:25%;min-width:84px;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 5px 6px #0007);transform:rotate(-7deg);animation:neuw 5.5s ease-in-out infinite}
+.newb svg{display:block;width:100%;height:100%}
+@keyframes neuw{0%,100%{transform:rotate(-7deg) scale(.95)}30%{transform:rotate(-1deg) scale(1.05)}55%{transform:rotate(6deg) scale(1.1)}80%{transform:rotate(-3deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.newb{animation:none}}
+/* Ruhige Fortschrittszeile */
+.prog{display:block;margin:-.35em 0 .7em;font-size:.86em;font-weight:700;color:#bfe9c9;opacity:.92}.prog[hidden]{display:none}
+/* Portale, die zur gewählten Klasse nicht passen, ausgegraut */
+.pcard.na{filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}.pcard.na .go{background:#c9ccd6;border-color:#4b4f63;box-shadow:0 4px 0 #4b4f63;color:#3b3f55}.pcard.na:hover .go,.pcard.na:focus-visible .go{transform:none;background:#c9ccd6;box-shadow:0 4px 0 #4b4f63}
 .pcard[hidden]{display:none}
 .pcard{display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;margin:10px auto 34px;width:min(480px,100%);-webkit-tap-highlight-color:transparent}
 .pcard:focus-visible{outline:none}
@@ -215,8 +225,8 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
 
  <div class="portals">
  <a class="pcard" id="c-detektiv" href="#klasse" aria-label="Wortdetektive: Rechtschreibung und Grammatik mit Strategien. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="detektiv" aria-hidden="true"></canvas><span class="badge" id="b-detektiv" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🔍 Wortdetektive</h3>
+  <div class="pt"><canvas data-scene="detektiv" aria-hidden="true"></canvas><span class="badge" id="b-detektiv" aria-hidden="true"><small>Klasse</small><b></b></span><span class="newb" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,0.0 58.5,13.0 71.7,5.0 73.7,20.3 89.1,18.8 84.2,33.5 98.7,38.9 88.0,50.0 98.7,61.1 84.2,66.5 89.1,81.2 73.7,79.7 71.7,95.0 58.5,87.0 50.0,100.0 41.5,87.0 28.3,95.0 26.3,79.7 10.9,81.2 15.8,66.5 1.3,61.1 12.0,50.0 1.3,38.9 15.8,33.5 10.9,18.8 26.3,20.3 28.3,5.0 41.5,13.0" fill="#d8283b" stroke="#7a0f1d" stroke-width="3" stroke-linejoin="round"/><text x="50" y="59" text-anchor="middle" font-family="Baloo 2,Fredoka,Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="29" fill="#fff" stroke="#7a0f1d" stroke-width="1.2" paint-order="stroke">NEU</text></svg></span></div>
+  <h3><span class="sr">Neu: </span>🔍 Wortdetektive</h3>
   <p class="sub" id="s-detektiv">Rechtschreib-Strategien und Lernwörter · Klasse 1 bis 4</p>
   <span class="go">Los geht’s!</span>
  </a>
@@ -824,14 +834,29 @@ try{const v=+localStorage.getItem(KEY);if(v>=1&&v<=4)K=v}catch(_){}
 function zeigeK(){
  document.querySelectorAll('.kb').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===K)));
  const T=[['weltall','Lernreise im All','Mathe und Deutsch','weltall-klasse'],['dschungel','Dschungel-Abenteuer','Heimat- und Sachunterricht','dschungel-klasse'],['strand','Strand-Abenteuer','Mathe am Strand','strand-klasse'],['vulkan','Vulkan-Rätsel','Schnelle Rätsel gegen die Zeit','vulkan-klasse'],['atelier','Atelier Montmartre','Farben, Künstler und Kunst','atelier-klasse'],['konzert','Konzerthaus','Musik hören, spielen und erfinden','konzerthaus-klasse'],['formen','Formenland','Geometrie, Tangram und Würfelbauten','formen-klasse'],['sport','Sportfest','Rechnen, Wissen und Bewegen','sport-klasse'],['englisch','Englisch-Welten','Karte, Wörter, Dialoge, London','englisch-klasse'],['buchstaben','Buchstabenland','Buchstaben und Schrift schreiben','buchstaben-klasse'],['detektiv','Wortdetektive','Rechtschreib-Strategien und Lernwörter','detektiv-klasse']];
- for(const [id,nm,fach,pre] of T){const a=$('#c-'+id),bd=$('#b-'+id),low=((id=='englisch')&&K&&K<3)||((id=='buchstaben')&&K>2);
+ for(const [id,nm,fach,pre] of T){const a=$('#c-'+id),bd=$('#b-'+id),low=((id=='englisch')&&K&&K<3)||((id=='buchstaben')&&K>2);a.classList.toggle('na',!!(low&&USER));low&&USER?a.setAttribute('aria-disabled','true'):a.removeAttribute('aria-disabled');
   if(low&&USER){a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+(id=='buchstaben'?': Das gibt es für Klasse 1 und 2.':id=='detektiv'?': Das gibt es zunächst für Klasse 3.':': Englisch gibt es ab Klasse 3.'));$('#s-'+id).textContent=fach+(id=='buchstaben'?' · Klasse 1 und 2':id=='detektiv'?' · zunächst Klasse 3':' · ab Klasse 3');bd.classList.remove('on')}
   else if(K&&USER){a.setAttribute('href',pre+K+'.html');a.setAttribute('aria-label',nm+' starten: '+fach+', Klasse '+K);
    $('#s-'+id).textContent=fach+' · Klasse '+K;bd.querySelector('b').textContent=K;bd.classList.add('on')}
   else{a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+': '+fach+(USER?'. Wähle zuerst deine Klasse.':'. Melde dich zuerst an.'));
    $('#s-'+id).textContent=fach+((id=='englisch')?' · Klasse 3 und 4':(id=='buchstaben')?' · Klasse 1 und 2':' · Klasse 1 bis 4');bd.classList.remove('on')}}
  $('#kl-hint').textContent=K?'Prima! Die Aufgaben passen jetzt zu Klasse '+K+'. Du kannst jederzeit wechseln.':'Tippe auf deine Klasse. Dann passen die Aufgaben zu dir.'
+;zeigeProg()
 }
+/* ---------- Ruhige Fortschrittszeile: liest nur, was die Portale schon auf diesem Gerät gespeichert haben ---------- */
+const PKEY={weltall:'lernreise3-k',dschungel:'dschungel-k',strand:'strand-k',vulkan:'vulkan',atelier:'atelier',konzert:'konzert',formen:'formen',sport:'sport',englisch:'englisch',buchstaben:'buchstaben',detektiv:'detektiv'};
+const DTAK={1:['schwingen','verlaengern','merken','gross'],2:['schwingen','verlaengern','ableiten','merken','gross','bausteine'],3:['schwingen','verlaengern','ableiten','merken','gross','bausteine','abc','familie','rede'],4:['schwingen','verlaengern','ableiten','merken','gross','bausteine','abc','familie','rede','dass']};
+function aktiv(v){if(typeof v=='number')return v>0;if(typeof v=='string')return false;if(Array.isArray(v))return v.length>0;if(v&&typeof v=='object')return Object.keys(v).some(k=>aktiv(v[k]));return false}
+function zeigeProg(){
+ for(const id in PKEY){const a=$('#c-'+id);if(!a)continue;let el=a.querySelector('.prog');if(!el){el=document.createElement('span');el.className='prog';el.hidden=true;const sb=a.querySelector('.sub');sb&&sb.after(el)}
+  let t='';
+  try{if(USER&&K){const low=((id=='englisch')&&K<3)||((id=='buchstaben')&&K>2);
+   if(!low){const raw=localStorage.getItem(PKEY[id]+K),d=raw&&JSON.parse(raw),u=d&&d.u&&d.u[USER];
+    if(u&&aktiv(u)){
+     if(id=='detektiv'&&u.st){const L=DTAK[K],n=L.filter(x=>(u.st[x]||0)>0).length;t=n?'✓ '+n+' von '+L.length+' Akten geübt':'✓ Schon dabei'}
+     else t='✓ Schon dabei'}}}}catch(_){}
+  el.textContent=t;el.hidden=!t}}
+
 document.querySelectorAll('.kb').forEach(b=>b.addEventListener('click',()=>{K=+b.dataset.k;try{localStorage.setItem(KEY,String(K))}catch(_){}zeigeK()}));
 zeigeL();zeigeK();
 
@@ -1010,7 +1035,7 @@ function filt(){
   if(h){vis.push(a);const all=h.size==STN[id].size,L=[...h];
    fm.textContent=!act||(all&&!FS.f&&!FS.b)?'':all?'Alles hier passt zu deinem Filter.':'Passt zu: '+L.slice(0,3).join(', ')+(L.length>3?' und '+(L.length-3)+' weitere':'');
    fm.hidden=!fm.textContent}else fm.hidden=true}
- if(vis.length%2)vis[vis.length-1].classList.add('lone');
+ const vd=[...document.querySelectorAll('.portals .pcard')].filter(a=>!a.hidden);if(vd.length%2)vd[vd.length-1].classList.add('lone');
  const n=(FS.f?1:0)+(FS.b?1:0);$('#f-cnt').hidden=!n;$('#f-cnt').textContent=n;
  $('#f-res').textContent=!act?'':vis.length?vis.length+' von '+Object.keys(PT).length+' Abenteuern passen: '+vis.map(a=>PT[a.id.slice(2)]).join(', ')+'.':'Dazu gibt es noch kein Abenteuer. Probiere einen anderen Filter oder setze alles zurück.'}
 function saveF(){try{FS.f?localStorage.setItem(FKEY,JSON.stringify({f:FS.f,b:FS.b})):localStorage.removeItem(FKEY)}catch(_){}}
