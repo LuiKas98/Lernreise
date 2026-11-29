@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Schreibwerkstatt · Klasse 3</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Textfabrik · Klasse 3</title>
 <!--KFAV--><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><!--/KFAV-->
 <!--KPWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1040"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lernreise"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script><!--/KPWA-->
 <style>
@@ -542,7 +542,7 @@ const STN=[
  ])]}
 ];
 
-/* ===== Schreibwerkstatt · Fabrik-Oberfläche ===== */
+/* ===== Textfabrik · Fabrik-Oberfläche ===== */
 const app=$('#app');
 const STBY=Object.fromEntries(STN.map(s=>[s.id,s]));
 const sOf=id=>(UD().st[id]||0);
@@ -652,7 +652,7 @@ function loginDlg(){
  setMain('<main class="hubm">'+hero()+'</main>');
  const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','lgh');
  const names=Object.keys(DB.u).filter(n=>n&&!nameErr(n));
- ov.innerHTML='<div class="dlg ce"><span class="rob" aria-hidden="true"></span><h2 id="lgh">Willkommen in der Schreibwerkstatt!</h2><p>Denke dir einen <b>Geheimnamen</b> aus, zum Beispiel „Sternenfuchs“.</p><p><b>Schreibe nicht deinen echten Namen!</b></p>'+
+ ov.innerHTML='<div class="dlg ce"><span class="rob" aria-hidden="true"></span><h2 id="lgh">Willkommen in der Textfabrik!</h2><p>Denke dir einen <b>Geheimnamen</b> aus, zum Beispiel „Sternenfuchs“.</p><p><b>Schreibe nicht deinen echten Namen!</b></p>'+
   '<input type="text" id="lgi" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Dein Geheimname"><p id="lge" role="alert" class="err"></p>'+
   '<div class="ctr2"><button class="big" id="lgb">Los geht’s</button></div>'+
   (names.length?'<p>Schon dabei? Tippe auf deinen Namen:</p><div class="ctr2">'+names.map(n=>'<button class="chipb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>':'')+
@@ -667,8 +667,8 @@ const hStat=h=>{const L=STN.filter(s=>s.h===h);const d=L.filter(s=>sOf(s.id)>0).
 const lampsH=h=>'<div class="lamps" aria-hidden="true">'+STN.filter(s=>s.h===h).map(s=>'<i class="'+(sOf(s.id)>0?'on':'')+'"></i>').join('')+'</div>';
 function hub(){
  const tot=STN.filter(s=>sOf(s.id)>0).length;
- const wtxt='Hallo '+CUR+'! Willkommen in der Schreibwerkstatt. Hier dampfen und zischen die Maschinen für gute Texte. Besuche die drei Maschinen. In manchen Stationen schreibst du selbst, auf ein Blatt Papier. Halte dafür Stift und Blatt bereit.';
- setMain(topbar('Schreibwerkstatt · Klasse '+KL)+'<main class="hubm">'+hero()+
+ const wtxt='Hallo '+CUR+'! Willkommen in der Textfabrik. Hier dampfen und zischen die Maschinen für gute Texte. Besuche die drei Maschinen. In manchen Stationen schreibst du selbst, auf ein Blatt Papier. Halte dafür Stift und Blatt bereit.';
+ setMain(topbar('Textfabrik · Klasse '+KL)+'<main class="hubm">'+hero()+
   '<section class="wel"><span class="rob r1" aria-hidden="true"></span><div><h2>Hallo '+esc(CUR)+'!</h2><p>Hier dampfen und zischen die Maschinen für gute Texte. Besuche die drei Maschinen. In manchen Stationen schreibst du selbst, <b>auf ein Blatt Papier</b>. Halte dafür Stift und Blatt bereit. '+spk(wtxt)+'</p></div></section>'+
   '<section class="houses" aria-label="Die drei Maschinen">'+HOUSES.map(h=>{const s=hStat(h.id);return '<button class="house" data-h="'+h.id+'" style="--hc:'+h.col+';--hs:'+h.soft+'"><span class="mach">'+machine(h.id,'h'+h.id)+'</span><span class="hn">'+esc(h.n)+'</span><span class="hsub">'+esc(h.sub)+'</span>'+lampsH(h.id)+'<span class="hp">'+(s.all?'🏅 Stempel geholt':s.d+' von '+s.n+' Stationen geübt')+'</span></button>'}).join('')+'</section>'+
   '<p class="foot">'+(tot?'Du hast schon '+tot+' Stationen geübt. ':'')+'Deine Sterne bleiben nur auf diesem iPad.</p></main>');
