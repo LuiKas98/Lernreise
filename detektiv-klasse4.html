@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wortdetektive · Klasse 4</title>
+<!--KFAV--><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><!--/KFAV-->
+<!--KPWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1040"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lernreise"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script><!--/KPWA-->
+<style>
+:root{--bg:#0d1f33;--bg2:#17375a;--paper:#fff7e0;--paper2:#f6e9c4;--ink:#1c2a3a;--mut:#5b6b7e;--amber:#ffb703;--amber2:#ffd166;--ok:#1f9d55;--no:#d64545;--edge:#d9c48a;--sh:0 10px 28px rgba(0,0,0,.28)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--paper);font:700 18px/1.45 "Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--bg);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:4px solid var(--amber);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:
+ radial-gradient(ellipse 60% 40% at 80% -10%,rgba(255,183,3,.20),transparent 70%),
+ radial-gradient(ellipse 70% 50% at 10% 110%,rgba(46,134,222,.25),transparent 70%),
+ linear-gradient(180deg,#0b1a2c,#12304f 70%,#17375a)}
+body::after{content:"";position:fixed;left:-20%;right:-20%;bottom:0;height:34vh;z-index:0;pointer-events:none;opacity:.55;background:
+ linear-gradient(0deg,#07121f,#07121f) bottom/100% 42% no-repeat,
+ repeating-linear-gradient(90deg,#0a1a2c 0 38px,transparent 38px 52px,#0c2036 52px 96px,transparent 96px 110px,#091829 110px 150px,transparent 150px 170px);
+ -webkit-mask:linear-gradient(0deg,#000 40%,transparent);mask:linear-gradient(0deg,#000 40%,transparent)}
+#app{position:relative;z-index:1}
+.beam{position:fixed;z-index:0;left:50%;bottom:-8vh;width:30vw;height:130vh;pointer-events:none;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,224,130,.22),rgba(255,224,130,0) 80%);clip-path:polygon(42% 100%,58% 100%,100% 0,0 0);animation:sweep 18s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:translateX(-50%) rotate(-28deg)}to{transform:translateX(-50%) rotate(28deg)}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none;transform:translateX(-50%) rotate(12deg)}*{animation-duration:.001s!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(10,24,40,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,183,3,.35)}
+.top h1{flex:1;margin:0;font-size:1.25em;font-weight:900;text-align:center;color:var(--amber2);display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.top h1 .ti{flex:none}
+.who{display:flex;gap:8px}
+.bk,.chip{min-height:46px;border-radius:999px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;padding:6px 16px;font-weight:800}
+.chip{background:var(--paper);color:var(--ink);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
+.top .chip{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:none}
+.chip[aria-pressed=true],.chip.on{background:var(--amber2);border-color:var(--amber)}
+.chip:disabled,.big:disabled{opacity:.5;cursor:default}
+@media(max-width:640px){.bk span,.top .chip span:not(:last-child){display:none}.top .who .chip:last-child span{display:inline}.top h1{font-size:1.05em}}
+.big{display:inline-flex;flex-direction:column;align-items:center;gap:2px;min-height:60px;padding:12px 30px;border-radius:999px;border:0;background:linear-gradient(180deg,var(--amber2),var(--amber));color:#2b1d00;font-weight:900;font-size:1.15em;box-shadow:0 8px 0 #b27c00,0 14px 24px rgba(0,0,0,.3)}
+.big small{font-weight:700;font-size:.62em;opacity:.8}.big.sm{padding:10px 24px;font-size:1.05em;min-height:52px;box-shadow:0 6px 0 #b27c00}
+.big:active:not(:disabled){transform:translateY(4px);box-shadow:0 3px 0 #b27c00}
+.hubm,.stratm,.kartm{max-width:960px;margin:0 auto;padding:18px 16px 70px}
+.hero{display:flex;gap:18px;align-items:center;padding:14px 18px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);margin-bottom:6px}
+.hero .lp{flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.lead{font-size:1.25em;margin:0 0 4px;color:#fff}.sub{margin:0;color:#c9d6e6;font-weight:600}
+.sh{margin:22px 4px 10px;font-size:1.05em;letter-spacing:.06em;text-transform:uppercase;color:var(--amber2)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:560px){.tools{grid-template-columns:repeat(2,1fr)}}
+.tool{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border-radius:22px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.28),var(--sh);position:relative;border-top:8px solid var(--d)}
+.tool b{font-size:1em;text-align:center;line-height:1.2}
+.tool:hover{transform:translateY(-3px)}
+.stars{color:var(--amber);font-size:1.15em;letter-spacing:2px;line-height:1}.stars i{font-style:normal;color:#cdbf95}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.case{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:22px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.28),var(--sh);min-height:104px}
+.case .ci{font-size:2.6em;line-height:1}.case b{display:block;font-size:1.1em}.case small{display:block;font-weight:600;color:var(--mut);margin:2px 0 4px}
+.akte{display:flex;gap:18px;align-items:center;padding:18px;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.28),var(--sh);border-left:12px solid var(--d,var(--c,var(--amber)))}
+.akte h2{margin:0 0 4px;font-size:1.4em}.akte .ex{margin:0;color:var(--mut)}.akte .sy{flex:none}
+.steps{margin:18px 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:600;font-size:1.05em;color:#fff}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--d,var(--c,var(--amber)));color:#fff;display:grid;place-items:center;font-weight:900}
+.ctr2{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:14px 0}
+.stage{max-width:900px;margin:0 auto;padding:14px 14px 60px;text-align:center}
+.task{display:inline-block;max-width:100%;margin:6px auto 12px;padding:10px 20px;border-radius:18px;background:var(--paper);color:var(--ink);font-weight:800;min-height:2.6em;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.task:empty{visibility:hidden}.task small{font-weight:600;color:var(--mut)}
+mark{background:var(--amber);color:#2b1d00;border-radius:6px;padding:0 3px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.d{background:#4cd08a}.dots i.c{background:var(--amber);transform:scale(1.3)}
+.hw{display:flex;gap:12px;justify-content:center;align-items:center;margin:6px 0 10px;flex-wrap:wrap}
+.wbox{position:relative;display:inline-block;max-width:100%;margin:10px auto 8px;padding:14px 14px 14px;border-radius:20px;background:rgba(255,255,255,.06)}
+.wrow{display:flex;align-items:flex-end;justify-content:center;flex-wrap:nowrap;gap:0}
+.lt{display:inline-grid;place-items:center;min-width:42px;height:62px;padding:0 4px;margin:0 1px;border-radius:12px;background:var(--paper);color:var(--ink);font:900 2.1em/1 "Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;border:0;box-shadow:0 5px 0 var(--edge);position:relative}
+.wrow.xl .lt{min-width:46px;height:70px;font-size:2.4em}
+button.lt:hover{background:#fff}
+.lt.king{background:var(--amber2);box-shadow:0 5px 0 #b27c00}.lt.king::before{content:"👑";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:.55em}
+.lt.hole{background:transparent;border:3px dashed rgba(255,255,255,.6);color:#fff;box-shadow:none}.lt.hole.ok{background:#d5f7e3;border:0;color:#14633a;box-shadow:0 5px 0 #8fdcb7}
+.gp{width:16px;height:62px;padding:0;border:0;background:transparent;position:relative;margin:0 -1px}
+.gp i{position:absolute;left:50%;top:6px;bottom:6px;width:3px;margin-left:-1.5px;border-radius:2px;background:rgba(255,255,255,.28)}
+.gp:not(:disabled):hover i{background:var(--amber);width:5px;margin-left:-2.5px}
+.gp.cut i{background:var(--amber);width:5px;margin-left:-2.5px}
+.gp:disabled{cursor:default}.gp:disabled:not(.cut) i{opacity:.3}
+.wbox>.arcsvg{color:#33d1b9}.wbox>.arcsvg.bs{color:#5eb0f0}
+@media(max-width:640px){.lt{min-width:32px;height:50px;font-size:1.6em;margin:0}.wrow.xl .lt{min-width:34px;height:56px;font-size:1.8em}.gp{width:12px;height:50px}.lt.king::before{top:-24px}}
+.opts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.op{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:130px;min-height:78px;padding:10px 20px;border-radius:20px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 7px 0 var(--edge),var(--sh);font-size:1.15em}
+.op b{font-size:1.25em;font-weight:900}.op small{font-weight:600;color:var(--mut)}
+.op.good{background:#d5f7e3;box-shadow:0 7px 0 #7cd4a6}.op.bad{background:#fde1e1;box-shadow:0 7px 0 #f0a0a0;opacity:.7}
+.op:active:not(:disabled){transform:translateY(4px)}
+.fb{min-height:1.6em;margin:10px auto;max-width:640px;color:#ffe9a8;font-weight:700}.fb.ok{color:#8ff0b6}.fb.no{color:#ff9d9d}.fb b{color:#fff}
+.fx{font-size:1.2em}
+.bigword{font:900 3.6em/1.1 "Century Gothic","Avenir Next","Trebuchet MS",system-ui,sans-serif;color:#fff;margin:12px 0;word-break:break-word}.bigword mark{padding:0 6px}
+.tipbox{display:flex;flex-direction:column;gap:8px;align-items:center;margin:8px auto 14px;max-width:560px}
+.tp{display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;text-align:left}
+.sm{display:inline-flex;vertical-align:middle;margin-right:6px}
+.slots{--sw:clamp(26px,calc((100vw - 44px - 8px*var(--n,6))/var(--n,6)),46px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;scroll-margin-top:84px}
+.slot{width:var(--sw);height:calc(var(--sw)*1.35);border-radius:12px;border:3px dashed rgba(255,255,255,.5);display:grid;place-items:center;font:900 calc(var(--sw)*.78)/1 "Century Gothic","Avenir Next",system-ui,sans-serif;color:#fff}
+.slot.x{border-color:#ff9b8a}
+.tirow{flex-wrap:nowrap;margin:8px 0}.tirow #ti{flex:1 1 0;min-width:0;width:auto}.tirow .big{flex:none}
+.slot.sf{background:var(--paper);color:var(--ink);border:0;box-shadow:0 5px 0 var(--edge)}.slot.ok{background:#d5f7e3;color:#14633a;box-shadow:0 5px 0 #7cd4a6}
+.keys{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px auto;max-width:640px}
+.key{width:56px;height:62px;border-radius:14px;border:0;background:var(--amber2);color:#2b1d00;font:900 1.7em/1 "Century Gothic","Avenir Next",system-ui,sans-serif;box-shadow:0 5px 0 #b27c00}.key:disabled{opacity:.25}.key:active:not(:disabled){transform:translateY(3px)}
+#ti,.dlg input[type=text],.dlg textarea{font:inherit;font-weight:700;min-height:52px;border-radius:14px;border:3px solid #35506e;padding:8px 14px;background:#fff;color:var(--ink);width:min(100%,380px)}
+.sent{margin:12px auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:baseline;max-width:760px}
+.wd{min-height:56px;padding:6px 16px;border-radius:14px;border:0;background:var(--paper);color:var(--ink);font:800 1.5em/1 "Century Gothic","Avenir Next",system-ui,sans-serif;box-shadow:0 5px 0 var(--edge)}
+.wd.on{background:#ffe2e2;box-shadow:0 5px 0 #ef9a9a;color:#9a1b1b}.wd.pr{outline:4px solid var(--amber)}.dot{font-size:1.6em;color:#fff}
+.probe{margin:14px auto;max-width:520px;padding:14px 18px;border-radius:18px;background:var(--paper);color:var(--ink);text-align:left;box-shadow:0 5px 0 var(--edge)}
+.probe ul{margin:6px 0;padding:0;list-style:none}.probe li{padding:2px 0;font-weight:700}.probe .y{color:#14633a}.probe .n{color:#9a1b1b}.probe span{display:block;margin-top:4px;font-weight:700}
+.casecard{position:relative;display:inline-block;margin:16px auto 10px;padding:22px 36px;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.25),var(--sh);transform:rotate(-1.2deg)}
+.casecard .tape{position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,200,60,.8);transform:rotate(2deg)}
+.casecard .pr{font:900 2.4em/1.2 "Century Gothic","Avenir Next",system-ui,sans-serif;letter-spacing:.04em}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:520px;margin:12px auto}
+.pick{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:18px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 6px 0 var(--edge);border-top:6px solid var(--d,var(--c))}
+.pick.good{background:#d5f7e3}.pick.bad{background:#fde1e1;opacity:.6}
+.drawers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:18px 0}
+.dr{padding:16px 4px 12px;border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,#b9c3cf,#8d99a8);color:#14202e;text-align:center;box-shadow:0 5px 0 #5c6773;border-top:4px solid #e6ecf2;position:relative}
+.dr b{display:block;font-size:1.7em;line-height:1}.dr span{font-size:.8em;font-weight:800}.dr.d5{background:linear-gradient(180deg,#ffe28a,#ffb703)}
+@media(max-width:560px){.drawers{grid-template-columns:repeat(3,1fr)}}
+.note{color:#c9d6e6;font-weight:600;text-align:center}
+.stamp{display:inline-block;margin:6px auto 10px;padding:6px 22px;border:6px solid #d64545;color:#d64545;border-radius:12px;font:900 2.2em/1.1 "Century Gothic","Avenir Next",system-ui,sans-serif;letter-spacing:.12em;transform:rotate(-8deg);animation:stp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stp{from{transform:rotate(-8deg) scale(2.6);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+.ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(5,12,22,.72);overflow:auto}
+.dlg{width:min(94vw,520px);max-height:94vh;overflow:auto;padding:22px;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dlg.wide{width:min(94vw,720px)}.dlg h2{margin:0 0 8px}.dlg.ce{text-align:center}.dlg .big,.dlg .chip{color:#2b1d00}.dlg .chip{color:var(--ink)}
+.dlg p{margin:.5em 0}.dlg .hint{color:var(--mut);font-weight:600;font-size:.92em}.dlg label{display:block;margin:10px 0;font-weight:800}.dlg label.chk{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}
+.dlg input[type=radio],.dlg input[type=checkbox]{width:24px;height:24px;accent-color:#c47f00}
+.dlg fieldset{border:2px solid var(--edge);border-radius:16px;margin:12px 0;padding:8px 14px 12px}.dlg legend{font-weight:900;padding:0 6px}
+.dlg select{font:inherit;min-height:48px}
+.ol{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ol label{flex:1}
+.bigstar{font-size:4em;line-height:1}.sm2{font-size:.9em}.sm2 a{color:#1f5fa8}
+.tafel{display:grid;gap:12px;margin:12px 0}.tf{display:flex;gap:14px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:#fff;border-left:8px solid var(--d,var(--c))}.tf p{margin:2px 0 0;font-weight:600;color:var(--mut);font-size:.92em}
+.dlg .stars{font-size:1.6em}
+
+.dlg label>input[type=text],.dlg label>textarea{display:block;margin-top:6px}
+@media(max-width:640px){.top{gap:6px;padding:8px 10px}.top .chip .lbl{display:none}#wech span{display:inline-block;max-width:6ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.top h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:.95em}.top h1 .ti{display:none}}
+/* Wortarten-Übersicht bei Groß oder klein */
+.probe .wi{margin:4px 0 6px;font-weight:600;line-height:1.4}
+.wa{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 4px;max-width:780px}
+.wk{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px 5px;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--edge);border:2px solid transparent;min-width:64px}
+.wk b{font:800 1.15em/1.1 "Century Gothic","Avenir Next",system-ui,sans-serif}
+.wk i{font:700 .72em/1.2 "Avenir Next",system-ui,sans-serif;font-style:normal;color:#5a4a2a;letter-spacing:.02em}
+.wk.nn{background:#f9d6e7;border-color:#cc4f8a;box-shadow:0 4px 0 #cc4f8a}.wk.nn i{color:#8c2d5c}
+[hidden]{display:none!important}
+/* ===== Erklärseiten der Strategien ===== */
+.stratm .akte .ex{margin:0 0 2px;font-size:.8em;letter-spacing:.14em;text-transform:uppercase;color:var(--d)}
+.merk{position:relative;margin:30px 0 8px;padding:26px 24px 20px;border-radius:24px;background:var(--c);color:#1a2330;border:4px solid var(--d);box-shadow:0 8px 0 var(--d),var(--sh)}
+.merk p{margin:0;font-size:1.45em;line-height:1.35;font-weight:800}
+.merk b{background:rgba(255,255,255,.75);border-radius:8px;padding:0 6px;box-shadow:0 2px 0 var(--d);color:#111;white-space:nowrap}
+.mstamp{position:absolute;left:22px;top:-18px;padding:4px 16px;border-radius:999px;background:var(--d);color:#fff;font:900 .8em/1.4 "Avenir Next",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin:24px 0 8px}
+.dcard{margin:0;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 7px 0 rgba(0,0,0,.28),var(--sh);border-top:8px solid var(--d)}
+.dpic{flex:none;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:var(--c);font-size:44px;line-height:1;box-shadow:inset 0 0 0 3px var(--d)}
+.dbody{flex:1;min-width:0;text-align:center}
+.dword{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font:900 2.1em/1 "Century Gothic","Avenir Next",system-ui,sans-serif;padding-top:20px}
+.dword.s{font-size:1.7em;padding-top:2px}
+.dsy{display:inline-flex;gap:3px;padding:0 3px 7px;border-bottom:5px solid var(--d);border-radius:0 0 26px 26px;margin:0 2px}
+.dl{display:inline-grid;place-items:center;min-width:1.05em;height:1.45em;padding:0 3px;border-radius:9px;background:#fff;box-shadow:0 3px 0 var(--edge),inset 0 0 0 1px var(--edge);position:relative}
+.dl.k{background:var(--amber2);box-shadow:0 3px 0 #b27c00}.dl.k::before{content:"👑";position:absolute;top:-.62em;left:50%;transform:translateX(-50%);font-size:.5em}
+.dl.q{background:#ffe2c4;box-shadow:0 3px 0 #e8590c;color:#a03a00}.dl.ok{background:#d5f7e3;box-shadow:0 3px 0 #2f9e44;color:#14633a}.dl.st{background:#ffd1d1;box-shadow:0 3px 0 #cf4540;color:#9a1b1b}
+.hl{background:var(--amber);border-radius:8px;padding:0 3px}
+.dcap{margin:8px 0 0;font-size:.82em;color:var(--mut)}
+.dflow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.dbox{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 12px;border-radius:16px;background:rgba(0,0,0,.04)}
+.dbox small{font-size:.72em;color:var(--mut);letter-spacing:.04em}
+.darr{display:flex;flex-direction:column;align-items:center;font-size:1.7em;line-height:1;color:var(--d)}.darr i{font:800 .42em/1.2 "Avenir Next",system-ui,sans-serif;font-style:normal}
+.dsent .wa{margin:0;max-width:none}
+.dflow.bs{gap:8px}.dblk{padding:8px 16px;border-radius:12px;font:900 1.6em/1.1 "Century Gothic","Avenir Next",system-ui,sans-serif;color:#111;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.dblk.b0{background:#ffd9a8}.dblk.b1{background:#c9e4ff}.dblk.b2{background:#d8fcd3}.dplus{font-size:1.6em;color:var(--d);font-weight:900}.dfull{font:900 1.6em/1.1 "Century Gothic","Avenir Next",system-ui,sans-serif;padding:0 6px;border-bottom:5px solid var(--d)}
+.steps2{margin:22px 0 14px;padding:0;list-style:none;display:grid;gap:14px}
+.steps2 li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-left:10px solid var(--d)}
+.num{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--d);color:#fff;font:900 1.4em/1 "Century Gothic","Avenir Next",system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.steps2 h3{margin:2px 0 4px;font-size:1.2em;color:var(--c);letter-spacing:.01em}
+.steps2 p{margin:0;font-weight:600;font-size:1.05em;color:#fff;line-height:1.5}
+.steps2 b{color:#111;background:var(--c);border-radius:7px;padding:0 6px;box-shadow:0 2px 0 var(--d);font-weight:900;white-space:nowrap}
+.aufpass{position:relative;margin:26px 0 8px;padding:20px 22px 16px;border-radius:6px;background:#fff3a8;color:#3a2c00;transform:rotate(-.6deg);box-shadow:0 8px 0 rgba(0,0,0,.25),var(--sh)}
+.aufpass::before{content:"";position:absolute;left:50%;top:-14px;width:96px;height:26px;margin-left:-48px;background:rgba(255,255,255,.55);transform:rotate(2deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.aufpass p{margin:0;font-weight:700}.aufpass b{background:#ffd54a;border-radius:6px;padding:0 5px;color:#111}
+.atag{position:absolute;left:18px;top:-16px;padding:3px 14px;border-radius:999px;background:#d64545;color:#fff;font:900 .75em/1.4 "Avenir Next",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:640px){.merk p{font-size:1.2em}.dcard{flex-direction:column;text-align:center}.dpic{width:64px;height:64px;font-size:36px}.steps2 li{padding:14px 12px;gap:12px}.num{width:38px;height:38px;font-size:1.2em}.dword{font-size:1.8em}.merk b,.steps2 b{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.dcard{animation:dcin .5s ease backwards}.dcard:nth-child(2){animation-delay:.12s}.dl.k::before{animation:crown 2.4s ease-in-out infinite}.darr{animation:dpush 1.6s ease-in-out infinite}}
+@keyframes dcin{from{opacity:0;transform:translateY(14px)}}@keyframes crown{50%{transform:translateX(-50%) translateY(-3px) rotate(6deg)}}@keyframes dpush{50%{transform:translateX(5px)}}
+/* ===== Detektivbüro: Aussehen und Bewegung ===== */
+body::before{background:
+ radial-gradient(ellipse 50% 40% at 85% 0%,rgba(150,185,255,.16),transparent 70%),
+ radial-gradient(ellipse 60% 50% at 8% 100%,rgba(255,183,3,.12),transparent 70%),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 46px),
+ linear-gradient(180deg,#112b3a,#0e2230 60%,#0a1824)}
+body::after{left:0;right:0;height:62px;opacity:1;-webkit-mask:none;mask:none;background:linear-gradient(180deg,#a9772e 0 4px,#4a2e17 4px 12px,#3b2412 12px 100%)}
+.beam{left:auto;right:-6vw;top:0;bottom:auto;width:48vw;height:100vh;transform:none;transform-origin:50% 0;clip-path:polygon(40% 0,100% 0,100% 78%,0 100%);background:repeating-linear-gradient(180deg,rgba(190,215,255,.085) 0 18px,transparent 18px 34px);animation:beamsw 22s ease-in-out infinite alternate}
+@keyframes beamsw{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.car{transform:translateX(120px)}.erde{transform:none}}
+.top{background:linear-gradient(180deg,#4a2e17,#2f1c0d);border-bottom:4px solid #b8862b;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.top h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:.05em;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.lead2{max-width:1100px;margin:6px auto 10px;padding:0 6px;font-size:1.12em;color:#fff}.lead2 b{color:var(--amber2)}.lead2 small{display:block;font-weight:600;color:#c9d6e6;font-size:.84em}
+.sh::after{content:"";display:inline-block;height:2px;width:70px;background:var(--amber);margin-left:12px;vertical-align:middle;opacity:.7}
+.tool::after{content:"AKTE";position:absolute;right:10px;top:12px;font-size:.62em;letter-spacing:.2em;color:rgba(190,40,40,.6);border:2px solid rgba(190,40,40,.5);padding:0 5px;border-radius:4px;transform:rotate(8deg);pointer-events:none}
+.case{border-left:10px solid #b8862b}
+.hubm{max-width:1140px}
+/* Szene */
+.office{max-width:1100px;margin:6px auto 8px;border-radius:22px;overflow:hidden;border:5px solid #2a190d;box-shadow:0 0 0 2px #b8862b,0 18px 40px rgba(0,0,0,.5);background:#0b1a2c}
+.osc{position:relative;aspect-ratio:10/6;font-family:inherit}
+.osc svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs{position:absolute;padding:0;border:0;border-radius:10px;background:transparent;min-width:26px;min-height:26px;-webkit-tap-highlight-color:transparent}
+.hs::after{content:attr(data-l);position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);white-space:nowrap;padding:3px 10px;border-radius:999px;background:var(--paper);color:var(--ink);font:800 clamp(10px,1.35vw,14px)/1.3 "Avenir Next","Trebuchet MS",system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .15s;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:3}
+.hs:hover::after,.hs:focus-visible::after{opacity:1}
+.hs.nav::after{opacity:1;bottom:auto;top:100%;transform:translate(-50%,5px);background:var(--amber2)}
+.hs:hover,.hs:focus-visible{outline:3px solid rgba(255,214,102,.95);background:rgba(255,214,102,.14)}
+.bub{position:absolute;left:0;top:0;transform:scale(.9);transform-origin:var(--tx,50%) 100%;opacity:0;pointer-events:none;width:max-content;max-width:min(440px,72%);padding:8px 14px;border-radius:16px;background:#fff;color:var(--ink);font-weight:800;font-size:clamp(11px,1.6vw,16px);line-height:1.3;box-shadow:0 6px 14px rgba(0,0,0,.4);text-align:center;transition:opacity .2s,transform .2s;z-index:20}
+.bub.on{opacity:1;transform:scale(1)}.bub.below{transform-origin:var(--tx,50%) 0}
+.bub::after{content:"";position:absolute;left:var(--tx,50%);top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}.bub.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}
+.fenster{position:fixed;right:16px;top:86px;width:224px;aspect-ratio:332/248;z-index:2;display:none;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+@media(min-width:1380px){body:not(.inhub) .fenster{display:block}}
+/* Nacht draußen */
+.tw{animation:tw 3.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.wl{animation:wl 7s steps(1) infinite}@keyframes wl{0%,55%{opacity:.85}56%,70%{opacity:0}71%,100%{opacity:.85}}
+.neon{animation:neon 5s steps(1) infinite}@keyframes neon{0%,18%,22%,60%,64%,100%{opacity:1}19%,21%,62%{opacity:.3}}
+.car{animation:car 11s linear infinite}.ca{animation-duration:9s}.cb{animation-duration:15s}.cc{animation-duration:17s}.cd{animation-duration:12s}
+@keyframes car{from{transform:translateX(-175px)}to{transform:translateX(335px)}}
+.car.hup{filter:brightness(1.7)}
+.wolke{animation:wolke 70s linear infinite}.w2{animation-duration:100s;animation-delay:-45s}@keyframes wolke{from{transform:translateX(-120px)}to{transform:translateX(340px)}}
+.shoot{opacity:0;animation:shoot 17s linear infinite}@keyframes shoot{0%,88%{opacity:0;transform:translate(230px,8px)}89%{opacity:1;transform:translate(210px,12px)}100%{opacity:0;transform:translate(110px,56px)}}
+.fl{animation:fl 4.3s steps(1) infinite}@keyframes fl{0%{opacity:1}30%{opacity:.86}32%{opacity:1}70%{opacity:.93}72%{opacity:1}}
+.mot{animation:orbit 3s linear infinite}.m2{animation-duration:4.6s;animation-direction:reverse}@keyframes orbit{to{transform:rotate(360deg)}}
+/* Büro */
+.zz text{animation:zz 4s ease-in-out infinite}.zz text:nth-child(2){animation-delay:.6s}.zz text:nth-child(3){animation-delay:1.2s}@keyframes zz{0%{opacity:0;transform:translate(0,6px)}40%,70%{opacity:.9}100%{opacity:0;transform:translate(6px,-10px)}}
+.cat{transform-origin:262px 214px;animation:atme 4s ease-in-out infinite}@keyframes atme{50%{transform:scale(1.012,1.04)}}
+.cat.mau{animation:mau .45s ease 3}@keyframes mau{50%{transform:translateY(-5px)}}
+.faden{stroke-dasharray:6 4;animation:march 3s linear infinite}@keyframes march{to{stroke-dashoffset:-20}}
+.sek{animation:sek 60s steps(60) infinite}@keyframes sek{to{transform:rotate(360deg)}}
+.fan{animation:fan 2.2s linear infinite}@keyframes fan{to{transform:rotate(360deg)}}.fanaus .fan{animation-play-state:paused}
+.pend{animation:pend 6s ease-in-out infinite}.mantel{animation:pend 7.5s ease-in-out infinite}.hut{animation:pend 5.5s ease-in-out infinite}@keyframes pend{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.wackelt{animation:wack .25s ease 5!important}@keyframes wack{50%{transform:rotate(6deg)}}
+.vorh{transform-origin:500px 60px;animation:sway 9s ease-in-out infinite alternate}@keyframes sway{to{transform:skewX(.7deg)}}
+.dampf path{animation:dampf 3.2s ease-in infinite}@keyframes dampf{0%{opacity:0;transform:translateY(8px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-14px)}}.dampf.stark path{animation-duration:1s}
+.wellen{opacity:0}.tel.ring{animation:rinG .12s linear 12}@keyframes rinG{25%{transform:translate(-1.5px,0) rotate(-1.2deg)}75%{transform:translate(1.5px,0) rotate(1.2deg)}}
+.tel.ring .wellen{opacity:1;animation:well .35s ease-in-out infinite alternate}@keyframes well{from{opacity:.25}to{opacity:1}}
+.lade{animation:lade 8s ease-in-out infinite}@keyframes lade{0%,70%,100%{transform:translateY(0)}78%,88%{transform:translateY(-3px)}}.lade.auf{animation:lauf .6s ease 2}@keyframes lauf{50%{transform:translateY(-8px)}}
+.erde{animation:erde 9s linear infinite}@keyframes erde{to{transform:translateX(-60px)}}#globus.schnell .erde{animation-duration:1.1s}
+.papier rect{transform-box:fill-box;transform-origin:0 50%;animation:typ 10s ease-in-out infinite}.papier .t2{animation-delay:.7s}.papier .t3{animation-delay:1.4s}.papier .t4{animation-delay:2.1s}
+@keyframes typ{0%{transform:scaleX(0)}16%,86%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.tippt .papier{animation:ruck .1s linear 10}@keyframes ruck{50%{transform:translateY(-1.5px)}}
+.tast{animation:tast 2.6s steps(1) infinite}@keyframes tast{0%,5%{transform:translateY(1.4px)}6%,100%{transform:none}}
+.lupeD.huepf{animation:huep .9s ease}@keyframes huep{0%,100%{transform:translate(412px,428px)}40%{transform:translate(412px,417px) rotate(-10deg)}}
+.wunsch{opacity:0}.wunsch.los{animation:los 2.2s ease-out}@keyframes los{0%{opacity:1;transform:translate(600px,110px) scale(1.4)}100%{opacity:0;transform:translate(330px,330px) scale(.3)}}
+.stb{animation:stb 12s ease-in-out infinite alternate}@keyframes stb{from{transform:translate(0,0);opacity:.1}50%{opacity:.7}to{transform:translate(18px,-26px);opacity:.15}}
+.schaft{animation:schaft 9s ease-in-out infinite alternate}@keyframes schaft{from{opacity:.75}to{opacity:1}}
+.lglow,.pglow{transition:opacity .6s}#dunkel{transition:opacity .6s}.dunkel #dunkel{opacity:.62}.dunkel .lglow,.dunkel .pglow{opacity:0}
+@media(max-width:640px){.hs.nav::after{content:attr(data-s)}.hs::after{font-size:9px;padding:2px 7px}.hs:not(.nav):hover::after{opacity:0}.bub{max-width:80%}}
+
+.tool{background:var(--paper);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#fff7e0),var(--paper) 70%)}
+.pick{background:var(--paper);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,#fff7e0),var(--paper) 75%)}
+
+/* Hervorhebung der wichtigen Stellen */
+.halo{animation:halo 2.2s ease-in-out infinite}.halo.h2{animation-delay:-1.1s}@keyframes halo{0%,100%{opacity:.3;stroke-width:2.5}50%{opacity:1;stroke-width:4.4}}.halo.h2{animation-name:halo2}@keyframes halo2{0%,100%{opacity:.1}50%{opacity:.4}}
+.sp{transform-box:fill-box;transform-origin:center;animation:sp 2.4s ease-in-out infinite}@keyframes sp{0%,100%{transform:scale(.15) rotate(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.bang{animation:bang 1.1s ease-in-out infinite}@keyframes bang{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hs.nav{box-shadow:0 0 0 0 rgba(255,214,102,.0)}
+.hs.nav::after{content:attr(data-i) " " attr(data-n);padding:5px 14px;font-size:clamp(11px,1.7vw,18px);background:linear-gradient(180deg,#ffe08a,#ffb703);border:2px solid #7a4e29;color:#2b1d00;box-shadow:0 4px 0 #7a4e29,0 0 18px rgba(255,214,102,.65);animation:lbl 2.2s ease-in-out infinite}
+@keyframes lbl{0%,100%{box-shadow:0 4px 0 #7a4e29,0 0 10px rgba(255,214,102,.4)}50%{box-shadow:0 4px 0 #7a4e29,0 0 24px rgba(255,214,102,.95)}}
+.hs.nav:hover::after,.hs.nav:focus-visible::after{transform:translate(-50%,5px) scale(1.07)}
+.hs.nav:hover,.hs.nav:focus-visible{background:rgba(255,214,102,.2)}
+.knob{border-radius:50%;cursor:grab;touch-action:none}.knob::after{bottom:100%}.blindzone{cursor:pointer}.blindzone:hover{background:transparent;outline:none}
+@media(max-width:640px){.hs.nav::after{content:attr(data-i) " " attr(data-s);padding:2px 8px;font-size:10px}}
+.blindzone::after{display:none}
+/* ===== Aktenschub ===== */
+.schub{display:none;position:relative;width:100%;height:140px;overflow:hidden;border-radius:14px;margin:4px 0 10px;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+.tools.narrow{display:grid}
+@media(min-width:700px){.schub{display:block}.tools.narrow{display:none}}
+.drawer{position:absolute;left:50%;bottom:0;width:920px;height:372px;margin-left:-460px;transform-origin:50% 100%;overflow:hidden}
+.tray{position:absolute;inset:0;visibility:hidden}
+.open .tray{visibility:visible}
+.lip,.front{position:absolute;left:0;bottom:0;width:920px;height:140px;border-radius:12px;background:linear-gradient(180deg,#5b8479,#3f625a 46%,#35564e);border:3px solid #22403a;box-shadow:inset 0 3px 0 rgba(255,255,255,.2),inset 0 -8px 14px rgba(0,0,0,.28),0 -6px 18px rgba(0,0,0,.35)}
+.lip{z-index:60;pointer-events:none}.front{z-index:70;color:#2b1d00;cursor:pointer;padding:0;text-align:center;transition:transform .85s cubic-bezier(.25,.85,.25,1)}
+.holder{position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 22px;border-radius:5px;background:#f6ead0;border:2px solid #b8962f;font:900 18px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.18em;color:#2b1d00;box-shadow:0 2px 0 #9b7d22,inset 0 0 6px rgba(120,90,20,.25);white-space:nowrap}
+.lip .holder{font-size:15px;top:14px}.holder.big{font-size:24px;top:20px;padding:8px 30px}
+.sub3{position:absolute;left:0;right:0;top:78px;font:700 17px/1.3 "Avenir Next","Trebuchet MS",system-ui,sans-serif;color:#eaf6ef;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.pull{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:10px;font:900 15px/1 "Avenir Next","Trebuchet MS",system-ui,sans-serif;letter-spacing:.06em;color:#ffe9a8;text-transform:uppercase}
+.pull i{font-style:normal;animation:pullr 1.1s ease-in-out infinite}@keyframes pullr{50%{transform:translateX(10px)}}
+.hdl{position:absolute;left:26px;top:50%;width:30px;height:84px;margin-top:-42px;border-radius:15px;background:linear-gradient(90deg,#8d6a1c,#f4dd8c 40%,#c9a23a 60%,#8d6a1c);box-shadow:0 5px 0 #5b430e,0 10px 16px rgba(0,0,0,.4)}
+.zu{position:absolute;left:66px;top:50%;margin-top:-10px;font:900 15px/1 "Avenir Next","Trebuchet MS",system-ui,sans-serif;color:#ffe9a8;opacity:0;transition:opacity .3s .5s}
+.open .front{transform:translateX(834px)}.open .front .zu{opacity:1}.open .front .holder,.open .front .sub3,.open .front .pull{opacity:0}.front .holder,.front .sub3,.front .pull{transition:opacity .25s}
+.front:hover .hdl,.front:focus-visible .hdl{filter:brightness(1.15)}
+.rv{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9e6e0,#6c8a82);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.r1{left:10px;top:10px}.r2{right:10px;top:10px}.r3{left:10px;bottom:10px}.r4{right:10px;bottom:10px}
+/* Akten */
+.f{position:absolute;bottom:0;width:150px;height:220px;padding:0;border:0;background:none;text-align:left;color:var(--ink);transition:transform .3s cubic-bezier(.3,1.4,.5,1),filter .2s;transform-origin:50% 100%;font:inherit}
+.f::before{content:"";position:absolute;left:0;right:0;top:30px;bottom:0;border-radius:6px 8px 0 0;background:linear-gradient(180deg,#f4d98f,#e6c16c);box-shadow:-8px 0 14px rgba(0,0,0,.3);border:2px solid #a9822f;border-bottom:0}
+.f.fl::before{background:linear-gradient(180deg,color-mix(in srgb,var(--m) 100%,#fff),var(--m));border-color:#9d8440;box-shadow:-6px 0 12px rgba(0,0,0,.3)}
+.f .tb{position:absolute;left:0;top:0;width:118px;height:36px;border-radius:9px 9px 0 0;display:flex;align-items:center;gap:6px;padding:0 8px;background:var(--c,#d8c283);border:2px solid var(--d,#9d8440);border-bottom:0;font:800 13px/1 "Avenir Next","Trebuchet MS",system-ui,sans-serif;white-space:nowrap}
+.f.fl .tb{background:color-mix(in srgb,var(--m) 80%,#fff);border-color:#9d8440;width:100px;color:#5a4a1c}.f.fl .tb i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.08em}
+.f .tb i{font-style:normal}
+.f .ln{position:absolute;left:14px;right:22px;top:52px;height:22px;background:repeating-linear-gradient(180deg,rgba(90,70,20,.28) 0 2px,transparent 2px 9px);opacity:.7}
+.cv{position:absolute;left:0;right:0;top:92px;bottom:8px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 8px 0;text-align:center}
+.cv b{font:900 15px/1.15 "Avenir Next","Trebuchet MS",system-ui,sans-serif;min-height:2.3em;display:flex;align-items:center}
+.cv .stars{font-size:16px}
+.cv .stp{position:absolute;right:10px;top:8px;font-style:normal;font:900 10px/1 "Avenir Next",system-ui,sans-serif;letter-spacing:.16em;color:rgba(190,40,40,.7);border:2px solid rgba(190,40,40,.55);padding:2px 5px;border-radius:4px;transform:rotate(9deg)}
+.cv .clip{position:absolute;left:12px;top:-4px;width:14px;height:34px;border:3px solid #8a93a0;border-radius:8px;border-bottom-color:transparent;transform:rotate(8deg);opacity:.8}
+.f.st{cursor:pointer}
+.f.st:hover,.f.st:focus-visible,.f.st.up{transform:translateY(-140px) rotate(-1.2deg);z-index:50!important;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.f.st:focus-visible{outline:none}.f.st:focus-visible::before{outline:4px solid var(--amber);outline-offset:2px}
+.f.fl:hover{transform:translateY(-6px)}
+.open:not(.noanim) .f{animation:fpop .6s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--i,0)*55ms + 260ms)}
+@keyframes fpop{from{transform:translateY(160px);opacity:0}}
+</style></head>
+<body>
+<div class="beam" aria-hidden="true"></div>
+<div id="fwrap"></div>
+<div id="app"></div>
+<script>
+/*KSHARED*/
+/* Gemeinsame Hilfen: Ton-Freischaltung am Handy, robustes Vorlesen, gemeinsame Anmeldung (Index-Seite) */
+(function(){
+ if(window.__ks)return;window.__ks=1;
+ var SKEY='kastner-user',au=null,warned=0;
+ window.ksU=function(){try{return (localStorage.getItem(SKEY)||'').trim()}catch(e){return ''}};
+ window.wechseln=function(){try{localStorage.removeItem(SKEY)}catch(e){}try{if(typeof DB!='undefined'){DB.cur='';if(typeof save=='function')save()}}catch(e){}location.href='index.html'};
+ function silent(){var n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(var i=0;i<n;i++)b[44+i]=128;return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+ function unlock(){
+  /* iPhone: Ton auch bei Stumm-Schalter erlauben (Web Audio und Vorlesen) */
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  try{if(!navigator.audioSession&&/iP(hone|ad|od)/.test(navigator.userAgent)&&!au){au=new Audio(silent());au.loop=true;au.play().catch(function(){au=null})}}catch(e){}
+  try{if(typeof ac=='function'){var a=ac();if(a&&!unlock.p&&a.state!=='closed'){unlock.p=1;var s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}}}catch(e){}
+  try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+ }
+ window.ksUnlock=unlock;
+ ['touchend','click','keydown'].forEach(function(ev){addEventListener(ev,unlock,{capture:true,passive:true})});
+ function note(msg){if(warned++>2)return;var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#fff;color:#1b1464;font:700 15px/1.3 system-ui,sans-serif;padding:12px 18px;border-radius:14px;border:3px solid #ffd23f;box-shadow:0 6px 0 #0004;text-align:center';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove()},5200)}
+ window.ksNote=note;
+ var ss=window.speechSynthesis;
+ if(ss&&ss.speak){
+  var _sp=ss.speak.bind(ss),_ca=ss.cancel.bind(ss),lastC=0,vo=null;
+  function pick(){try{var vs=ss.getVoices().filter(function(v){return /^de/i.test(v.lang)});if(vs.length)vo=vs.filter(function(v){return v.localService&&/de[-_]DE/i.test(v.lang)})[0]||vs.filter(function(v){return /de[-_]DE/i.test(v.lang)})[0]||vs[0]}catch(e){}}
+  pick();if(ss.addEventListener)ss.addEventListener('voiceschanged',pick);
+  ss.cancel=function(){if(ss.speaking||ss.pending)lastC=Date.now();_ca()};
+  ss.speak=function(u){
+   unlock();if(!vo)pick();if(vo&&!u.voice&&!/^en/i.test(u.lang||"")){u.voice=vo;u.lang=vo.lang}
+   var oe=u.onerror;u.onerror=function(e){if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')note('🔇 Vorlesen klappt nicht. Bitte Lautstärke und Stumm-Schalter prüfen.');oe&&oe.call(u,e)};
+   var go=function(){try{if(ss.paused)ss.resume();_sp(u)}catch(e){}},d=Date.now()-lastC;
+   /* Chrome auf Android: direkt nach cancel() geht das nächste speak() manchmal verloren */
+   if(d<150)setTimeout(go,160-d);else go()}
+ }
+})();
+
+/* Namensprüfung wie auf der Startseite */
+const ADM='herr kastner',nrm=s=>s.trim().replace(/\s+/g,' ');
+
+const NF=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/[äàá]/g,'a').replace(/[öòó]/g,'o').replace(/[üùú]/g,'u').replace(/[éè]/g,'e');
+const RN=new Set(NF("emma mia hannah hanna sophia sofia sophie emilia lina marie lea leonie lena anna clara klara johanna laura lara amelie mila ella nele charlotte maja maya luisa louisa paula pia lilly lilli lia julia sarah sara zoe nora greta frieda frida ida merle jana lisa katharina katja selina celina emily chiara elena eva jule finja fiona alina mara marlene tessa carla helena isabell isabella josefine leni matilda mathilda melina mira nina rosa ronja sina stella svenja theresa vanessa viktoria victoria yasmin zeynep ayla elif fatma aylin amira leyla alexandra anja andrea sabine petra monika claudia sandra nicole melanie christina kristina jessica jasmin anke birgit susanne katrin lotta emmi inga jette olivia sonja tina nadine miriam annika mareike noah ben leon elias paul finn fynn felix luis louis lukas luca luka jonas maximilian max henry henri emil anton theo oskar oscar moritz jakob jacob liam niklas nico nils tim tom jan jannik jannis david daniel julian samuel simon philipp tobias matteo mattis milan mohammed muhammad ali mustafa yusuf emir eren can ahmet mehmet alexander johannes fabian florian sebastian marcel dennis kevin patrick marvin lennard leonard linus levi mats malte marlon jonathan justus konstantin vincent karl carl hugo rafael raphael erik eric jannes jakub michael thomas stefan andreas christian peter markus frank jurgen klaus hans wolfgang uwe ralf dirk jens torsten bernd matthias martin sven kai lars timo dominik benjamin joshua jason ole juri tristan valentin ferdinand fritz otto ludwig bruno arthur adrian aaron leo leandro lenny luan noel nelson mika mikail enzo ismail ibrahim omar hamza murat kerem emre burak muller schmidt schneider fischer weber meyer wagner becker schulz hoffmann schafer koch bauer richter schroder neumann zimmermann kruger hofmann hartmann lange schmitt werner schmitz krause meier lehmann schmid schulze maier kohler herrmann konig walter mayer huber kaiser peters lang scholz moller schubert friedrich keller gunther berger winkler lorenz baumann franke albrecht schuster simon ludwig bohm kraus schumacher kramer vogt jager seidel heinrich brandt haas schreiber graf schulte dietrich ziegler kuhn pohl bergmann voigt sauer arnold pfeiffer yilmaz kaya demir sahin celik yildiz ozturk arslan dogan kilic aydin nowak kowalski wojcik kaminski lewandowski kastner").split(' '));
+const isReal=n=>n.replace(/([a-zäöüß])([A-ZÄÖÜ])/g,'$1 $2').split(/[^a-zA-ZäöüÄÖÜß]+/).map(NF).some(x=>x.length>1&&RN.has(x));
+const nameErr=v=>{if(v.toLowerCase()==ADM)return'';if(v.length<2)return'Bitte schreibe mindestens 2 Zeichen.';if(/\s/.test(v))return'Bitte nur ein Wort, ohne Leerzeichen. Beispiel: Sternenfuchs';if(/@|\d{4,}/.test(v))return'Bitte keine E-Mail-Adresse und keine Telefonnummer.';return isReal(v)?'Das sieht nach einem echten Namen aus. Denke dir einen Geheimnamen aus, zum Beispiel „Sternenfuchs“.':''};
+
+/* Grundwortschatz LehrplanPLUS Bayern (ISB, 2014): Jgst. 1/2 (243 Wörter) und Jgst. 3/4 (191 Wörter). Klammern: Wortformen aus der Liste. */
+const GWS12_TXT=""+`aber, alle, als, also, Ameise, antworten, Apfel (Äpfel), arbeiten, auf, Aufgabe, Auge, aus, Auto, Baby, backen (Bäcker), baden, Bank, Baum (Bäume), bei, Biene, Bild (Bilder), Birne, blau, bleiben (bleibt, blieben), Blume, Blüte, böse, brauchen, braun, bringen, Brot, Bruder, Bub (Buben), Buch, bunt, Cent, Clown, Computer, da, danken, das, denken, der, des, dich, dick, die, dir, doch, Dose, du, dunkel, durch, dürfen (darf), Ei, Eis, Ende, eng, Ente, er, es, Esel, Euro, Feder, fein, Fenster, finden, fragen (fragt), Frau, Freund (Freunde), frisch, Frühling, Füller, für, Fuß, Gabel, Garten, geben (gibt, gaben), gehen (geht, gingen), gelb (gelbe), Gemüse, gesund (gesunde), Gras (Gräser), groß, grün, gut, haben, Hai, Hase, Haus (Häuser), her, Hexe, Himmel, hinter, hoch, holen, hören, Hose, Hund (Hunde), ich, im, in, ist, ja, Jahr, Junge, Kaiser, Katze, Kind (Kinder), Kiste, Klasse, Kleid (Kleider), klein, können (konnten), Kopf, krank, laufen (läuft, liefen), laut, leben (lebt), legen (legt), leicht, leise, lernen, Leute, lieben (liebt), liegen (liegt, lagen), Löwe, machen, Mädchen, Mai, malen, Maus (Mäuse), mit, müssen (mussten), Mutter, nach, Nadel, Name, Nebel, nein, neu, nicht (nichts), nun, oder, Oma, Onkel, Opa, Partner, Pferd (Pferde), Pflanze, Pinsel, Quadrat, Quatsch, Quelle, Rabe, Raupe, rechnen, reden, Regen, reisen, Ring, rollen, rot, rufen (riefen), sagen (sagt), Salz, Satz (Sätze), Schaf, scheinen (schienen), Schere, schlafen (schläft, schliefen), schneiden (schnitten), schön, schon, schreiben (schreibt, schrieben), Schule, schwarz, Schwester, Seife, sie, sieben, sind, singen (sangen), sitzen (sitzt, saßen), so, sollen, Sommer, Sonne, sparen, spielen (spielt), Sport, sprechen (spricht), Stein, Stern, Stunde, suchen, Tag (Tage), Tante, Tasche, Telefon, Tisch, Tomate, trinken (tranken), tun, turnen, üben (übt), über, Uhr, um, und, Vase, Vater, viel, Vogel, vor, warten, was, Wasser, Weg (Wege), weil, weit, weiter, wer, Wiese, Wind (Winde), Winter, wir, wo, Woche, Wolf, Wolke, wollen, Wort, wünschen, Wurzel, Zahl, zahlen, zählen, Zahn (Zähne), zeigen (zeigt), Zeit, Ziege, zwei`;
+const GWS34_TXT=`ab, Abend (Abende, abends), alt (älter), am (an), Arm, Arzt (Ärzte), Ast (Äste), außer, Band (Bänder), Beispiel, Berg (Berge), bin, bis, bist, blühen, Boden, Brief (Briefe), Christ, dann, dein (deinem, deinen), dem (den), dies (diesem, diesen), Ding, Dorf, dort, draußen, drehen, dumm, ein (einem, einen), Eltern, Erde, erlauben (erlaubt), erst, erzählen, essen (aßen), etwas, euer (eurem, euren), fahren, fallen (fielen), Familie, Finger, Fisch, Flasche, fremd (fremder), Fuchs, ganz (ganzem, ganzen), gegen, gehören, Geld (Gelder), genau, gerade, gern, Geschichte, geschrieben, Gesicht, gestern, gleich, Glück (glücklich), Haar, Hals, halten (hielten), Hand (Hände), Handy, heißen (hießen), helfen, heute, hier, hin, ihm (ihn, ihnen), ihr (ihre, ihrem, ihren), immer, ins, jede (jedem, jeden), Käfer, Käfig, kaufen (Verkäufer), kein (keinem, keinen), kommen (kamen), Kuh (Kühe), kurz, lachen, Laib, Land (Länder), lang (länger), lassen (lässt, ließen), lesen (liest, lasen), Licht, links, Loch, Luft, man, Mann (Männer), Märchen, Maschine, Meer, mein (meinem, meinen), Mensch, merken, mich (mir), Milch, morgen, Nacht (Nächte), Nase, neben, nie (niemals), nur, ob, oben, oft, Pfütze, Pizza, Platz, plötzlich, Rad (Räder), reich, reiten, riechen (riecht), rund (runder), Sache, Saft (Säfte), schenken, schieben (schiebt, schoben), schlecht, schlimm, Schnee, schnell, Schreck (erschrecken), Schuh (Schuhe), schützen, schwer, schwierig, schwimmen (schwammen), sechs, See, sehen, sehr, sein (seinem, seinen), seit, Seite, Skizze, sofort, springen, Stadt, stark (stärker), stehen, steigen (steigt, stiegen), stellen, Straße, Stück, tanken, Taxi, Text, tief (tiefer), Tier (Tiere), Tiger, tragen (trugen), Tür, uns (unserem, unseren), vergessen (vergaßen), verlieren, verstecken, verwandt, vielleicht, vier, voll, vom (von), Wagen, wahr, Wald (Wälder), wann, warum, weinen, welche (welchem, welchen), wem (wen), wenig, werden (wird), werfen, wie, wieder, Wurst, Zeh (Zehen), zehn, Zeitung, ziehen (zieht, zogen), zielen (zielt), Zimmer, zu (zum, zur), zuletzt, zurück, zusammen, Zwiebel`;
+
+/* ===== Wortdetektive · Kern: Speicher, Ton, Vorlesen, Symbole, Silben, Strategie-Tipps ===== */
+const KL=4,DKEY='detektiv'+KL,$=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[R(0,a.length-1)];
+let DB={cfg:{gws:KL<3?'12':'34',alt:0,own:[],v:1},u:{},cur:''};
+try{const d=JSON.parse(localStorage.getItem(DKEY));if(d&&d.u)DB=Object.assign(DB,d);DB.cfg=Object.assign({gws:KL<3?'12':'34',alt:0,own:[]},DB.cfg)}catch(e){}
+const save=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DB))}catch(e){}};
+let CUR='';
+const UD=()=>{const u=DB.u[CUR]||(DB.u[CUR]={st:{},box:{},n:0});u.st=u.st||{};u.box=u.box||{};return u};
+const isAdmin=()=>/^herr\s*kastner$/i.test((CUR||'').trim());
+/* ---- Ton ---- */
+let AC=null;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function tone(f,d,t0,type,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const sfx={tick:()=>tone(660,.09),ok:()=>{tone(523,.12);tone(659,.12,.1);tone(784,.2,.2)},no:()=>{tone(200,.18,0,'triangle',.1)},star:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.16,i*.1))},stamp:()=>{tone(150,.12,0,'square',.12);tone(90,.2,.05,'triangle',.14)}};
+function say(t){try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;ss.speak(u)}catch(e){}}
+/* ---- Strategie-Symbole (nachgezeichnet nach den FRESCH-Symbolen und -Farben: schwarze Linie im weißen Kreis auf farbiger Kachel) ---- */
+const STRALL=[
+ {id:'schwingen',n:'Silben schwingen',kurz:'Schwingen',c:'#d8fcd3',d:'#4f9a43',
+  tip:'Sprich das Wort in Silben und schwinge mit. In jeder Silbe wohnt ein Vokal.',
+  svg:'<path d="M11.6 29.7 C11.6 40 16 46.7 21 46.7 C27 46.7 32 40 32 29.7 C32 40 37 46.7 43 46.7 C48 46.7 52 40 52 29.7" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'verlaengern',n:'Verlängern',kurz:'Verlängern',c:'#d1e2fa',d:'#3f78cf',
+  tip:'Mach das Wort länger: Plural, Steigern oder Grundform. Dann hörst du den Buchstaben am Ende genau.',
+  svg:'<path d="M12.7 31 C12.7 42 17 47.8 23 47.8 C31 47.8 34.8 40 34.8 32.3 L54.3 31.8 M43 22 L54.5 31.8 L43.5 41" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'ableiten',n:'Ableiten',kurz:'Ableiten',c:'#fcec9c',d:'#a88a00',
+  tip:'Suche ein verwandtes Wort mit a oder au. Dann weißt du: ä oder äu.',
+  svg:'<path d="M31.2 13 L24.7 33.5 L39.4 26.5 L33 53 M24.5 43.5 L33 53.5 L46 46.5" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'merken',n:'Merkwörter',kurz:'Merken',c:'#ef8682',d:'#cf4540',
+  tip:'Dieses Wort musst du dir merken. Schau genau hin: Wo ist die Stolperstelle?',
+  svg:'<path d="M19.8 47 L20.7 18 L30.5 35 L44.2 18 L43.4 47" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'gross',n:'Groß oder klein?',kurz:'Groß/klein',c:'#f2abcb',d:'#cc4f8a',
+  tip:'Nomen schreibst du groß. Mach die Nomenprobe: Artikel davor? Plural? Lebewesen oder Ding?',
+  svg:'<path d="M31.6 51 L31.8 15 M18.5 30.5 Q27 24 31.8 15 Q38.5 22 43.2 30.5" fill="none" stroke="#111" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'bausteine',n:'Wortbausteine',kurz:'Bausteine',c:'#d1d1d1',d:'#6f6f6f',
+  tip:'Zerlege das Wort in Bausteine. Jeder Baustein bleibt gleich, so wie er geschrieben wird.',
+  svg:'<rect x="24.4" y="17.6" width="15.6" height="31" rx="2.6" fill="#111"/><rect x="15.6" y="23.6" width="8.8" height="24.2" rx="1.6" fill="none" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/><rect x="40" y="23.6" width="8.8" height="24.2" rx="1.6" fill="none" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/>'}
+];
+const SBY={};STRALL.forEach(s=>SBY[s.id]=s);
+/* In Klasse 1 gibt es zunächst nur vier Strategien (Ableiten und Wortbausteine folgen ab Klasse 2) */
+const STR=STRALL.filter(s=>!(KL<2&&(s.id==='ableiten'||s.id==='bausteine')));
+function symSvg(id,size,cls){const s=SBY[id];return '<svg class="sym'+(cls?' '+cls:'')+'" viewBox="0 0 64 64" width="'+(size||56)+'" height="'+(size||56)+'" aria-hidden="true" focusable="false"><rect x="2" y="2" width="60" height="60" rx="11" fill="'+s.c+'" stroke="#111" stroke-width="1.8"/><circle cx="32" cy="32" r="25.3" fill="#fff"/>'+s.svg+'</svg>'}
+const lupe=(sz)=>'<svg viewBox="0 0 64 64" width="'+(sz||56)+'" height="'+(sz||56)+'" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="16" fill="#e8f6ff" fill-opacity=".55" stroke="#ffb703" stroke-width="6"/><path d="M38 38 L56 56" stroke="#ffb703" stroke-width="8" stroke-linecap="round"/><path d="M17 22 A10 10 0 0 1 25 15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+/* ---- Buchstaben-Einheiten, Silben, Vokale ---- */
+const MULTI=['sch','ch','ck','qu','ie','au','äu','ei','eu','ai','aa','ee','oo'];
+const VOW=['a','e','i','o','u','ä','ö','ü','au','äu','ei','eu','ie','ai','aa','ee','oo'];
+const isVow=(x,last)=>VOW.indexOf(x.toLowerCase())>=0||(x.toLowerCase()==='y'&&!!last);
+function unitsOf(w){
+ const s=w.toLowerCase(),out=[];let i=0;
+ if(s==='familie')return w.split('');
+ while(i<s.length){const m=MULTI.find(u=>s.startsWith(u,i));
+  if(m){out.push(w.substr(i,m.length));i+=m.length}else{out.push(w[i]);i++}}
+ return out}
+const SYLOV={familie:'Fa-mi-li-e',verstecken:'ver-ste-cken',verwandt:'ver-wandt',vergessen:'ver-ges-sen',verlieren:'ver-lie-ren',erlauben:'er-lau-ben',erzählen:'er-zäh-len',erschrecken:'er-schre-cken',ameise:'A-mei-se',koala:'Ko-a-la',theater:'The-a-ter',zusammen:'zu-sam-men',zuletzt:'zu-letzt',zurück:'zu-rück'};
+/* Ergebnis: {u:[Einheiten], cuts:[Indizes, an denen eine neue Silbe beginnt], sy:[Silben als Text]} */
+function sylOf(w){
+ const us=unitsOf(w),n=us.length,v=us.map((x,i)=>isVow(x,i===n-1&&i>0)?1:0);
+ const ov=SYLOV[w.toLowerCase()];
+ let cuts=[];
+ if(ov){let p=0;ov.split('-').forEach((s,k)=>{if(k>0)cuts.push(idxAt(us,p));p+=s.length})}
+ else{
+  const nuc=[];v.forEach((x,i)=>{if(x)nuc.push(i)});
+  for(let k=0;k+1<nuc.length;k++){
+   const a=nuc[k],b=nuc[k+1],m=b-a-1;let cut;
+   if(m===0)cut=b;
+   else if(m===1)cut=a+1;
+   else{const l1=us[b-1].toLowerCase(),l0=us[b-2].toLowerCase();
+    cut=(('bdgkpt'.indexOf(l0)>=0&&l0.length===1&&'lr'.indexOf(l1)>=0&&l1.length===1)||(l0==='sch'&&l1.length===1&&'lrwnm'.indexOf(l1)>=0))?b-2:b-1}
+   cuts.push(cut)}}
+ const sy=[];let from=0;cuts.concat([n]).forEach(c=>{sy.push(us.slice(from,c).join(''));from=c});
+ return {u:us,v:v,cuts:cuts,sy:sy}}
+/* Sprech- und Schreibsilben können abweichen (Fa-mi-li-e / Fa-mi-lie, Fens-ter / Fen-ster, Zuk-ker / Zu-cker).
+   Solche Wörter werden zunächst nicht für Silbenübungen verwendet. Gibt die Art der Abweichung zurück oder ''. */
+function sylAmb(w){
+ const s=w.toLowerCase(),us=unitsOf(w),n=us.length;
+ if(SYLOV[s]&&/^(familie|koala|theater)$/.test(s))return 'hiat';
+ const v=us.map((x,i)=>isVow(x,i===n-1&&i>0)?1:0);
+ for(let i=0;i+1<n;i++)if(v[i]&&v[i+1]&&!(us[i].length===2||us[i+1].length===2))return 'hiat';
+ if(/ie$|ien$/.test(s)&&v.slice(0,n-2).some(x=>x)&&!/^(k?nie|sie|wie|die|vieh|spiel)/.test(s)&&/[aeiouäöü].*ie(n)?$/.test(s.replace(/ie(n)?$/,'x')+'ie'))return 'hiat';
+ const nuc=[];v.forEach((x,i)=>{if(x)nuc.push(i)});
+ for(let k=0;k+1<nuc.length;k++){const a=nuc[k]+1,b=nuc[k+1];
+  for(let i=a;i<b;i++){const x=us[i].toLowerCase(),y=(us[i+1]||'').toLowerCase();
+   if(x==='s'&&(y==='t'||y==='p'))return 'stsp';
+   if(x==='ck'||x==='tz')return 'ck'}}
+ return ''}
+function idxAt(us,pos){let p=0;for(let i=0;i<us.length;i++){if(p>=pos)return i;p+=us[i].length}return us.length}
+/* ---- Wortlisten (Grundwortschatz LehrplanPLUS) ---- */
+function parseGws(t,set){
+ const out=[];let depth=0,cur='';
+ const push=s=>{s=s.trim();if(!s)return;const m=/^([^()]+?)\s*(?:\(([^)]*)\))?$/.exec(s);if(m)out.push({w:m[1].trim(),f:m[2]?m[2].split(',').map(x=>x.trim()).filter(Boolean):[],set:set})};
+ for(const ch of t){if(ch==='(')depth++;if(ch===')')depth--;if(ch===','&&depth===0){push(cur);cur=''}else cur+=ch}
+ push(cur);return out}
+const norm=s=>s.toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/äu/g,'au');
+const isNoun=w=>/^[A-ZÄÖÜ]/.test(w);
+/* Strategie-Tipps je Wort (Vorschläge, automatisch aus der Wortform; Merkwörter von Hand) */
+const MERK=new Set('Vogel,Vater,viel,vier,vielleicht,Hai,Mai,Meer,See,Schnee,Stadt,Taxi,Christ,Pizza,Handy,Baby,Cent,Clown,Computer,Euro,Quatsch,Familie,Märchen,Käfer,Käfig,Maschine,Skizze,Uhr,Hexe,Quelle,Quadrat,Tiger,Text,Zwiebel,Wurzel,Pferd,Tür,dann,wann,hier,wieder,immer,außer,dies'.split(','));
+/* Längere Form zum Schwingen, wenn das Grundwort nur eine Silbe hat (Mann → Männer) */
+const EXT={dick:'dicke',voll:'volle',schnell:'schnelle',schlimm:'schlimme',dumm:'dumme',Platz:'Plätze',Stück:'Stücke',Fuß:'Füße'};
+function extOf(e){const bn=norm(e.w),f=(e.f||[]).find(x=>{const n=norm(x);return n.startsWith(bn)&&n.length>bn.length&&n.length<=bn.length+4});return f||EXT[e.w]||''}
+const BAUS=new Set('Aufgabe,Beispiel,Zeitung,erzählen,erlauben,verlieren,vergessen,verstecken,verwandt,Geschichte,Gesicht,Geschenk,geschrieben,zusammen,Verkäufer,schwierig,plötzlich,glücklich,vielleicht,zuletzt,zurück,Frühling,erschrecken,gehören'.split(','));
+const VEXTRA=new Set(['gut','rot','laut','weit','krank','bunt','blind','wild','tot','Tag','Weg','Zug','Dieb','Korb','Krieg','Rad','Kleid']);
+function tagsOf(e){
+ const w=e.w,lw=w.toLowerCase(),t=[];
+ const fs=(e.f||[]).map(norm),bn=norm(w);
+ /* Ableiten: ein Verwandtes hat ä/äu, der Stamm a/au */
+ if((e.f||[]).some(f=>/[äÄ]/.test(f)&&!/[äÄ]/.test(w)&&fs.some(x=>x.startsWith(bn.slice(0,2))))||/^(zählen|erzählen|Bäcker|älter|länger|stärker)$/i.test(w))t.push('ableiten');
+ /* Verlängern: Auslaut b d g t k p mit längerer Form */
+ const lastc=lw.slice(-1);
+ if(/[bdgtkp]$/.test(lw)&&!/ck$/.test(lw)&&(fs.some(x=>x.startsWith(bn)&&x.length>bn.length&&x.length<=bn.length+3&&/^[aeiou]/.test(x.slice(bn.length)))||VEXTRA.has(w)))t.push('verlaengern');
+ /* Wortbausteine */
+ if(BAUS.has(w))t.push('bausteine');
+ /* Verlängern: stummes h am Wortende (Kuh – Kühe) */
+ if(/[^c]h$/.test(lw)&&fs.some(x=>x.startsWith(bn)&&x.length>bn.length&&x.length<=bn.length+3)&&t.indexOf('verlaengern')<0)t.push('verlaengern');
+ /* Schwingen: nur mit mindestens zwei Silben (oder einer längeren Form): Doppelkonsonant, ck, tz, ß, silbentrennendes h, ie, unbetontes e (Gabel, Lehrer) */
+ const ex=extOf(e),nsy=(sylAmb(w)?2:sylOf(w).sy.length);
+ const dbl=/([bdfgklmnprstvwz])\1|ck|tz|ß/.test(lw),sh2=/[aeiouäöü]h[aeiouäöü]/.test(lw)||(e.f||[]).some(f=>/[aeiouäöü]h[aeiouäöü]/.test(f.toLowerCase())),ie=lw.length>3&&/ie/.test(lw),schwa=isNoun(w)&&/(el|er|en)$/.test(lw)&&nsy>=2;
+ if((dbl||sh2||ie||schwa)&&(nsy>=2||ex)&&!MERK.has(w))t.push('schwingen');
+ /* Merken: Dehnungs-h, Fremdwörter, äu/eu/ä ohne verwandtes Wort */
+ if(MERK.has(w)||/[aeiou]h[lmnr]/.test(lw)||/^(vogel|vater)/.test(lw)||((/eu/.test(lw)||/[äÄ]/.test(w))&&t.indexOf('ableiten')<0))t.push('merken');
+ return t}
+const TAGPRI=['merken','verlaengern','ableiten','bausteine','schwingen'];
+function sortTags(t){return TAGPRI.filter(x=>t.indexOf(x)>=0&&STR.some(s=>s.id===x))}
+/* Eigene Listen: "Wort (Form, Form)" je Zeile oder durch Komma/Semikolon getrennt */
+function parseOwn(text,id){
+ const rows=[];let depth=0,cur='';
+ for(const ch of text.replace(/\r/g,'')){if(ch==='(')depth++;if(ch===')')depth--;
+  if((ch===','||ch===';'||ch==='\n')&&depth===0){rows.push(cur);cur=''}else cur+=ch}
+ rows.push(cur);
+ return rows.map(r=>r.trim()).filter(Boolean).map(r=>{const m=/^([^()]+?)\s*(?:\(([^)]*)\))?$/.exec(r);return m?{w:m[1].trim().replace(/\s+/g,' '),f:m[2]?m[2].split(',').map(x=>x.trim()).filter(Boolean):[],set:id}:null}).filter(x=>x&&x.w.length>=2&&x.w.length<=24)}
+const GWS={'12':null,'34':null};
+function gws(k){if(!GWS[k])GWS[k]=parseGws(k==='12'?GWS12_TXT:GWS34_TXT,'gws'+k);return GWS[k]}
+function activeWords(){ /* Wörter der Lernwortkartei */
+ const out=[],seen=new Set(),add=l=>l.forEach(e=>{const k=e.w;if(!seen.has(k)){seen.add(k);out.push(e)}});
+ add(gws(DB.cfg.gws));
+ if(DB.cfg.alt)add(gws(DB.cfg.gws==='34'?'12':'34'));
+ (DB.cfg.own||[]).filter(l=>l.on!==0).forEach(l=>add(parseOwn(l.text||'',l.id)));
+ return out}
+
+/* ===== Wortdetektive · gemeinsame Daten ===== */
+const rows=(t,keys)=>t.trim().split('\n').map(r=>{const p=r.trim().split('|'),o={};keys.forEach((k,i)=>o[k]=p[i]);return o});
+let VKK=['M','S','G'];
+const VKIND={M:{n:'Plural bilden',s:'Hund → viele Hunde',art:'Nomen'},S:{n:'Steigern',s:'klug → klüger',art:'Adjektiv'},G:{n:'Grundform bilden',s:'er lebt → leben',art:'Verb'},E:{n:'Ein e anhängen',s:'bunt → bunte',art:'Adjektiv'}};
+/* Nomen für die Nomenprobe: Artikel, Plural, Art ("–": keine Plural) */
+const NOMEN={};(`Hund:der:Hunde:Tier;Wald:der:Wälder:Ort;Katze:die:Katzen:Tier;Sofa:das:Sofas:Ding;Mutter:die:Mütter:Mensch;Kuchen:der:Kuchen:Ding;Garten:der:Gärten:Ort;Blume:die:Blumen:Pflanze;Vogel:der:Vögel:Tier;Baum:der:Bäume:Pflanze;Schule:die:Schulen:Ort;Kind:das:Kinder:Mensch;Buch:das:Bücher:Ding;Kuh:die:Kühe:Tier;Wiese:die:Wiesen:Ort;Bruder:der:Brüder:Mensch;Ball:der:Bälle:Ding;Fuchs:der:Füchse:Tier;Maus:die:Mäuse:Tier;Opa:der:Opas:Mensch;Milch:die:–:Ding;Lehrerin:die:Lehrerinnen:Mensch;Tafel:die:Tafeln:Ding;Wurst:die:Würste:Ding;Brot:das:Brote:Ding;Pferd:das:Pferde:Tier;Wasser:das:–:Ding;Tisch:der:Tische:Ding;Tasche:die:Taschen:Ding;Zug:der:Züge:Ding;Stadt:die:Städte:Ort;Schuh:der:Schuhe:Ding;Loch:das:Löcher:Ding;Winter:der:Winter:Zeit;Schnee:der:–:Ding;Straße:die:Straßen:Ort;Arzt:der:Ärzte:Mensch;Mann:der:Männer:Mensch;Mädchen:das:Mädchen:Mensch;Bild:das:Bilder:Ding;Zimmer:das:Zimmer:Ort;Bett:das:Betten:Ding;Sonne:die:Sonnen:Ding;Himmel:der:–:Ort;Tiger:der:Tiger:Tier;Zoo:der:Zoos:Ort;Schreck:der:–:Gefühl;Oma:die:Omas:Mensch;Äpfel:die:Äpfel:Pflanze;Freund:der:Freunde:Mensch;Haus:das:Häuser:Ort;Regen:der:–:Ding;Pfütze:die:Pfützen:Ding;Abend:der:Abende:Zeit;Papa:der:Papas:Mensch;Geschichte:die:Geschichten:Ding;Zeitung:die:Zeitungen:Ding;Boden:der:Böden:Ort;Fenster:das:Fenster:Ding;Hase:der:Hasen:Tier;Eltern:die:Eltern:Mensch;Frau:die:Frauen:Mensch;Tag:der:Tage:Zeit;Sommer:der:Sommer:Zeit;Löwe:der:Löwen:Tier;Fisch:der:Fische:Tier;Auto:das:Autos:Ding;Käfer:der:Käfer:Tier;Apfel:der:Äpfel:Pflanze;Bäcker:der:Bäcker:Mensch;Kinder:die:Kinder:Mensch;Suppe:die:Suppen:Ding;Morgen:der:Morgen:Zeit;Spaß:der:–:Gefühl;Hunger:der:–:Gefühl;Angst:die:Ängste:Gefühl;Mut:der:–:Gefühl;Freude:die:–:Gefühl;Wetter:das:–:Ding;Fußball:der:Fußbälle:Ding;Idee:die:Ideen:Gedanke;Lena:::Name;Anna:::Name;München:::Name`).split(';').forEach(s=>{const p=s.split(':');NOMEN[p[0].toLowerCase()]={n:p[0],art:p[1],pl:p[2],kind:p[3]}});
+/* Wortarten der kleingeschriebenen Wörter (für die Rückmeldung bei Groß oder klein) */
+const WART={};(`Verb:spielen,spiele,läuft,schläft,backt,wächst,sitzt,gehen,liest,steht,spielt,jagt,trinkt,schreibt,essen,liegt,fährt,hat,fällt,hilft,malt,scheint,lebt,kauft,wohnt,macht,bellt,findet,kocht,kommt,trägt,haben,hilft,backt,gehen;Adjektiv:große,kleine,warme,roter,alte,dunklen,fröhlich,neuen,großen,kluge,schöne,bunte,frisches,heiße,laut;Artikel:der,die,das,den,dem,ein,eine,einen,einem;Pronomen:meine,mein,meinem,wir,sie,ich,mir;Präposition:durch,auf,im,in,an,am,mit,vor,gegen;Bindewort:und;Adverb:heute,gern,bald`).split(';').forEach(g=>{const p=g.split(':');p[1].split(',').forEach(w=>WART[w]=p[0])});
+const WINFO={Verb:['Verb','Es sagt, was jemand tut oder was geschieht. Verben schreibt man klein.'],Adjektiv:['Adjektiv','Es sagt, wie jemand oder etwas ist. Adjektive schreibt man klein, auch wenn sie vor einem Nomen stehen.'],Artikel:['Artikel','der, die, das, ein, eine … Sie begleiten ein Nomen und werden selbst klein geschrieben.'],Pronomen:['Pronomen (Fürwort)','ich, wir, sie, mein … stehen für Personen oder gehören zu ihnen. Sie werden klein geschrieben.'],'Präposition':['Präposition (Verhältniswort)','auf, in, an, mit, vor … sagen, wo etwas ist. Sie werden klein geschrieben.'],Bindewort:['Bindewort','und, oder, aber … verbinden Wörter und Sätze. Sie werden klein geschrieben.'],Zahlwort:['Zahlwort','viel, viele, zwei, erst … sagen, wie viele es sind. Zahlwörter schreibt man klein.'],Adverb:['Wort für Zeit oder Art','heute, bald, gern … sagen, wann oder wie etwas geschieht. Sie werden klein geschrieben.']};
+
+/* Weitere Nomen und Wörter für die Klassen 1, 2 und 4 */
+const addN=t=>t.split(';').forEach(s=>{const p=s.split(':');NOMEN[p[0].toLowerCase()]={n:p[0],art:p[1],pl:p[2],kind:p[3]}});
+addN('Mama:die:Mamas:Mensch;Tim:::Name;Max:::Name;Tee:der:–:Ding;Gras:das:Gräser:Pflanze;Esel:der:Esel:Tier;Puppe:die:Puppen:Ding;Eis:das:–:Ding;Biene:die:Bienen:Tier;Frosch:der:Frösche:Tier;Teich:der:Teiche:Ort;Montag:der:Montage:Zeit;Klasse:die:Klassen:Mensch;Museum:das:Museen:Ort;Hütte:die:Hütten:Ort;Fluss:der:Flüsse:Ort;Brötchen:das:Brötchen:Ding;Schwester:die:Schwestern:Mensch;Steine:die:Steine:Ding;Herbst:der:–:Zeit;Blätter:die:Blätter:Pflanze;Bäumen:die:Bäume:Pflanze;Zauberer:der:Zauberer:Mensch;Publikum:das:–:Mensch;Trick:der:Tricks:Ding;Feuerwehr:die:Feuerwehren:Mensch;Feuer:das:–:Ding;Fahrrad:das:Fahrräder:Ding;Lehrer:der:Lehrer:Mensch;Aufgabe:die:Aufgaben:Ding;Tiere:die:Tiere:Tier;Zaun:der:Zäune:Ding;Chor:der:Chöre:Mensch;Hände:die:Hände:Ding;Zeit:die:–:Zeit;Schluss:der:–:Zeit');
+const addW=t=>t.split(';').forEach(g=>{const p=g.split(':');p[1].split(',').forEach(w=>WART[w]=p[0])});
+addW('Verb:singt,schwimmt,frisst,sehe,ist,blüht,fliegt,besucht,bauen,sammelt,fallen,zeigt,löscht,erklärt,leben,erzählt,springt,kann,wünsche,schreiben,gefunden,waschen,vergessen;Adjektiv:grau,rot,klein,groß,schön,kalt,lieb,neues,frische,spannende,gut,froh,schnell;Pronomen:dir,etwas,nichts,jeden;Präposition:beim,zum,zur,von,über,vor,dem;Zahlwort:viel,viele;Adverb:sehr');
+
+/* ===== Wortdetektive · Übungsdaten Klasse 4 (von Hand zusammengestellt) ===== */
+/* Verlängern. k: M Plural, S Steigern, G Grundform, E Adjektiv mit e. g: Wort mit Lücke, a: richtig, b: Verwechslung */
+const VK=rows(`
+M|Hund|Hunde|Hun_|d|t
+M|Kind|Kinder|Kin_|d|t
+M|Wald|Wälder|Wal_|d|t
+M|Land|Länder|Lan_|d|t
+M|Rad|Räder|Ra_|d|t
+M|Bild|Bilder|Bil_|d|t
+M|Pferd|Pferde|Pfer_|d|t
+M|Kleid|Kleider|Klei_|d|t
+M|Hand|Hände|Han_|d|t
+M|Mond|Monde|Mon_|d|t
+M|Abend|Abende|Aben_|d|t
+M|Brot|Brote|Bro_|t|d
+M|Boot|Boote|Boo_|t|d
+M|Zelt|Zelte|Zel_|t|d
+M|Hut|Hüte|Hu_|t|d
+M|Berg|Berge|Ber_|g|k
+M|Tag|Tage|Ta_|g|k
+M|Weg|Wege|We_|g|k
+M|Zug|Züge|Zu_|g|k
+M|Krieg|Kriege|Krie_|g|k
+M|Zwerg|Zwerge|Zwer_|g|k
+M|Dieb|Diebe|Die_|b|p
+M|Korb|Körbe|Kor_|b|p
+S|lieb|lieber|lie_|b|p
+S|klug|klüger|klu_|g|k
+S|rund|runder|run_|d|t
+S|bunt|bunter|bun_|t|d
+S|kalt|kälter|kal_|t|d
+S|alt|älter|al_|t|d
+S|laut|lauter|lau_|t|d
+S|wild|wilder|wil_|d|t
+S|blind|blinder|blin_|d|t
+S|krank|kränker|kran_|k|g
+S|stark|stärker|star_|k|g
+S|fremd|fremder|frem_|d|t
+S|grob|gröber|gro_|b|p
+S|hart|härter|har_|t|d
+S|mild|milder|mil_|d|t
+G|lebt|leben|le_t|b|p
+G|liebt|lieben|lie_t|b|p
+G|gibt|geben|gi_t|b|p
+G|klebt|kleben|kle_t|b|p
+G|hebt|heben|he_t|b|p
+G|schreibt|schreiben|schrei_t|b|p
+G|bleibt|bleiben|blei_t|b|p
+G|sagt|sagen|sa_t|g|k
+G|fragt|fragen|fra_t|g|k
+G|legt|legen|le_t|g|k
+G|zeigt|zeigen|zei_t|g|k
+G|liegt|liegen|lie_t|g|k
+G|trägt|tragen|trä_t|g|k
+M|Kuh|Kühe|Ku_|h|
+M|Schuh|Schuhe|Schu_|h|
+M|Reh|Rehe|Re_|h|
+M|Floh|Flöhe|Flo_|h|
+M|Zeh|Zehen|Ze_|h|
+S|froh|froher|fro_|h|
+S|roh|roher|ro_|h|
+S|nah|näher|na_|h|
+S|zäh|zäher|zä_|h|
+G|geht|gehen|ge_t|h|
+G|steht|stehen|ste_t|h|
+G|dreht|drehen|dre_t|h|
+G|näht|nähen|nä_t|h|
+G|ruht|ruhen|ru_t|h|
+G|zieht|ziehen|zie_t|h|
+M|Wand|Wände|Wan_|d|t
+M|Rand|Ränder|Ran_|d|t
+M|Strand|Strände|Stran_|d|t
+M|Schild|Schilder|Schil_|d|t
+M|Herd|Herde|Her_|d|t
+M|Held|Helden|Hel_|d|t
+M|Pfad|Pfade|Pfa_|d|t
+M|Hemd|Hemden|Hem_|d|t
+M|Burg|Burgen|Bur_|g|k
+M|Sieg|Siege|Sie_|g|k
+M|Krug|Krüge|Kru_|g|k
+M|Schlag|Schläge|Schla_|g|k
+M|Urlaub|Urlaube|Urlau_|b|p
+M|Stab|Stäbe|Sta_|b|p
+S|gesund|gesünder|gesun_|d|t
+S|weit|weiter|wei_|t|d
+S|trüb|trüber|trü_|b|p
+S|früh|früher|frü_|h|
+G|lobt|loben|lo_t|b|p
+G|gräbt|graben|grä_t|b|p
+G|schiebt|schieben|schie_t|b|p
+G|folgt|folgen|fol_t|g|k
+G|wiegt|wiegen|wie_t|g|k
+G|pflegt|pflegen|pfle_t|g|k
+G|blüht|blühen|blü_t|h|
+G|weht|wehen|we_t|h|
+G|mäht|mähen|mä_t|h|
+`,['k','w','l','g','a','b']);
+const AB=rows(`
+Bäume|Baum|B_me|äu|eu
+Äpfel|Apfel|_pfel|Ä|E
+Ärzte|Arzt|_rzte|Ä|E
+Äste|Ast|_ste|Ä|E
+Bänder|Band|B_nder|ä|e
+Bäcker|backen|B_cker|ä|e
+Hände|Hand|H_nde|ä|e
+Länder|Land|L_nder|ä|e
+Männer|Mann|M_nner|ä|e
+Räder|Rad|R_der|ä|e
+Wälder|Wald|W_lder|ä|e
+Säfte|Saft|S_fte|ä|e
+Nächte|Nacht|N_chte|ä|e
+älter|alt|_lter|ä|e
+länger|lang|l_nger|ä|e
+stärker|stark|st_rker|ä|e
+Gräser|Gras|Gr_ser|ä|e
+Zähne|Zahn|Z_hne|ä|e
+Sätze|Satz|S_tze|ä|e
+zählen|Zahl|z_hlen|ä|e
+fällt|fallen|f_llt|ä|e
+läuft|laufen|l_ft|äu|eu
+schläft|schlafen|schl_ft|ä|e
+Gänse|Gans|G_nse|ä|e
+Bälle|Ball|B_lle|ä|e
+Gärten|Garten|G_rten|ä|e
+Mäuse|Maus|M_se|äu|eu
+Häuser|Haus|H_ser|äu|eu
+Träume|Traum|Tr_me|äu|eu
+Räume|Raum|R_me|äu|eu
+Bäuche|Bauch|B_che|äu|eu
+Zäune|Zaun|Z_ne|äu|eu
+Fenster||F_nster|e|ä
+Kerze||K_rze|e|ä
+Becher||B_cher|e|ä
+Lehrer||L_hrer|e|ä
+Herbst||H_rbst|e|ä
+Hemd||H_md|e|ä
+Besen||B_sen|e|ä
+Wetter||W_tter|e|ä
+Käufer|kaufen|K_fer|äu|eu
+Läufer|laufen|L_fer|äu|eu
+Räuber|Raub|R_ber|äu|eu
+Läuse|Laus|L_se|äu|eu
+Gebäude|Bau|Geb_de|äu|eu
+Fäuste|Faust|F_ste|äu|eu
+Kräuter|Kraut|Kr_ter|äu|eu
+Schäfer|Schaf|Sch_fer|ä|e
+Ärmel|Arm|_rmel|Ä|E
+Wärme|warm|W_rme|ä|e
+Kälte|kalt|K_lte|ä|e
+Hälfte|halb|H_lfte|ä|e
+Fähre|fahren|F_hre|ä|e
+Träger|tragen|Tr_ger|ä|e
+Schläger|schlagen|Schl_ger|ä|e
+gefährlich|Gefahr|gef_hrlich|ä|e
+mächtig|Macht|m_chtig|ä|e
+kräftig|Kraft|kr_ftig|ä|e
+Bärte|Bart|B_rte|ä|e
+Pelz||P_lz|e|ä
+Kette||K_tte|e|ä
+Welt||W_lt|e|ä
+Herz||H_rz|e|ä
+`,['w','s','g','a','b']);
+const DK=rows(`
+Zimmer|kurz|Zi_er|mm|m
+Sommer|kurz|So_er|mm|m
+Mutter|kurz|Mu_er|tt|t
+schwimmen|kurz|schwi_en|mm|m
+kommen|kurz|ko_en|mm|m
+stellen|kurz|ste_en|ll|l
+fallen|kurz|fa_en|ll|l
+essen|kurz|e_en|ss|ß
+lassen|kurz|la_en|ss|ß
+Wasser|kurz|Wa_er|ss|s
+Kissen|kurz|Ki_en|ss|s
+Katze|kurz|Ka_e|tz|z
+Pfütze|kurz|Pfü_e|tz|z
+Wecker|kurz|We_er|ck|k
+Brücke|kurz|Brü_e|ck|k
+Zucker|kurz|Zu_er|ck|k
+Nase|lang|Na_e|s|ss
+Hase|lang|Ha_e|s|ss
+Besen|lang|Be_en|s|ss
+Boden|lang|Bo_en|d|dd
+Käfer|lang|Kä_er|f|ff
+Straße|lang|Stra_e|ß|ss
+heißen|lang|hei_en|ß|ss
+draußen|lang|drau_en|ß|ss
+Wiese|lang|Wie_e|s|ss
+Hose|lang|Ho_e|s|ss
+Teller|kurz|Te_er|ll|l
+Koffer|kurz|Ko_er|ff|f
+Schüssel|kurz|Schü_el|ss|ß
+Messer|kurz|Me_er|ss|ß
+Tasse|kurz|Ta_e|ss|ß
+Wolle|kurz|Wo_e|ll|l
+Mappe|kurz|Ma_e|pp|p
+Treppe|kurz|Tre_e|pp|p
+Suppe|kurz|Su_e|pp|p
+Sonne|kurz|So_e|nn|n
+Hammer|kurz|Ha_er|mm|m
+Grüße|lang|Grü_e|ß|ss
+Soße|lang|So_e|ß|ss
+fließen|lang|flie_en|ß|ss
+müssen|kurz|mü_en|ss|ß
+beißen|lang|bei_en|ß|ss
+`,['w','l','g','a','b']);
+const SL=rows(`
+Gabel|Gabl|Gabal
+Esel|Esl|Esal
+Igel|Igl|Igal
+Nagel|Nagl|Nagal
+Segel|Segl|Segal
+Kugel|Kugl|Kugal
+Insel|Insl|Insal
+Himmel|Himml|Himmal
+Apfel|Apfl|Apfal
+Löffel|Löffl|Löffal
+Würfel|Würfl|Würfal
+Besen|Besn|Besan
+Wagen|Wagn|Wagan
+Regen|Regn|Regan
+Faden|Fadn|Fadan
+Boden|Bodn|Bodan
+Hafen|Hafn|Hafan
+Daumen|Daumn|Dauman
+Lehrer|Lehra|
+Finger|Finga|
+Eimer|Eima|
+Leiter|Leita|
+Messer|Messa|
+Bruder|Bruda|
+Hammer|Hamma|
+Feder|Feda|
+Schlawiner|Schlawina|
+Hase|Hasa|
+Nase|Nasa|
+Blume|Bluma|
+Tasche|Tascha|
+Schule|Schula|
+Wiese|Wiesa|
+Zettel|Zettl|Zettal
+Nebel|Nebl|Nebal
+Onkel|Onkl|Onkal
+Pinsel|Pinsl|Pinsal
+Teller|Tellr|Tellal
+Becher|Becha|
+Sessel|Sessl|Sessal
+Schlüssel|Schlüssl|Schlüssal
+Gürtel|Gürtl|Gürtal
+Mantel|Mantl|Mantal
+Rätsel|Rätsl|Rätsal
+Wurzel|Wurzl|Wurzal
+Bürger|Bürga|
+Sommer|Somma|
+Kinder|Kinda|
+Mutter|Mutta|
+`,['w','b1','b2']).filter(o=>!sylAmb(o.w));
+const MK=rows(`
+Vogel|V|Fogel,Vokel
+Vater|V|Fater,Vahter
+viel|v|fiel,vil
+vier|v|fir,fier
+Hai|ai|Hei,Hay
+Mai|ai|Mei,Mey
+Meer|ee|Mer,Meher
+See|ee|Se,Sehe
+Schnee|ee|Schne,Schnehe
+Stadt|dt|Statt,Stat
+Taxi|x|Taksi,Taxy
+Handy|y|Händy,Handi
+Baby|y|Babi,Beby
+Quatsch|Qu|Kwatsch,Quatch
+Quelle|Qu|Kwelle,Quele
+Uhr|h|Ur,Uhhr
+Jahr|h|Jar,Jaar
+Zahn|h|Zan,Zaan
+Zahl|h|Zal,Zaal
+zehn|h|zen,zeen
+fahren|h|faren,fahrn
+Hexe|x|Hekse,Hechse
+Text|x|Tekst,Texd
+Pizza|zz|Pitza,Piza
+Pferd|Pf|Pfert,Ferd
+Tier|ie|Tir,Tihr
+Tiger|i|Tieger,Tigger
+Familie|ie|Familje,Famielie
+Märchen|ä|Mehrchen,Märchn
+Käfer|ä|Kefer,Käfa
+Käfig|ä|Kefig,Käfich
+Mädchen|ä|Medchen,Mädchn
+Leute|eu|Läute,Loite
+heute|eu|häute,hoite
+Eule|Eu|Äule,Oile
+Feuer|eu|Fäuer,Foier
+neun|eu|näun,noin
+Euro|Eu|Oiro,Eiro
+Clown|Cl|Klaun,Clon
+Computer|C|Kompjuter,Computa
+Chor|Ch|Kor,Cor
+Chef|Ch|Schef,Cheff
+Cousin|ou|Kusin,Kosin
+Joghurt|gh|Jogurt,Jochurt
+Vulkan|V|Wulkan,Fulkan
+Vase|V|Wase,Fase
+Vitamin|V|Witamin,Fitamin
+Pony|y|Poni,Poney
+Hobby|y|Hobi,Hoby
+Orchester|ch|Orkester,Orchäster
+Zeugnis|eu|Zöignis,Zäugnis
+Deutsch|eu|Doitsch,Däutsch
+Freund|eu|Froind,Fräund
+teuer|eu|toier,täuer
+`,['w','h','bad']).map(o=>{o.bad=o.bad.split(',');return o});
+const BS=rows(`
+Handschuh|Hand,Schuh|Han_schuh|d|t|Hand
+Handtuch|Hand,Tuch|Han_tuch|d|t|Hand
+Landkarte|Land,Karte|Lan_karte|d|t|Land
+Waldweg|Wald,Weg|Wal_weg|d|t|Wald
+Radweg|Rad,Weg|Ra_weg|d|t|Rad
+Hundehütte|Hunde,Hütte|Hun_ehütte|d|t|Hund
+Mondschein|Mond,Schein|Mon_schein|d|t|Mond
+Buntstift|Bunt,Stift|Bun_stift|t|d|bunt
+Kindergarten|Kinder,Garten|Kin_ergarten|d|t|Kind
+Tagebuch|Tage,Buch|Ta_ebuch|g|k|Tage
+Wegweiser|Weg,Weiser|We_weiser|g|k|Weg
+Abendbrot|Abend,Brot|A_endbrot|b|p|Abend
+Freundschaft|Freund,schaft|Freun_schaft|d|t|Freund
+Fahrrad|Fahr,Rad|Fa_rrad|h||fahren
+Zahnarzt|Zahn,Arzt|Za_narzt|h||Zahn
+Bahnhof|Bahn,Hof|Ba_nhof|h||Bahn
+Fußball|Fuß,Ball|Fu_ball|ß|s|Fuß
+Schlafzimmer|Schlaf,Zimmer|Schlafzi_er|mm|m|Zimmer
+Sommerferien|Sommer,Ferien|So_erferien|mm|m|Sommer
+verlieren|ver,lieren|_erlieren|v|f|ver-
+vergessen|ver,gessen|_ergessen|v|f|ver-
+verstecken|ver,stecken|_erstecken|v|f|ver-
+verwandt|ver,wandt|_erwandt|v|f|ver-
+Verkäufer|ver,käuf,er|_erkäufer|V|F|ver-
+vorlesen|vor,lesen|_orlesen|v|f|vor-
+Vorname|Vor,Name|_orname|V|F|Vor-
+Zeitung|Zeit,ung|Zeitun_|g|k|-ung
+Wohnung|Wohn,ung|Wohnun_|g|k|-ung
+Übung|Üb,ung|Übun_|g|k|-ung
+ruhig|ruh,ig|ruhi_|g|ch|-ig
+lustig|lust,ig|lusti_|g|ch|-ig
+windig|wind,ig|win_ig|d|t|wind
+fleißig|Fleiß,ig|flei_ig|ß|s|Fleiß
+freundlich|freund,lich|freun_lich|d|t|freund
+Gesundheit|Gesund,heit|Gesun_heit|d|t|gesund
+Zahnbürste|Zahn,Bürste|Za_nbürste|h||Zahn
+Lehrerzimmer|Lehrer,Zimmer|Lehrerzi_er|mm|m|Zimmer
+Wohnzimmer|Wohn,Zimmer|Wohnzi_er|mm|m|Zimmer
+Handtasche|Hand,Tasche|Han_tasche|d|t|Hand
+Fahrkarte|Fahr,Karte|Fa_rkarte|h||fahren
+Erfahrung|er,fahr,ung|Erfa_rung|h||fahren
+Bewegung|be,weg,ung|Bewegun_|g|k|-ung
+Erzählung|er,zähl,ung|Erz_hlung|ä|e|Zahl
+Verspätung|ver,spät,ung|Verspä_ung|t|d|spät
+entdecken|ent,decken|en_decken|t|d|ent-
+entfernen|ent,fernen|en_fernen|t|d|ent-
+Sauberkeit|sauber,keit|Sau_erkeit|b|p|sauber
+mutig|Mut,ig|mu_ig|t|d|Mut
+staubig|Staub,ig|stau_ig|b|p|Staub
+Bäckerei|Bäcker,ei|B_ckerei|ä|e|backen
+`,['w','p','g','a','b','t']).map(o=>{o.p=o.p.split(',');return o});
+const SAETZE=`Am Montag besucht die Klasse das Museum.
+Die Kinder bauen im Sommer eine Hütte am Fluss.
+Der Bäcker backt jeden Morgen frische Brötchen.
+Meine Schwester sammelt bunte Steine.
+Im Herbst fallen die Blätter von den Bäumen.
+Der Zauberer zeigt dem Publikum einen Trick.
+Die Feuerwehr löscht das Feuer.
+Lena fährt mit dem Fahrrad zur Schule.
+Der Lehrer erklärt die Aufgabe.
+Im Zoo leben viele Tiere.
+Meine Oma erzählt eine spannende Geschichte.
+Der Hund springt über den Zaun.`.split('\n');
+/* Sätze mit Adjektiven, Namen und Gefühlen; *Wort = Verb oder Adjektiv als Nomen */
+const SAETZE2=`Das *Lesen macht mir Spaß.
+Beim *Schwimmen hat Tim viel Spaß.
+Anna hilft beim *Kochen.
+Ich wünsche dir etwas *Schönes.
+Im *Sitzen kann ich gut schreiben.
+Das *Lachen der Kinder ist laut.
+Lena hat nichts *Neues gefunden.
+Das *Singen im Chor macht froh.
+Vor dem *Essen waschen wir die Hände.
+Beim *Spielen vergessen die Kinder die Zeit.
+Der Hund ist beim *Laufen sehr schnell.
+Das *Beste kommt zum Schluss.`.split('\n');
+/* Erklärungen Klasse 4 */
+const HOW={
+ schwingen:{h:`So geht Silben schwingen`,m:`Schwinge das Wort in <b>Silben</b>, finde die <b>Vokale</b> und achte auf <b>kurze und lange Vokale</b>.`,
+  s:[[`Silben und Vokale`,`Jede Silbe hat einen <b>Vokal</b> oder <b>Doppellaut</b>, auch bei unbetonten Silben: Ga-<b>bel</b>, Be-<b>sen</b>, Leh-<b>rer</b> (hier klingt <b>er</b> fast wie a).`],[`Kurzer Vokal`,`Nach einem <b>kurzen</b> Vokal steht ein <b>doppelter</b> Konsonant (<b>mm, ll, pp</b>), <b>ck</b> statt kk, <b>tz</b> statt zz und <b>ss</b>: Tas-se, Mes-ser.`],[`Langer Vokal`,`Nach einem <b>langen</b> Vokal steht nur <b>ein</b> Konsonant, oder <b>ß</b>: Stra-ße, grü-ßen, flie-ßen.`]],
+  tip:`<b>Achtung:</b> Manchmal spricht man die Silben anders, als man sie schreibt: Zu-cker spricht man „Zuk-ker“.`,
+  demo:[{w:'Tas-se',pic:'☕'},{w:'Stra-ße',pic:'🛣️'}]},
+ verlaengern:{h:`So geht Verlängern`,m:`Nicht sicher am Wortende? <b>Mach das Wort länger!</b> Dann hörst du, welcher Buchstabe passt.`,
+  s:[[`Länger machen`,`<b>Nomen:</b> Plural (Wand – Wände). <b>Adjektive:</b> steigern (gesund – gesünder). <b>Verben:</b> Grundform (er lobt – loben).`],[`Auslautverhärtung`,`Am Ende klingen <b>b, d, g</b> wie <b>p, t, k</b>. Beim Verlängern hörst du es genau: Strän-<b>d</b>e, nicht Strant.`],[`Stummes h`,`Auch ein <b>stummes h</b> hörst du erst beim Verlängern: früh – frü-<b>h</b>er, er blüht – blü-<b>h</b>en.`]],
+  demo:[{a:'Strand',b:'Strän-de',hl:'d',pic:'🏖️'},{a:'blüht',b:'blü-hen',hl:'h',pic:'🌸'}]},
+ ableiten:{h:`So geht Ableiten`,m:`Ist da ein <b>ä</b> oder ein <b>e</b>? Ein <b>äu</b> oder ein <b>eu</b>? Suche das <b>verwandte Wort mit a oder au</b>!`,
+  s:[[`Wortfamilie`,`Suche ein verwandtes Wort mit <b>a</b> oder <b>au</b>: Käufer – <b>kaufen</b>, Wärme – <b>warm</b>, Gebäude – <b>Bau</b>.`],[`Gefunden?`,`Dann schreibst du <b>ä</b> oder <b>äu</b>.`],[`Nichts gefunden?`,`Dann schreibst du <b>e</b>: Pelz, Herz. Bei <b>eu</b> und bei manchen <b>ä</b>-Wörtern musst du dir das Wort merken: Leute, Käfer, Säule.`]],
+  demo:[{a:'Käufer',b:'kaufen',x:'äu',y:'au',pic:'🛒'},{a:'Wärme',b:'warm',x:'ä',y:'a',pic:'🔥'}]},
+ merken:{h:`So geht Merken`,m:`Wörter, die man <b>nicht ableiten, verlängern oder schwingen</b> kann, muss man sich <b>merken</b>.`,
+  s:[[`Stolperstelle finden`,`Welche Stelle ist schwierig? Sie ist <b>farbig</b>: <b>V</b>ulkan, <b>Ch</b>or, Jo<b>gh</b>urt.`],[`Fremdwörter und Ausnahmen`,`Viele Fremdwörter sind Merkwörter: Chef, Cousin, Pony. Dazu kommen Wörter mit <b>eu</b> und Wörter mit <b>ä</b> ohne Verwandte: Freund, Deutsch, Käfer.`],[`Abdecken und schreiben`,`Decke das Wort zu, schreibe es <b>aus dem Kopf</b> und vergleiche. Mit Übung schreibst du es sicher.`]],
+  demo:[{w:'Vulkan',hl:'V',pic:'🌋'},{w:'Joghurt',hl:'gh',pic:'🥛'}]},
+ gross:{h:`So geht Groß oder klein?`,m:`<b>Nomen</b> und Satzanfänge schreibt man <b>groß</b>. Auch <b>Verben und Adjektive</b> können zu Nomen werden!`,
+  s:[[`Nomenprobe`,`Kann ich <b>der, die, das</b> davor setzen? Gibt es einen <b>Plural</b>? Ist es ein Lebewesen, Ding, Ort, Gefühl oder Gedanke?`],[`Wörter werden Nomen`,`Nach <b>das</b>, <b>dem</b>, <b>beim</b>, <b>zum</b>, <b>im</b>, <b>etwas</b>, <b>nichts</b> und <b>viel</b> wird aus einem Verb oder Adjektiv ein Nomen: das <b>L</b>esen, beim <b>S</b>chwimmen, etwas <b>S</b>chönes.`],[`Bleibt klein`,`Verben, Adjektive, Artikel und andere Wörter bleiben klein, wenn kein Artikel davorsteht: Wir <b>lesen</b>. Das Wetter ist <b>schön</b>.`]],
+  demo:[{s:'Beim *Schwimmen hat Tim viel Spaß.',pic:'🏊'}]},
+ bausteine:{h:`So geht Wortbausteine`,m:`Zerlege Wörter in <b>Bausteine</b>. Jeder Baustein <b>bleibt gleich</b>, auch in der Wortfamilie!`,
+  s:[[`Zusammensetzungen`,`Wörter aus zwei Wörtern: Zahn + Bürste. Jedes Wort behält seine Schreibung: <b>Zahn</b> mit h, <b>Fahr</b>karte mit h.`],[`Vorsilben`,`<b>ver-</b>, <b>vor-</b>, <b>ent-</b>, <b>er-</b>, <b>be-</b>, <b>zer-</b>: Sie sind feste Bausteine. Man schreibt <b>ent-</b> immer mit t.`],[`Nachsilben`,`<b>-ung</b>, <b>-heit</b>, <b>-keit</b>, <b>-lich</b>, <b>-ig</b>, <b>-ei</b>: Sie hängen am Wortstamm: Sauber<b>keit</b>, Bäcker<b>ei</b>.`]],
+  demo:[{p:['Zahn','Bürste'],pic:'🪥'},{p:['ent','decken'],pic:'🔍'}]}
+};
+
+/* Sprech- und Schreibsilben weichen ab (z. B. Zuk-ker / Zu-cker): zunächst weglassen */
+for(let i=DK.length-1;i>=0;i--)if(sylAmb(DK[i].g.replace('_',DK[i].a)))DK.splice(i,1);
+
+/* ===== Erklärseiten der Strategien: Merksatz, Beispielkarten mit Bild, nummerierte Schritte ===== */
+const plain=h=>h.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+/* Wort mit hervorgehobenem Buchstaben (letztes Vorkommen bei Verlängern, erstes sonst) */
+function hlWord(w,h,last,cls){const parts=w.split('-').join('­');const i=h?(last?w.lastIndexOf(h):w.indexOf(h)):-1;
+ if(i<0)return esc(w);return esc(w.slice(0,i))+'<span class="'+(cls||'hl')+'">'+esc(h)+'</span>'+esc(w.slice(i+h.length))}
+function demoHtml(id,d){
+ const pic=d.pic?'<span class="dpic" aria-hidden="true">'+d.pic+'</span>':'';let body='';
+ if(id==='schwingen'){
+  const parts=d.w.split('-');
+  body='<div class="dword">'+parts.map(p=>{const inf=sylOf(p),kg=inf.v.indexOf(1);return '<span class="dsy">'+inf.u.map((u,i)=>'<span class="dl'+(i===kg?' k':'')+'">'+esc(u)+'</span>').join('')+'</span>'}).join('')+'</div><p class="dcap">Silben schwingen · 👑 = Vokal</p>'}
+ else if(id==='verlaengern'){
+  body='<div class="dflow"><div class="dbox"><div class="dword s">'+hlWord(d.a,d.hl,true,'dl q')+'</div><small>Hörst du es?</small></div><span class="darr" aria-hidden="true">➜<i>länger</i></span><div class="dbox"><div class="dword s">'+hlWord(d.b,d.hl,true,'dl ok')+'</div><small>Jetzt hörst du es!</small></div></div>'}
+ else if(id==='ableiten'){
+  body='<div class="dflow"><div class="dbox"><div class="dword s">'+hlWord(d.a,d.x,false,'dl q')+'</div><small>Wort</small></div><span class="darr" aria-hidden="true">⬅<i>kommt von</i></span><div class="dbox"><div class="dword s">'+hlWord(d.b,d.y,false,'dl ok')+'</div><small>verwandtes Wort</small></div></div>'}
+ else if(id==='merken'){
+  body='<div class="dword">'+hlWord(d.w,d.hl,false,'dl st')+'</div><p class="dcap">Hier ist die <b>Stolperstelle</b>!</p>'}
+ else if(id==='gross'){
+  body='<div class="dsent">'+wortartenHtml(tokens(d.s))+'</div>'}
+ else if(id==='bausteine'){
+  body='<div class="dflow bs">'+d.p.map((p,i)=>'<span class="dblk b'+(i%3)+'">'+esc(p)+'</span>').join('<span class="dplus" aria-hidden="true">+</span>')+'<span class="dplus" aria-hidden="true">=</span><span class="dfull">'+esc(d.p[0]+d.p.slice(1).join('').toLowerCase())+'</span></div>'}
+ return '<figure class="dcard">'+pic+'<div class="dbody">'+body+'</div></figure>'}
+function stratPage(id){
+ const s=SBY[id],hw=HOW[id],nr=STR.findIndex(x=>x.id===id)+1;
+ let h=tb(esc(s.n),'hub')+'<main class="stratm" style="--c:'+s.c+';--d:'+s.d+'"><section class="akte"><div class="sy">'+symSvg(id,120)+'</div><div><p class="ex">Strategie-Akte '+nr+'</p><h2>'+esc(hw.h)+'</h2></div></section>';
+ h+='<aside class="merk"><span class="mstamp" aria-hidden="true">Merke</span><p>'+hw.m+'</p></aside>';
+ if(hw.demo&&hw.demo.length)h+='<div class="demos" role="group" aria-label="Beispiele">'+hw.demo.map(d=>demoHtml(id,d)).join('')+'</div>';
+ h+='<ol class="steps2">'+hw.s.map((x,i)=>'<li><span class="num" aria-hidden="true">'+(i+1)+'</span><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div></li>').join('')+'</ol>';
+ if(hw.tip)h+='<aside class="aufpass"><span class="atag" aria-hidden="true">Detektiv-Tipp</span><p>'+hw.tip+'</p></aside>';
+ h+='<div class="ctr2"><button class="big" data-act="game:'+id+'">🔍 Fall lösen<small>6 Übungen</small></button><button class="chip" id="vl">🔊 Vorlesen</button></div></main>';
+ setMain(h);bindTop();
+ $('#vl').addEventListener('click',()=>say(plain(hw.h+'. '+hw.m+' '+hw.s.map(x=>x[0]+'. '+x[1]).join(' ')+(hw.tip?' '+hw.tip:''))))}
+
+/* ===== Wortdetektive · Übungen (je Strategie) ===== */
+const later=(host,fn,ms)=>setTimeout(()=>{if(host.isConnected)fn()},ms);
+const T=h=>{const t=$('#task');if(t)t.innerHTML=h};
+const FB=(host,msg,ok)=>{const f=$('.fb',host)||$('#fb');if(f){f.className='fb'+(ok===true?' ok':ok===false?' no':'');f.innerHTML=msg}};
+/* Silbenbögen unter einer Buchstabenreihe, die aneinanderhängen. groups: Listen von Tile-Indizes */
+function drawArcs(box,tiles,groups,cls){
+ const old=$('.arcsvg',box);if(old)old.remove();
+ const br=box.getBoundingClientRect(),rs=tiles.map(t=>t.getBoundingClientRect());
+ if(!rs.length||!br.width)return;
+ const bottom=Math.max.apply(null,rs.map(r=>r.bottom))-br.top+4,d=Math.min(30,Math.max(20,rs[0].height*.34));
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('class','arcsvg'+(cls?' '+cls:''));svg.setAttribute('width',br.width);svg.setAttribute('height',bottom+d+10);svg.setAttribute('aria-hidden','true');
+ svg.style.cssText='position:absolute;left:0;top:0;pointer-events:none;overflow:visible';
+ let xs=[];
+ groups.forEach((g,k)=>{const a=rs[g[0]],b=rs[g[g.length-1]];
+  const x0=k===0?a.left-br.left-4:(rs[groups[k-1][groups[k-1].length-1]].right+a.left)/2-br.left,
+        x1=k===groups.length-1?b.right-br.left+4:(b.right+rs[groups[k+1][0]].left)/2-br.left;
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d','M'+x0.toFixed(1)+' '+bottom+' C'+x0.toFixed(1)+' '+(bottom+d*1.35)+' '+x1.toFixed(1)+' '+(bottom+d*1.35)+' '+x1.toFixed(1)+' '+bottom);
+  p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','6');p.setAttribute('stroke-linecap','round');svg.appendChild(p)});
+ box.appendChild(svg);box.style.paddingBottom=(d+16)+'px'}
+const grp=(n,cuts)=>{const g=[];let from=0;cuts.concat([n]).forEach(c=>{const a=[];for(let i=from;i<c;i++)a.push(i);g.push(a);from=c});return g};
+const OL=o=>o===''?'<span aria-label="kein Buchstabe">–</span>':esc(o);
+const Sty=id=>'<span class="sm">'+symSvg(id,34)+'</span>';
+const hint=(host,html)=>FB(host,'<span class="fx" aria-hidden="true">🦊</span> '+html);
+/* ---- 1. Silben schwingen und Vokale ---- */
+function roundSK(host,w,done){
+ const info=sylOf(w),us=info.u,n=us.length;let cuts=new Set(),phase=1,fails=0,first=true,kings=new Set(),locked=false;
+ host.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="wbox" id="wb"></div><div class="ctr2"><button class="big sm" id="pk">✔ Prüfen</button><button class="chip" id="zm" hidden>👀 Zeig’s mir</button></div><p class="fb" id="fb" role="status"></p>';
+ const wb=$('#wb',host),pk=$('#pk',host),zm=$('#zm',host);
+ const play=()=>say(w);$('#hs',host).addEventListener('click',play);later(host,play,250);
+ const sorted=()=>Array.from(cuts).sort((a,b)=>a-b);
+ function draw(){
+  let h='<div class="wrow">';
+  us.forEach((u,i)=>{
+   if(i>0){const c=cuts.has(i);h+='<button class="gp'+(c?' cut':'')+'" data-i="'+i+'"'+(phase!==1?' disabled':'')+' aria-pressed="'+c+'" aria-label="Silbengrenze zwischen '+esc(us[i-1])+' und '+esc(u)+'"><i></i></button>'}
+   const kg=kings.has(i),vw=info.v[i];
+   h+=phase===2?'<button class="lt'+(kg?' king':'')+'" data-i="'+i+'" aria-pressed="'+kg+'" aria-label="Buchstabe '+esc(u)+'">'+esc(u)+'</button>':'<span class="lt">'+esc(u)+'</span>'});
+  h+='</div>';wb.innerHTML=h;
+  const tiles=$$('.lt',wb);drawArcs(wb,tiles,grp(n,sorted()));
+  $$('.gp',wb).forEach(b=>b.addEventListener('click',()=>{if(locked||phase!==1)return;const i=+b.dataset.i;cuts.has(i)?cuts.delete(i):cuts.add(i);sfx.tick();FB(host,'');draw()}));
+  $$('button.lt',wb).forEach(b=>b.addEventListener('click',()=>{if(locked||phase!==2)return;const i=+b.dataset.i;kings.has(i)?kings.delete(i):kings.add(i);sfx.tick();FB(host,'');draw()}))}
+ function stepTask(){T(phase===1?'Sprich das Wort langsam mit und <b>schwinge die Silben</b>. Tippe auf die Lücke, wo eine Silbe endet.':'In jeder Silbe wohnt ein <b>Vokal</b> 👑. Tippe ihn in jeder Silbe an.')}
+ stepTask();draw();
+
+ zm.addEventListener('click',()=>{if(locked)return;first=false;if(phase===1){cuts=new Set(info.cuts)}else{kings=new Set();grp(n,info.cuts).forEach(g=>{const k=g.find(i=>info.v[i]);if(k!=null)kings.add(k)})}draw();hint(host,'So sieht es richtig aus. Mach es beim nächsten Wort allein.')});
+ pk.addEventListener('click',()=>{if(locked)return;
+  if(phase===1){const a=sorted().join(','),b=info.cuts.join(',');
+   if(a===b){sfx.ok();phase=2;kings=new Set();stepTask();draw();zm.hidden=true;fails=0;hint(host,'Richtig geschwungen: <b>'+esc(info.sy.join(' – '))+'</b>. Jetzt die Vokale!')}
+   else{fails++;first=false;sfx.no();const too=cuts.size>info.cuts.length?'zu viele Silben':cuts.size<info.cuts.length?'zu wenige Silben':'die Grenzen sitzen anders';hint(host,'Noch nicht ganz: Du hast '+too+'. Sprich das Wort langsam und klatsche bei jeder Silbe.');if(fails>=2)zm.hidden=false}}
+  else{const g=grp(n,info.cuts);let ok=true,msg='';
+   g.forEach(gr=>{const ks=gr.filter(i=>kings.has(i));if(ks.length!==1||!info.v[ks[0]])ok=false});
+   if(ok){locked=true;sfx.ok();pk.disabled=true;zm.hidden=true;hint(host,'Alle Vokale gefunden!'+(/(el|en|er)$/.test(w)?' Auch in der letzten Silbe <b>-'+esc(w.slice(-2))+'</b> steckt einer: das e. Man hört es kaum, aber man schreibt es.':''));$$('.lt',wb).forEach(t=>t.disabled=true);later(host,()=>done(first),1500)}
+   else{fails++;first=false;sfx.no();hint(host,'In jeder Silbe wohnt genau ein <b>Vokal</b> (a e i o u, ä ö ü, au äu ei eu ie).');if(fails>=2)zm.hidden=false}}})}
+/* ---- 2. Schwingen: kurz oder lang, doppelter Konsonant ---- */
+function roundDK(host,it,done){
+ const info=sylOf(it.w);let first=true,step=1;
+ host.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="wbox" id="wb"></div><div class="opts" id="op"></div><p class="fb" id="fb" role="status"></p>';
+ const wb=$('#wb',host),op=$('#op',host);const play=()=>say(it.w);$('#hs',host).addEventListener('click',play);later(host,play,250);
+ const wrow=(txt,gapAt)=>{const us=unitsOf(txt.replace('_','\u0001')).map(u=>u==='\u0001'?'_':u);return us};
+ function showWord(filled){
+  const parts=it.g.split('_'),h='<div class="wrow xl">'+Array.from(parts[0]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+(filled?'<span class="lt hole ok">'+esc(filled)+'</span>':'<span class="lt hole">?</span>')+Array.from(parts[1]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+'</div>';
+  wb.innerHTML=h}
+ function s1(){step=1;showWord();T('Sprich das Wort langsam: <b>'+esc(info.sy.join('-'))+'</b>. Wird der Vokal in der ersten Silbe <b>kurz</b> oder <b>lang</b> gesprochen?');
+  op.innerHTML='<button class="op" data-a="kurz"><b>kurz</b><small>Zim-mer</small></button><button class="op" data-a="lang"><b>lang</b><small>Na-se</small></button>';
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.l){sfx.ok();b.classList.add('good');later(host,s2,700)}else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,'Sprich das Wort noch einmal und schwinge: Der Vokal in der ersten Silbe klingt '+(it.l==='kurz'?'kurz.':'lang.'))}}))}
+ function s2(){step=2;showWord();T('Welche Schreibung passt? '+(it.l==='kurz'?'Nach einem <b>kurzen</b> Vokal …':'Nach einem <b>langen</b> Vokal …'));
+  const opts=sh([it.a,it.b]);op.innerHTML=opts.map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+esc(o)+'</b></button>').join('');
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.a){sfx.ok();showWord(it.a);$$('.op',op).forEach(x=>x.disabled=true);b.classList.add('good');
+    const word=it.g.replace('_',it.a);wb.innerHTML='<div class="wrow xl">'+unitsOf(word).map(u=>'<span class="lt">'+esc(u)+'</span>').join('')+'</div>';
+    const tiles=$$('.lt',wb);const inf=sylOf(word);requestAnimationFrame(()=>drawArcs(wb,tiles,grp(inf.u.length,inf.cuts)));
+    hint(host,'<b>'+esc(inf.sy.join(' – '))+'</b>'+(it.l==='kurz'?': Nach kurzem Vokal folgt ein doppelter Konsonant (ck statt kk, tz statt zz).':': Nach langem Vokal steht nur ein Konsonant (oder ß).'));say(word);later(host,()=>done(first),2400)}
+   else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,it.l==='kurz'?'Denke an die Regel: Nach einem kurzen Vokal kommt ein doppelter Konsonant (mm, ll, ss, tt), ck oder tz.':'Denke an die Regel: Nach einem langen Vokal steht nur ein Konsonant (oder ß).')}}))}
+ s1()}
+/* ---- 2b. Schwingen: Schwalaut und silbisches l/n (Gabel, Besen, Lehrer, Hase) ---- */
+const schwaArt=w=>/er$/.test(w)?'er':/(el|en)$/.test(w)?'eln':'e';
+function roundSL(host,it,done){
+ let first=true;const info=sylOf(it.w),art=schwaArt(it.w);
+ const wrong=[it.b1,it.b2].filter(Boolean);
+ host.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="wbox" id="wb"><div class="wrow xl"><span class="lt hole">?</span></div></div><div class="opts" id="op"></div><p class="fb" id="fb" role="status"></p>';
+ const wb=$('#wb',host),op=$('#op',host);wb.style.marginTop='30px';const play=()=>say(it.w);$('#hs',host).addEventListener('click',play);later(host,play,250);
+ T(art==='er'?'Sprich das Wort langsam und schwinge die Silben. Am Ende klingt es fast wie <b>a</b>. Wie schreibt man das Wort?':art==='eln'?'Sprich das Wort langsam und schwinge die Silben. In der letzten Silbe hörst du das <b>e</b> kaum. Wie schreibt man das Wort?':'Sprich das Wort langsam und schwinge die Silben. Am Ende klingt es fast wie <b>a</b>. Wie schreibt man das Wort?');
+ op.innerHTML=sh([it.w].concat(wrong)).map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+esc(o)+'</b></button>').join('');
+ $$('.op',op).forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.a===it.w){sfx.ok();$$('.op',op).forEach(x=>x.disabled=true);b.classList.add('good');
+   const us=info.u,g=grp(us.length,info.cuts),kings=new Set();g.forEach(gr=>{const k=gr.find(i=>info.v[i]);if(k!=null)kings.add(k)});
+   wb.innerHTML='<div class="wrow xl">'+us.map((u,i)=>'<span class="lt'+(kings.has(i)?' king':'')+'">'+esc(u)+'</span>').join('')+'</div>';
+   const tiles=$$('.lt',wb);requestAnimationFrame(()=>drawArcs(wb,tiles,g));
+   const last=info.sy[info.sy.length-1];
+   hint(host,'<b>'+esc(info.sy.join(' – '))+'</b>: '+(art==='er'?'Am Ende klingt „er“ fast wie a. Geschrieben wird aber <b>er</b>, denn auch hier wohnt ein Vokal: das e.':art==='eln'?'Auch wenn man in <b>'+esc(last)+'</b> das e kaum hört: Jede Silbe braucht einen Vokal. Hier ist es das e.':'Am Ende klingt das e fast wie ein a. Geschrieben wird <b>e</b>.'));
+   say(it.w);later(host,()=>done(first),2600)}
+  else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;
+   hint(host,art==='er'?'Am Wortende hörst du ein a. Geschrieben wird aber <b>-er</b>. Jede Silbe braucht einen Vokal.':art==='eln'?'Auch wenn du kein e hörst: Jede Silbe braucht einen Vokal.':'Am Wortende klingt das e fast wie ein a. Man schreibt aber e.')}}))}
+/* ---- 3. Verlängern ---- */
+function roundVK(host,it,done){
+ let first=true;const K=VKIND[it.k];
+ host.innerHTML='<div class="wbox"><div class="wrow xl" id="wr"></div></div><div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="opts" id="op"></div><p class="fb" id="fb" role="status"></p>';
+ const wr=$('#wr',host),op=$('#op',host);$('#hs',host).addEventListener('click',()=>say(it.w));later(host,()=>say(it.w),250);
+ const fill=(txt,hole)=>{const p=it.g.split('_');wr.innerHTML=Array.from(p[0]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+(hole?'<span class="lt hole ok">'+esc(hole)+'</span>':'<span class="lt hole">?</span>')+Array.from(p[1]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')};
+ fill();
+ function s1(){T((it.a==='h'?'Am Wortende hörst du vielleicht kein <b>h</b>. ':'Am Wortende ist es nicht sicher. ')+'Wie kannst du das Wort <b>verlängern</b>? <small>('+esc(K.art)+')</small>');
+  op.innerHTML=VKK.map(k=>'<button class="op" data-a="'+k+'"><b>'+VKIND[k].n+'</b><small>'+esc(VKIND[k].s)+'</small></button>').join('');
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.k){sfx.ok();b.classList.add('good');later(host,s2,600)}else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,'<b>'+esc(it.w)+'</b> ist ein '+esc(K.art)+'. Das verlängerst du so: <b>'+K.n+'</b>.')}}))}
+ function s2(){say(it.l);
+  const syl=sylAmb(it.l)?{sy:[it.l]}:sylOf(it.l);T('Verlängert: <b>'+esc(it.w)+' → '+esc(syl.sy.join('-'))+'</b>. Jetzt hörst du es genau. Welcher Buchstabe fehlt?');
+  op.innerHTML=sh([it.a,it.b]).map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+OL(o)+'</b></button>').join('');
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.a){sfx.ok();$$('.op',op).forEach(x=>x.disabled=true);b.classList.add('good');fill(0,it.a);
+    const full=it.g.replace('_',it.a);hint(host,'Richtig: <b>'+esc(full)+'</b>, denn <b>'+esc(syl.sy.join('-'))+'</b> mit '+esc(it.a)+(it.a==='h'?'. Das h ist beim Verlängern hörbar.':'.'));later(host,()=>done(first),2200)}
+   else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,'Sprich <b>'+esc(syl.sy.join('-'))+'</b> noch einmal. Hörst du das '+esc(it.a)+'?')}}))}
+ s1()}
+/* ---- 4. Ableiten ---- */
+function roundAB(host,it,done,pool){
+ let first=true;
+ host.innerHTML='<div class="wbox"><div class="wrow xl" id="wr"></div></div><div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="opts" id="op"></div><p class="fb" id="fb" role="status"></p>';
+ const wr=$('#wr',host),op=$('#op',host);$('#hs',host).addEventListener('click',()=>say(it.w));later(host,()=>say(it.w),250);
+ const fill=hole=>{const p=it.g.split('_');wr.innerHTML=Array.from(p[0]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+(hole?'<span class="lt hole ok">'+esc(hole)+'</span>':'<span class="lt hole">?</span>')+Array.from(p[1]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')};
+ fill();
+ const stems=(pool||AB).map(x=>x.s).filter(Boolean);
+ function s1(){
+  const NONE='Kein verwandtes Wort mit a';let opts;
+  if(it.s)opts=sh([it.s].concat(sh(stems.filter(x=>x!==it.s)).slice(0,2)));
+  else opts=sh([NONE].concat(sh(stems).slice(0,2)));
+  T('Ist es ein <b>'+esc(it.a.toLowerCase())+'</b> oder ein <b>'+esc(it.b.toLowerCase())+'</b>? Suche ein verwandtes Wort mit <b>a</b> oder <b>au</b>.');
+  op.innerHTML=opts.map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+esc(o)+'</b></button>').join('');
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{const right=it.s?b.dataset.a===it.s:b.dataset.a===NONE;
+   if(right){sfx.ok();b.classList.add('good');later(host,s2,600)}
+   else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,it.s?'Das passt nicht zur Wortfamilie. Suche ein Wort mit a oder au, das mit <b>'+esc(it.w)+'</b> verwandt ist.':'Zu <b>'+esc(it.w)+'</b> gibt es kein verwandtes Wort mit a. Dann schreibt man e.')}}))}
+ function s2(){
+  T(it.s?'<b>'+esc(it.w)+'</b> kommt von <b>'+esc(it.s)+'</b>. Welche Schreibung passt?':'Es gibt kein verwandtes Wort mit a. Welche Schreibung passt?');
+  op.innerHTML=sh([it.a,it.b]).map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+esc(o)+'</b></button>').join('');
+  $$('.op',op).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.a){sfx.ok();$$('.op',op).forEach(x=>x.disabled=true);b.classList.add('good');fill(it.a);
+    hint(host,it.s?'<b>'+esc(it.w)+'</b> ← <b>'+esc(it.s)+'</b>: mit '+esc(it.a)+', weil a/au im verwandten Wort.':'<b>'+esc(it.w)+'</b> schreibt man mit '+esc(it.a)+', denn es gibt kein verwandtes Wort mit a.');say(it.w);later(host,()=>done(first),2400)}
+   else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,it.s?'Schau auf das verwandte Wort <b>'+esc(it.s)+'</b>: Dort steht a oder au.':'Ohne verwandtes Wort mit a schreibt man e.')}}))}
+ s1()}
+/* ---- 5. Merken: Wort ansehen, abdecken, aus Buchstaben bauen ---- */
+function hl(w,h){const i=h?w.indexOf(h):-1;if(i<0)return esc(w);return esc(w.slice(0,i))+'<mark>'+esc(h)+'</mark>'+esc(w.slice(i+h.length))}
+function memoWord(host,o,done){
+ /* o: {w, h:Stolperstelle, show:true|false (erst ansehen), tips:html, again:true erlaubt Nochmal-Ansehen} */
+ let first=true,peeked=false;
+ const w=o.w;let phase=o.show?'look':'build',typed=!!DB.cfg.typ;
+ host.innerHTML='<div class="memo" id="mm"></div><p class="fb" id="fb" role="status"></p>';
+ const mm=$('#mm',host);
+ function look(){phase='look';mm.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="bigword">'+hl(w,o.h)+'</div>'+(o.tips?'<div class="tipbox">'+o.tips+'</div>':'')+'<div class="ctr2"><button class="big sm" id="gm">Ich hab’s gemerkt – abdecken</button></div>';
+  T('Schau das Wort genau an. Sprich es leise mit und merke dir die Stelle.'+(o.h?' Die <mark>Stolperstelle</mark> ist farbig.':''));
+  $('#hs',host).addEventListener('click',()=>say(w));say(w);$('#gm',host).addEventListener('click',()=>{sfx.tick();build()})}
+ function build(){phase='build';
+  const letters=Array.from(w),extra=sh(Array.from('aeioulnrstmbdgkpfhw').filter(c=>letters.indexOf(c)<0)).slice(0,3);
+  const tiles=sh(letters.map((c,i)=>({c:c,i:i})).concat(extra.map((c,i)=>({c:c,i:100+i}))));
+  let cur=[],tv='';
+  const slotHtml=a=>{const n=Math.max(w.length,a.length);let h='';for(let i=0;i<n;i++)h+='<span class="slot'+(a[i]?' sf':'')+(i>=w.length?' x':'')+'">'+(a[i]?esc(a[i]):'')+'</span>';return h};
+  const draw=()=>{mm.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button>'+(o.peek!==false?'<button class="chip" id="pk2">👀 Noch einmal ansehen</button>':'')+'<button class="chip" id="kb" aria-pressed="'+typed+'">⌨ '+(typed?'Buchstaben-Kärtchen':'Tippen')+'</button></div>'+
+    '<div class="slots" id="sl" style="--n:'+w.length+'" aria-label="Dein Wort" aria-live="polite">'+slotHtml(typed?Array.from(tv):cur.map(x=>x.c))+'</div>'+
+    (typed?'<div class="ctr2 tirow"><input id="ti" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Wort schreiben" maxlength="'+(w.length+4)+'" value="'+esc(tv)+'"><button class="big sm" id="tc">✔ Prüfen</button></div>'
+     :'<div class="keys" id="ks">'+tiles.map(t=>'<button class="key" data-i="'+t.i+'"'+(cur.some(x=>x.i===t.i)?' disabled':'')+'>'+esc(t.c)+'</button>').join('')+'</div><div class="ctr2"><button class="chip" id="bk">⌫ Zurück</button></div>');
+   T('Schreibe das Wort aus dem Kopf: '+(typed?'Tippe es ein.':'Tippe die Buchstaben der Reihe nach an.')+(o.show&&!peeked?'':' <small>(Ohne Hinsehen)</small>'));
+   $('#hs',host).addEventListener('click',()=>say(w));
+   const pk2=$('#pk2',host);pk2&&pk2.addEventListener('click',()=>{first=false;peeked=true;look()});
+   $('#kb',host).addEventListener('click',()=>{typed=!typed;DB.cfg.typ=typed?1:0;save();cur=[];tv='';draw()});
+   if(typed){const ti=$('#ti',host),tc=$('#tc',host);const chk=()=>{const v=ti.value.trim();if(v===w){good()}else{first=false;sfx.no();hint(host,v.toLowerCase()===w.toLowerCase()?'Fast! Achte auf Groß und klein.':'Noch nicht richtig. Schau dir die Stolperstelle noch einmal an.');ti.select()}};tc.addEventListener('click',chk);ti.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});ti.addEventListener('input',()=>{tv=ti.value;$('#sl',host).innerHTML=slotHtml(Array.from(tv))});ti.addEventListener('focus',()=>setTimeout(()=>{const sl=$('#sl',host);sl&&sl.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'})},350));ti.focus()}
+   else{$$('.key',mm).forEach(b=>b.addEventListener('click',()=>{const t=tiles.find(x=>x.i==b.dataset.i);if(cur.length>=w.length)return;cur.push(t);sfx.tick();
+      if(cur.length===w.length){const v=cur.map(x=>x.c).join('');if(v===w){draw();good()}else{first=false;sfx.no();draw();hint(host,'Noch nicht ganz. Du hast <b>'+esc(v)+'</b> gelegt. Schau dir das Wort noch einmal an.');cur=[];later(host,()=>{draw()},900)}}else draw()}));
+    $('#bk',host).addEventListener('click',()=>{cur.pop();draw()})}};
+  draw()}
+ function good(){sfx.ok();phase='done';hint(host,'Richtig! <b>'+esc(w)+'</b>');$$('.key,.chip,.big',mm).forEach(x=>x.disabled=true);$$('.slot',mm).forEach(s=>s.classList.add('ok'));say(w);later(host,()=>done(first&&!peeked),1500)}
+ o.show?look():build()}
+function roundME(host,it,done,i){
+ const foto=(i%2===0);
+ if(foto){memoWord(host,{w:it.w,h:it.h,show:true,tips:'<span class="tp">'+symSvg('merken',30)+'<span>Merkwort: Manche Wörter kann man nicht herleiten. Du musst sie dir merken.</span></span>'},done);return}
+ let first=true;
+ host.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="opts" id="op"></div><p class="fb" id="fb" role="status"></p>';
+ $('#hs',host).addEventListener('click',()=>say(it.w));later(host,()=>say(it.w),250);
+ T('Welche Schreibweise ist richtig? Achte auf die <mark>Stolperstelle</mark>.');
+ const opts=sh([it.w].concat(it.bad));
+ $('#op',host).innerHTML=opts.map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+esc(o)+'</b></button>').join('');
+ $$('.op',host).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.a===it.w){sfx.ok();$$('.op',host).forEach(x=>x.disabled=true);b.classList.add('good');b.innerHTML='<b>'+hl(it.w,it.h)+'</b>';hint(host,'Richtig: <b>'+esc(it.w)+'</b>. Merke dir die Stolperstelle!');later(host,()=>done(first),1800)}else{first=false;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,'Das sieht so aus, wie man es hört. Aber es ist ein <b>Merkwort</b>. Schau dir die Stolperstelle an.')}}))}
+/* ---- 6. Groß oder klein? ---- */
+const KINDS={Ding:'Ein Ding',Tier:'Ein Tier',Mensch:'Ein Mensch',Pflanze:'Eine Pflanze',Ort:'Ein Ort',Zeit:'Eine Zeit',Gefühl:'Ein Gefühl',Gedanke:'Ein Gedanke'};
+const WSHORT={Verb:'Verb',Adjektiv:'Adjektiv',Artikel:'Artikel',Pronomen:'Pronomen','Präposition':'Präposition',Bindewort:'Bindewort',Adverb:'Adverb'};
+function tokens(s){const raw=s.replace(/[.!?]$/,'').split(' ');return raw.map((t,i)=>{let nom=false;if(t.charAt(0)==='*'){nom=true;t=t.slice(1)}const lw=t.toLowerCase();let nm=NOMEN[lw];if(nom)nm={n:t,art:'',pl:'–',kind:'Nominalisierung',prev:(raw[i-1]||'').replace('*','').toLowerCase()};return {t:t,lw:lw,noun:!!nm,nm:nm,wa:nm?'Nomen':(WART[lw]||''),start:i===0,cap:!!nm||i===0}})}
+function probeHtml(k){
+ if(k.noun){const m=k.nm;
+  if(m.kind==='Nominalisierung')return '<div class="probe"><b>'+esc(m.n)+': ein Verb oder Adjektiv wird zum Nomen</b><ul><li class="y">✔ Davor steht ein Artikel: <b>'+esc(m.prev)+'</b></li><li class="y">✔ Man kann <b>das</b> oder <b>etwas</b> davor setzen: das '+esc(m.n)+'</li></ul><span>Nach <b>das</b>, <b>dem</b>, <b>beim</b>, <b>zum</b>, <b>im</b>, <b>etwas</b>, <b>nichts</b> und <b>viel</b> schreibt man das Wort <b>groß</b>.</span></div>';
+  if(m.kind==='Name')return '<div class="probe"><b>'+esc(m.n)+': ein Name</b><ul><li class="y">✔ Namen von Menschen, Tieren und Orten sind Nomen.</li></ul><span>Namen schreibt man immer <b>groß</b>.</span></div>';
+  return '<div class="probe"><b>Nomenprobe: '+esc(m.n)+'</b><ul><li class="y">✔ Artikel davor? <b>'+esc(m.art)+' '+esc(m.n)+'</b></li><li class="y">✔ '+(m.pl==='–'?'Plural? – (hier gibt es keine, aber die anderen Fragen stimmen)':'Plural? <b>'+esc(m.pl)+'</b>')+'</li><li class="y">✔ '+esc(KINDS[m.kind]||'Ein Ding')+(m.kind==='Gefühl'||m.kind==='Gedanke'?' (man kann es nicht anfassen)':'')+'</li></ul><span>Zwei von drei Fragen mit Ja: Nomen, also <b>groß</b>.</span></div>'}
+ const wi=WINFO[k.wa];
+ return '<div class="probe"><b>'+esc(k.lw)+(wi?': '+esc(wi[0]):'')+'</b>'+(wi?'<p class="wi">'+esc(wi[1])+'</p>':'')+'<ul><li class="n">✘ Artikel davor? „der/die/das '+esc(k.lw)+'“ geht nicht.</li><li class="n">✘ Plural? Gibt es nicht.</li></ul><span>Kein Nomen, also <b>klein</b>'+(k.start?', aber am Satzanfang: groß':'')+'.</span></div>'}
+function wortartenHtml(ks){return '<div class="wa" aria-label="Wortarten im Satz">'+ks.map(k=>{const noun=k.noun;return '<span class="wk'+(noun?' nn':'')+'"><b>'+esc(noun?k.nm.n:(k.start?k.lw.charAt(0).toUpperCase()+k.lw.slice(1):k.lw))+'</b><i>'+esc(noun?(k.nm.kind==='Name'?'Name (Nomen)':'Nomen'):(WSHORT[k.wa]||'Wort'))+'</i></span>'}).join('')+'</div>'}
+function roundGK(host,sent,done){
+ const ks=tokens(sent);let first=true,sel=new Set(),probe=-1,locked=false;
+ host.innerHTML='<div class="sent" id="st" role="group" aria-label="Satz"></div><div class="ctr2"><button class="big sm" id="pk">✔ Prüfen</button><button class="chip" id="np">🔍 Wortart prüfen</button></div><div id="pb"></div><p class="fb" id="fb" role="status"></p>';
+ T('Tippe alle Wörter an, die du <b>großschreibst</b>: den Satzanfang und alle Nomen. Verben, Adjektive und Artikel bleiben klein.');
+ const st=$('#st',host);
+ const draw=()=>{st.innerHTML=ks.map((k,i)=>{const on=sel.has(i),t=on?k.lw.charAt(0).toUpperCase()+k.lw.slice(1):k.lw;return '<button class="wd'+(on?' on':'')+(probe===i?' pr':'')+'" data-i="'+i+'" aria-pressed="'+on+'">'+esc(t)+'</button>'}).join(' ')+'<span class="dot">.</span>';
+  $$('.wd',st).forEach(b=>b.addEventListener('click',()=>{if(locked)return;const i=+b.dataset.i;if(probeMode){probe=i;$('#pb',host).innerHTML=probeHtml(ks[i]);draw();return}sel.has(i)?sel.delete(i):sel.add(i);sfx.tick();FB(host,'');draw()}))};
+ let probeMode=false;
+ $('#np',host).addEventListener('click',()=>{probeMode=!probeMode;$('#np',host).setAttribute('aria-pressed',probeMode);$('#np',host).classList.toggle('on',probeMode);if(!probeMode){probe=-1;$('#pb',host).innerHTML=''}hint(host,probeMode?'Tippe jetzt ein Wort an. Ich zeige dir seine Wortart.':'Weiter mit dem Großschreiben!');draw()});
+ draw();
+ $('#pk',host).addEventListener('click',()=>{if(locked)return;probeMode=false;$('#np',host).classList.remove('on');
+  const wrong=[],miss=[];ks.forEach((k,i)=>{const on=sel.has(i);if(on&&!k.cap)wrong.push(i);if(!on&&k.cap)miss.push(i)});
+  if(!wrong.length&&!miss.length){locked=true;sfx.ok();hint(host,'Richtig! Alle Nomen und der Satzanfang sind groß. Verben, Adjektive und Artikel bleiben klein.');probe=-1;$('#pb',host).innerHTML=wortartenHtml(ks);draw();later(host,()=>done(first),3600)}
+  else{first=false;sfx.no();const i=wrong.length?wrong[0]:miss[0];probe=i;$('#pb',host).innerHTML=probeHtml(ks[i]);
+   hint(host,wrong.length?'<b>'+esc(ks[i].lw)+'</b> '+(ks[i].wa&&WINFO[ks[i].wa]?'ist ein <b>'+esc(WINFO[ks[i].wa][0].split(' ')[0])+'</b> und wird klein geschrieben.':'schreibt man klein.')+' Tippe auf „Wortart prüfen“, wenn du es nachsehen willst.':miss.length?'Da fehlt noch ein Wort mit Großbuchstaben. Beginne beim Satzanfang und mache die Nomenprobe.':'');draw()}})}
+/* ---- 7. Wortbausteine ---- */
+function roundBS(host,it,done){
+ const full=it.w,us=unitsOf(full),parts=it.p;let first=true,cuts=new Set(),phase=1,fails=0;
+ const target=[];{const at={};let acc=0;us.forEach((u,i)=>{at[acc]=i;acc+=u.length});let pos=0;parts.slice(0,-1).forEach(p=>{pos+=p.length;target.push(at[pos])})}
+ host.innerHTML='<div class="hw"><button class="chip hear" id="hs">🔊 Hören</button></div><div class="wbox" id="wb"></div><div class="ctr2" id="c2"><button class="big sm" id="pk">✔ Prüfen</button></div><div class="opts" id="op" hidden></div><p class="fb" id="fb" role="status"></p>';
+ const wb=$('#wb',host);$('#hs',host).addEventListener('click',()=>say(full));later(host,()=>say(full),250);
+ const draw=()=>{let h='<div class="wrow">';us.forEach((u,i)=>{if(i>0)h+='<button class="gp'+(cuts.has(i)?' cut':'')+'" data-i="'+i+'"'+(phase!==1?' disabled':'')+' aria-pressed="'+cuts.has(i)+'" aria-label="Schnitt zwischen '+esc(us[i-1])+' und '+esc(u)+'"><i></i></button>';h+='<span class="lt">'+esc(u)+'</span>'});h+='</div>';wb.innerHTML=h;
+  const tl=$$('.lt',wb),cs=Array.from(cuts).sort((a,b)=>a-b),g=grp(us.length,cs);drawArcs(wb,tl,g,'bs');
+  $$('.gp',wb).forEach(b=>b.addEventListener('click',()=>{if(phase!==1)return;const i=+b.dataset.i;cuts.has(i)?cuts.delete(i):cuts.add(i);sfx.tick();FB(host,'');draw()}))};
+ T('Dieses Wort ist aus <b>Wortbausteinen</b> gebaut. Tippe auf die Lücken, wo ein Baustein aufhört. <small>('+parts.length+' Bausteine)</small>');draw();
+ $('#pk',host).addEventListener('click',()=>{if(phase!==1)return;
+  const a=Array.from(cuts).sort((x,y)=>x-y).join(','),b=target.join(',');
+  if(a===b){sfx.ok();phase=2;draw();$('#c2',host).hidden=true;
+   T('Die Bausteine: <b>'+esc(parts.join(' + '))+'</b>. Jeder Baustein behält seine Schreibung. Welcher Buchstabe fehlt?');
+   const p=it.g.split('_');wb.innerHTML='<div class="wrow xl">'+Array.from(p[0]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+'<span class="lt hole">?</span>'+Array.from(p[1]).map(c=>'<span class="lt">'+esc(c)+'</span>').join('')+'</div>';
+   const op=$('#op',host);op.hidden=false;op.innerHTML=sh([it.a,it.b]).map(o=>'<button class="op" data-a="'+esc(o)+'"><b>'+OL(o)+'</b></button>').join('');
+   $$('.op',op).forEach(bt=>bt.addEventListener('click',()=>{if(bt.dataset.a===it.a){sfx.ok();$$('.op',op).forEach(x=>x.disabled=true);bt.classList.add('good');
+     wb.innerHTML='<div class="wrow xl">'+unitsOf(full).map(u=>'<span class="lt">'+esc(u)+'</span>').join('')+'</div>';const tl2=$$('.lt',wb);requestAnimationFrame(()=>drawArcs(wb,tl2,grp(us.length,target),'bs'));
+     hint(host,'<b>'+esc(parts.join(' + '))+'</b> = '+esc(full)+'. Der Baustein <b>'+esc(it.t)+'</b> bleibt gleich geschrieben.');say(full);later(host,()=>done(first),2600)}
+    else{first=false;sfx.no();bt.classList.add('bad');bt.disabled=true;hint(host,'Schau auf den Baustein <b>'+esc(it.t)+'</b>: So schreibt man ihn auch in anderen Wörtern.')}}))}
+  else{fails++;first=false;sfx.no();hint(host,cuts.size>target.length?'Das sind zu viele Schnitte. Das Wort hat '+parts.length+' Bausteine.':cuts.size<target.length?'Da fehlt noch ein Schnitt. Das Wort hat '+parts.length+' Bausteine.':'Die Schnitte sitzen anders. Welche Wörter kennst du in diesem Wort?');
+   if(fails>=2)hint(host,'Tipp: Der erste Baustein ist <b>'+esc(parts[0])+'</b>.')}})}
+
+/* ===== Detektivbüro bei Nacht: Szene (SVG, handgezeichnet) ===== */
+let _seed=7;const rr=()=>{_seed=(_seed*1664525+1013904223)%4294967296;return _seed/4294967296};
+function carSvg(p,col,dark,taxi){
+ return '<path d="M-2 18 L0 11 Q2 8 9 7 L19 4 Q26 1 38 1 L50 3 Q58 5 62 10 L68 13 L68 18 Z" fill="'+col+'"/>'+
+ '<path d="M22 4.5 Q27 2.5 37 2.5 L37 9 L21 9 Z M39 2.6 L48 4 L53 9 L39 9 Z" fill="#a9cdf0" fill-opacity=".85"/>'+
+ '<rect x="-2" y="17" width="70" height="3" fill="'+dark+'"/>'+(taxi?'<rect x="31" y="-3" width="9" height="4" rx="1" fill="#fff3a0"/>':'')+
+ '<circle cx="14" cy="20" r="5" fill="#0c0f16"/><circle cx="14" cy="20" r="2" fill="#9aa4b5"/><circle cx="54" cy="20" r="5" fill="#0c0f16"/><circle cx="54" cy="20" r="2" fill="#9aa4b5"/>'+
+ '<rect x="-3" y="12" width="3" height="3" rx="1" fill="#ff3b30"/><rect x="66" y="11" width="3" height="3" rx="1" fill="#fff6c0"/>'+
+ '<path d="M69 12.5 L135 3 L135 28 Z" fill="url(#'+p+'beam)"/>'}
+/* Nachtblick: 296 x 206 */
+function nachtblick(p){
+ let s='<defs>'+
+ '<linearGradient id="'+p+'sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030816"/><stop offset=".55" stop-color="#0f2250"/><stop offset="1" stop-color="#2b4780"/></linearGradient>'+
+ '<radialGradient id="'+p+'moonG"><stop offset="0" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="'+p+'lampG"><stop offset="0" stop-color="#ffc864" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'+
+ '<linearGradient id="'+p+'cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".34"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>'+
+ '<linearGradient id="'+p+'beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4be" stop-opacity=".65"/><stop offset="1" stop-color="#fff4be" stop-opacity="0"/></linearGradient>'+
+ '<linearGradient id="'+p+'road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset="1" stop-color="#0d1220"/></linearGradient>'+
+ '<filter id="'+p+'neon" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ s+='<rect width="296" height="206" fill="url(#'+p+'sky)"/>';
+ /* Sterne */
+ for(let i=0;i<22;i++){s+='<circle class="tw" style="animation-delay:'+(rr()*4).toFixed(1)+'s" cx="'+(rr()*290+3).toFixed(0)+'" cy="'+(rr()*80+3).toFixed(0)+'" r="'+(rr()*.9+.4).toFixed(1)+'" fill="#fff"/>'}
+ s+='<g class="shoot"><path d="M0 0 L26 -9" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/><circle r="1.6" fill="#fff"/></g>';
+ /* Mond */
+ s+='<circle cx="240" cy="48" r="52" fill="url(#'+p+'moonG)"/><circle cx="240" cy="48" r="20" fill="#fdf5d6"/><circle cx="233" cy="43" r="4.2" fill="#e8dbb0"/><circle cx="246" cy="55" r="5.4" fill="#e8dbb0"/><circle cx="248" cy="38" r="2.6" fill="#e8dbb0"/><circle cx="236" cy="57" r="2" fill="#e8dbb0"/>';
+ s+='<g class="wolke"><ellipse cx="60" cy="40" rx="30" ry="6" fill="#4d6aa0" opacity=".55"/><ellipse cx="82" cy="35" rx="20" ry="6" fill="#4d6aa0" opacity=".55"/></g><g class="wolke w2"><ellipse cx="170" cy="62" rx="26" ry="5" fill="#3b568a" opacity=".5"/><ellipse cx="150" cy="58" rx="16" ry="5" fill="#3b568a" opacity=".5"/></g>';
+ /* ferne Häuser */
+ const far=[[0,34,56],[30,28,70],[56,40,48],[94,26,64],[118,36,52],[150,30,76],[176,26,58],[200,40,66],[238,24,54],[258,40,72]];
+ far.forEach(b=>{s+='<rect x="'+b[0]+'" y="'+(150-b[2])+'" width="'+b[1]+'" height="'+b[2]+'" fill="#0a1530"/>';
+  for(let y=150-b[2]+6;y<142;y+=9)for(let x=b[0]+4;x<b[0]+b[1]-5;x+=8){const r=rr();if(r<.34){s+='<rect '+(r<.07?'class="wl" style="animation-delay:'+(rr()*6).toFixed(1)+'s" ':'')+'x="'+x+'" y="'+y+'" width="3.4" height="4.4" fill="#ffd36b" opacity="'+(.55+rr()*.4).toFixed(2)+'"/>'}}});
+ /* Café mit Neonschrift */
+ s+='<rect x="6" y="80" width="96" height="72" fill="#251722"/><rect x="6" y="80" width="96" height="5" fill="#3a2433"/>'+
+ '<g class="neon" filter="url(#'+p+'neon)"><rect x="16" y="90" width="76" height="22" rx="5" fill="none" stroke="#ff5fa8" stroke-width="1.6"/><text x="54" y="107" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#ff7ab8">CAFÉ</text></g>'+
+ '<path d="M12 118 h84 l-6 10 h-72 z" fill="#b83a3a"/><path d="M24 118 l-2 10 M42 118 l-2 10 M60 118 l-2 10 M78 118 l-2 10" stroke="#f1e2c0" stroke-width="5" opacity=".9"/>'+
+ '<rect x="16" y="130" width="46" height="20" fill="#ffcf73" opacity=".85"/><circle cx="30" cy="140" r="3" fill="#5a3a22"/><rect x="28" y="143" width="4" height="7" fill="#5a3a22"/><circle cx="46" cy="139" r="3" fill="#5a3a22"/><rect x="44" y="142" width="4" height="8" fill="#5a3a22"/>'+
+ '<rect x="70" y="128" width="20" height="24" fill="#3d2431"/><circle cx="86" cy="141" r="1.2" fill="#ffd36b"/>';
+ /* Gehweg und Straße */
+ s+='<rect x="0" y="150" width="296" height="56" fill="url(#'+p+'road)"/><rect x="0" y="150" width="296" height="6" fill="#39445f"/><rect x="0" y="156" width="296" height="2" fill="#0a0f1c"/>'+
+ '<path d="M0 189 H296" stroke="#c9b45e" stroke-width="1.6" stroke-dasharray="14 12" opacity=".55"/>';
+ /* Straßenlaterne */
+ s+='<g transform="translate(-86 0)"><g><rect x="217" y="70" width="3.6" height="84" fill="#141c2c"/><rect x="212" y="148" width="14" height="5" rx="1" fill="#141c2c"/><path d="M219 72 Q219 62 203 62" stroke="#141c2c" stroke-width="3.4" fill="none"/><path d="M196 61 h14 l-2 6 h-10 z" fill="#101827"/></g>';
+ s+='<path d="M198 67 L208 67 L238 154 L168 154 Z" fill="url(#'+p+'cone)" class="fl"/><ellipse cx="203" cy="172" rx="52" ry="10" fill="#ffc864" opacity=".16" class="fl"/>';
+ s+='<circle class="fl" cx="203" cy="68" r="38" fill="url(#'+p+'lampG)"/><ellipse cx="203" cy="67.5" rx="5" ry="2.4" fill="#fff6d2"/>';
+ s+='<g class="mot" style="transform-origin:203px 66px"><circle cx="214" cy="62" r="1.1" fill="#f6efd8"/></g><g class="mot m2" style="transform-origin:203px 66px"><circle cx="191" cy="70" r="1" fill="#f6efd8"/></g></g>';
+ /* Autos */
+ s+='<g transform="translate(0,160) scale(.78)"><g class="car cb" style="animation-delay:-3s">'+carSvg(p,'#2e5aa8','#16294f')+'</g></g>';
+ s+='<g transform="translate(296,160) scale(-.7,.7)"><g class="car cc" style="animation-delay:-8s">'+carSvg(p,'#e8b923','#7b5d00',true)+'</g></g>';
+ s+='<g transform="translate(0,171)"><g class="car ca">'+carSvg(p,'#c0392b','#5b1a14')+'</g></g>';
+ s+='<g transform="translate(296,172) scale(-1,1)"><g class="car cd" style="animation-delay:-5s">'+carSvg(p,'#4e7f5a','#233d2a')+'</g></g>';
+ /* Spiegelung und Dunst */
+ s+='<rect y="140" width="296" height="14" fill="#6f86b8" opacity=".10"/>';
+ s+='<path d="M-10 206 L60 0 L100 0 L30 206 Z" fill="#fff" opacity=".035"/><path d="M110 206 L170 0 L186 0 L126 206 Z" fill="#fff" opacity=".03"/>';
+ return s}
+/* Fenster samt Rahmen: lokale Koordinaten 320 x 236 */
+function fensterGroup(p,blinds){
+ let s='<rect x="0" y="0" width="320" height="226" rx="7" fill="#5a381d"/><rect x="4" y="4" width="312" height="218" rx="5" fill="#7a4e29"/><rect x="9" y="9" width="302" height="208" rx="3" fill="#3d2411"/>';
+ s+='<svg x="12" y="12" width="296" height="206" viewBox="0 0 296 206" overflow="hidden">'+nachtblick(p)+'</svg>';
+ s+='<rect x="155" y="9" width="10" height="208" fill="#6b4425"/><rect x="9" y="108" width="302" height="9" fill="#6b4425"/><path d="M155 9 v208 M165 9 v208 M9 108 h302 M9 117 h302" stroke="#2a170a" stroke-width=".8" opacity=".6"/>';
+ s+='<rect x="-10" y="222" width="340" height="14" rx="3" fill="#8a5a30"/><rect x="-10" y="222" width="340" height="3" fill="#b07a45"/><rect x="-6" y="236" width="332" height="4" fill="#000" opacity=".25"/>';
+ if(blinds){s+='<defs><pattern id="'+p+'slat" width="302" height="5.6" patternUnits="userSpaceOnUse" patternTransform="translate(0 9)"><rect width="302" height="4.5" fill="#d9ccaa"/><rect width="302" height="1" fill="#f1e8cb"/><rect y="3.4" width="302" height="1.1" fill="#a99a74"/></pattern></defs><g class="blind"><rect class="bl-s" x="9" y="9" width="302" height="40" fill="url(#'+p+'slat)"/><rect class="bl-b" x="9" y="49" width="302" height="5" rx="2" fill="#a2916a"/><path class="bl-c" d="M296 54 V88" stroke="#e8dcb8" stroke-width="1.6"/><circle class="bl-k" cx="296" cy="92" r="4.4" fill="#f0e6c4" stroke="#a99a74" stroke-width="1"/></g>'}
+ return s}
+/* Das ganze Büro: 1000 x 600 */
+function bueroSvg(name){
+ const p='b',nm=esc(name||'');
+ let s='<svg id="bscene" viewBox="0 0 1000 600" role="img" aria-label="Ein Detektivbüro bei Nacht: Schreibtisch mit Lampe, Schreibmaschine und Telefon, Aktenschrank, Pinnwand, ein Fenster mit Mond, Straßenlaterne und vorbeifahrenden Autos." preserveAspectRatio="xMidYMid slice">';
+ s+='<defs>'+
+ '<linearGradient id="bwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3f4f"/><stop offset="1" stop-color="#112636"/></linearGradient>'+
+ '<pattern id="bpat" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="46" height="46" fill="none"/><rect x="0" width="2" height="46" fill="#fff" opacity=".035"/><path d="M23 6 l5 5 -5 5 -5 -5z" fill="#fff" opacity=".045"/><path d="M23 30 l5 5 -5 5 -5 -5z" fill="#fff" opacity=".03"/></pattern>'+
+ '<linearGradient id="bwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b4f2a"/><stop offset="1" stop-color="#4d2f17"/></linearGradient>'+
+ '<linearGradient id="bwood2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5b32"/><stop offset="1" stop-color="#5c3a1d"/></linearGradient>'+
+ '<linearGradient id="bfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2f1a"/><stop offset="1" stop-color="#26160a"/></linearGradient>'+
+ '<linearGradient id="bsteel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#35564e"/><stop offset=".5" stop-color="#4c7167"/><stop offset="1" stop-color="#2f4b44"/></linearGradient>'+
+ '<linearGradient id="bshaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7cfff" stop-opacity=".30"/><stop offset="1" stop-color="#b7cfff" stop-opacity=".03"/></linearGradient>'+
+ '<pattern id="bstripe" width="12" height="16" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#fff"/></pattern>'+
+ '<mask id="bsmask"><rect width="1000" height="600" fill="#000"/><rect width="1000" height="600" fill="url(#bstripe)"/></mask>'+
+ '<radialGradient id="blamp"><stop offset="0" stop-color="#ffd27a" stop-opacity=".62"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".2"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="bpend"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="bvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>'+
+ '<radialGradient id="bglobe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7fc0ff" stop-opacity=".0"/><stop offset=".7" stop-color="#001a40" stop-opacity=".25"/><stop offset="1" stop-color="#000a20" stop-opacity=".65"/></radialGradient>'+
+ '<clipPath id="bgc"><circle cx="880" cy="170" r="21"/></clipPath>'+
+ '</defs>';
+ /* Wand */
+ s+='<rect width="1000" height="410" fill="url(#bwall)"/><rect width="1000" height="410" fill="url(#bpat)"/>';
+ s+='<rect y="332" width="1000" height="80" fill="#3b2412"/><path d="M0 332 H1000" stroke="#a9772e" stroke-width="4"/><path d="M0 337 H1000" stroke="#000" stroke-width="2" opacity=".35"/>';
+ for(let x=20;x<1000;x+=92)s+='<rect x="'+x+'" y="344" width="72" height="58" rx="3" fill="#4a2e17" stroke="#2c1a0b" stroke-width="2"/><rect x="'+(x+6)+'" y="350" width="60" height="46" rx="2" fill="none" stroke="#6a4325" stroke-width="1.4"/>';
+ s+='<rect y="404" width="1000" height="10" fill="#2a190c"/><rect y="404" width="1000" height="3" fill="#7a4e29"/>';
+ s+='<rect width="1000" height="34" fill="#2a190c"/><rect y="34" width="1000" height="8" fill="#5a381d"/><rect y="42" width="1000" height="3" fill="#000" opacity=".35"/>';
+ /* Boden */
+ s+='<rect y="414" width="1000" height="186" fill="url(#bfloor)"/>';
+ for(let i=0;i<10;i++){const y=420+i*i*2.1+i*8;s+='<path d="M0 '+y.toFixed(0)+' H1000" stroke="#000" stroke-width="'+(1+i*.12).toFixed(1)+'" opacity=".38"/>'}
+ for(let i=0;i<26;i++)s+='<path d="M'+(i*40+((i*37)%25))+' '+(430+((i*53)%140))+' h'+(30+((i*29)%40))+'" stroke="#fff" stroke-width="1" opacity=".05"/>';
+ s+='<ellipse cx="500" cy="568" rx="330" ry="40" fill="#5e1c27"/><ellipse cx="500" cy="568" rx="310" ry="34" fill="none" stroke="#d6a85a" stroke-width="2" opacity=".65"/><ellipse cx="500" cy="568" rx="285" ry="28" fill="none" stroke="#2a0c12" stroke-width="3" opacity=".6"/>';
+ /* Fenster */
+ s+='<g transform="translate(340,60)">'+fensterGroup(p,true)+'</g>';
+ s+='<g class="vorh"><path d="M338 66 Q330 160 342 256 L322 256 Q312 150 318 60 Z" fill="#7a1f2b"/><path d="M662 66 Q670 160 658 256 L678 256 Q688 150 682 60 Z" fill="#7a1f2b"/><path d="M332 80 Q336 160 334 250 M326 90 Q330 160 328 250 M668 80 Q664 160 666 250 M674 90 Q670 160 672 250" stroke="#4d121b" stroke-width="2" fill="none" opacity=".7"/></g>';
+ s+='<path d="M310 52 H690" stroke="#c4a05a" stroke-width="5" stroke-linecap="round"/><circle cx="310" cy="52" r="5" fill="#e8c878"/><circle cx="690" cy="52" r="5" fill="#e8c878"/>';
+ /* Pflanze und Katze auf der Fensterbank (lokal 340,60) */
+ s+='<g transform="translate(340,60)"><g class="plant"><path d="M12 222 h40 l-5 -26 h-30 z" fill="#b5532f"/><rect x="10" y="194" width="44" height="5" rx="2" fill="#c8643b"/>'+
+  '<path d="M32 194 Q22 160 10 154 M32 194 Q34 150 34 138 M32 194 Q44 164 56 156 M32 194 Q26 172 20 170 M32 194 Q40 174 48 172" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round" fill="none"/></g>'+
+  '<g id="cat" class="cat"><ellipse cx="262" cy="214" rx="38" ry="12" fill="#232733"/><circle cx="232" cy="208" r="12" fill="#232733"/><path d="M222 200 l3 -11 6 7 z M236 197 l6 -9 3 11 z" fill="#232733"/><path d="M296 214 Q312 210 308 198 Q304 190 298 196" stroke="#232733" stroke-width="6" stroke-linecap="round" fill="none"/>'+
+  '<path d="M226 207 q3 -3 6 0 M236 207 q3 -3 6 0" stroke="#7fb0ff" stroke-width="1.3" fill="none" class="augen"/><path d="M226 204 q6 -2 14 -1" stroke="#7a86a8" stroke-width="1.2" opacity=".6" fill="none"/>'+
+  '<path d="M250 202 Q270 198 292 204" stroke="#6577a0" stroke-width="1.6" opacity=".55" fill="none"/></g>'+
+  '<g class="zz"><text x="226" y="186" font-size="12" font-weight="800" fill="#cfe0ff">z</text><text x="236" y="174" font-size="10" font-weight="800" fill="#cfe0ff">z</text><text x="245" y="164" font-size="8" font-weight="800" fill="#cfe0ff">z</text></g></g>';
+ /* Pinnwand */
+ s+='<rect x="124" y="82" width="196" height="216" rx="8" fill="#5a381d"/><rect x="131" y="89" width="182" height="202" rx="4" fill="#b98652"/><rect x="131" y="89" width="182" height="202" rx="4" fill="url(#bpat)" opacity=".5"/>';
+ for(let i=0;i<60;i++)s+='<circle cx="'+(135+((i*53)%174))+'" cy="'+(93+((i*37)%194))+'" r="'+(0.9+(i%3)*.4)+'" fill="#7a4e24" opacity=".5"/>';
+ const pol=(x,y,rot,fig)=>'<g transform="translate('+x+' '+y+') rotate('+rot+')"><rect x="-26" y="-30" width="52" height="64" fill="#fbf7ea"/><rect x="-22" y="-26" width="44" height="42" fill="'+(fig==='q'?'#2d3f55':'#3b4b66')+'"/>'+
+  (fig==='q'?'<text x="0" y="1" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd166">?</text>':'<circle cx="0" cy="-12" r="8" fill="#1a2332"/><path d="M-16 16 Q-14 -2 0 -2 Q14 -2 16 16 Z" fill="#1a2332"/>')+'<rect x="-14" y="21" width="28" height="3" fill="#b9b19a"/><rect x="-10" y="27" width="20" height="2.4" fill="#b9b19a"/></g>';
+ s+=pol(168,134,-6,'f')+pol(262,126,5,'q')+pol(190,236,4,'f');
+ s+='<g transform="translate(258 232) rotate(-4)"><rect x="-34" y="-26" width="68" height="50" fill="#fffdf0"/><text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="800" fill="#c0392b">FALL 7</text><text x="0" y="1" text-anchor="middle" font-size="9" font-weight="800" fill="#1c2a3a">Hund → Hunde</text><text x="0" y="13" text-anchor="middle" font-size="9" font-weight="800" fill="#1c2a3a">Wal_ → Wald</text></g>';
+ s+='<path d="M168 112 L262 106 L190 214 L258 214 L168 112" stroke="#d93a3a" stroke-width="1.8" fill="none" stroke-linejoin="round" class="faden"/>';
+ [[168,112],[262,106],[190,214],[258,214]].forEach(a=>{s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.6" fill="#d93a3a"/><circle cx="'+(a[0]-1)+'" cy="'+(a[1]-1)+'" r="1.4" fill="#fff" opacity=".7"/>'});
+ s+='<g transform="translate(150 258)">';let sx=0;['schwingen','verlaengern','ableiten','merken','gross','bausteine'].forEach((id,i)=>{s+=symSvg(id,22).replace('<svg class="sym"','<svg x="'+(i*27)+'" y="0" class="sym"')});s+='</g>';
+ /* Wanduhr */
+ s+='<circle cx="730" cy="116" r="46" fill="#5a381d"/><circle cx="730" cy="116" r="40" fill="#f6efd8"/><circle cx="730" cy="116" r="40" fill="none" stroke="#2a190c" stroke-width="2"/>';
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;s+='<path d="M'+(730+Math.sin(a)*(i%3?34:31)).toFixed(1)+' '+(116-Math.cos(a)*(i%3?34:31)).toFixed(1)+' L'+(730+Math.sin(a)*37).toFixed(1)+' '+(116-Math.cos(a)*37).toFixed(1)+'" stroke="#2a190c" stroke-width="'+(i%3?1.6:3)+'"/>'}
+ s+='<g id="uhrH" style="transform-origin:730px 116px"><rect x="727.6" y="94" width="4.8" height="24" rx="2" fill="#2a190c"/></g><g id="uhrM" style="transform-origin:730px 116px"><rect x="728.6" y="84" width="3" height="34" rx="1.5" fill="#2a190c"/></g><g class="sek" style="transform-origin:730px 116px"><rect x="729.3" y="80" width="1.4" height="42" fill="#c0392b"/></g><circle cx="730" cy="116" r="3.4" fill="#c0392b"/>';
+ /* Ausweis */
+ s+='<rect x="792" y="58" width="144" height="98" rx="4" fill="#5a381d"/><rect x="798" y="64" width="132" height="86" fill="#f4ead0"/><rect x="798" y="64" width="132" height="86" fill="none" stroke="#c9a85a" stroke-width="2"/>'+
+  '<text x="864" y="82" text-anchor="middle" font-size="10" font-weight="900" letter-spacing="1.6" fill="#7a1f2b">DETEKTIV-AUSWEIS</text><path d="M806 88 H922" stroke="#c9a85a"/>'+
+  '<g transform="translate(822 112)"><circle r="14" fill="#2d3f55"/><circle cx="0" cy="-4" r="5" fill="#1a2332"/><path d="M-9 11 Q-8 2 0 2 Q8 2 9 11 Z" fill="#1a2332"/></g>'+
+  '<text x="846" y="104" font-size="8" font-weight="800" fill="#5b6b7e">Name:</text><text id="ausw" x="846" y="117" font-size="'+(nm.length>10?9:11)+'" font-weight="900" fill="#1c2a3a">'+nm+'</text>'+
+  '<text x="846" y="132" font-size="8" font-weight="800" fill="#5b6b7e">Wortdetektiv</text><g transform="translate(912 140) rotate(-12)"><circle r="11" fill="none" stroke="#c0392b" stroke-width="2"/><text y="3.4" text-anchor="middle" font-size="9" font-weight="900" fill="#c0392b">OK</text></g>';
+ /* Regal mit Büchern, Globus, Kamera */
+ s+='<rect x="758" y="190" width="190" height="9" rx="2" fill="url(#bwood2)"/><rect x="758" y="199" width="190" height="3" fill="#000" opacity=".3"/>';
+ [[764,14,36,'#8e2f3a'],[779,10,40,'#2f6b8e'],[790,13,32,'#c49a2a'],[804,9,38,'#3d7a4a'],[814,14,34,'#6a3b8e']].forEach(b=>{s+='<rect x="'+b[0]+'" y="'+(190-b[2])+'" width="'+b[1]+'" height="'+b[2]+'" rx="1.5" fill="'+b[3]+'"/><rect x="'+b[0]+'" y="'+(190-b[2]+6)+'" width="'+b[1]+'" height="2" fill="#f1e2b0" opacity=".7"/>'});
+ s+='<g class="kam"><rect x="836" y="168" width="30" height="20" rx="3" fill="#2a2d35"/><rect x="840" y="164" width="12" height="5" fill="#2a2d35"/><circle cx="851" cy="178" r="7" fill="#12141a"/><circle cx="851" cy="178" r="4" fill="#4f6a96"/><circle cx="848" cy="176" r="1.4" fill="#fff" opacity=".8"/></g>';
+ s+='<g id="globus"><rect x="876" y="188" width="8" height="3" fill="#7b5a2a"/><rect x="872" y="190" width="16" height="3" rx="1" fill="#7b5a2a"/><circle cx="880" cy="170" r="21" fill="#2a6db0"/><g clip-path="url(#bgc)"><g class="erde"><path id="bkont" d="M860 160 q8 -8 16 -2 q4 6 -2 10 q-8 6 -14 -2z M880 172 q10 -8 20 0 q2 10 -8 14 q-8 -2 -12 -14z M900 156 q8 -2 12 6 q-6 6 -12 -2z" fill="#4ca35d"/><use href="#bkont" x="60"/></g></g><circle cx="880" cy="170" r="21" fill="url(#bglobe)"/><path d="M868 182 Q880 192 893 182" stroke="#b9a066" stroke-width="2" fill="none" opacity=".0"/><path d="M862 146 Q880 138 900 150" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/></g>';
+ /* Aktenschrank */
+ s+='<rect x="756" y="238" width="180" height="172" rx="5" fill="url(#bsteel)"/><rect x="756" y="238" width="180" height="6" fill="#6f9a8e"/><rect x="758" y="405" width="176" height="6" fill="#000" opacity=".3"/>';
+ [['LERN-','Fach 1–2'],['WÖRTER','Fach 3–4'],['KARTEI','Gekonnt']].forEach((d,i)=>{const y=250+i*54;s+='<rect x="766" y="'+y+'" width="160" height="48" rx="3" fill="#3e6158" stroke="#25403a" stroke-width="2"/><rect x="820" y="'+(y+8)+'" width="52" height="14" rx="2" fill="#f4ead0"/><text x="846" y="'+(y+19)+'" text-anchor="middle" font-size="9" font-weight="900" fill="#2b1d00">'+d[0]+'</text><rect x="826" y="'+(y+28)+'" width="40" height="8" rx="4" fill="#c9a85a"/><rect x="826" y="'+(y+28)+'" width="40" height="3" rx="1.5" fill="#f0d98a" opacity=".7"/>'});
+ s+='<g class="lade"><rect x="768" y="244" width="156" height="6" fill="#16221f"/><path d="M780 244 v-8 h22 v8 M812 244 v-11 h24 v11 M846 244 v-7 h22 v7 M878 244 v-10 h26 v10" fill="#f0d9a0" stroke="#b69a5c" stroke-width="1"/></g>';
+ /* Garderobe */
+ s+='<rect x="64" y="70" width="6" height="340" fill="#3b2412"/><circle cx="67" cy="68" r="6" fill="#c9a85a"/><path d="M67 380 L28 410 M67 380 L106 410 M67 380 L67 412" stroke="#3b2412" stroke-width="6" stroke-linecap="round"/><path d="M67 96 q-22 -4 -28 8 M67 96 q22 -4 28 8" stroke="#c9a85a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+ s+='<g id="mantel" class="mantel" style="transform-origin:40px 102px"><path d="M26 108 Q38 100 52 108 L60 220 L58 284 L18 284 L16 220 Z" fill="#b89a6a"/><path d="M26 108 L40 140 L52 108 Z" fill="#9c7e50"/><path d="M18 178 H58" stroke="#6e5530" stroke-width="5"/><rect x="34" y="174" width="8" height="10" rx="1" fill="#c9a85a"/><path d="M40 140 V284" stroke="#8c6f42" stroke-width="1.4"/><circle cx="40" cy="154" r="2" fill="#6e5530"/><circle cx="40" cy="198" r="2" fill="#6e5530"/></g>';
+ s+='<g id="hut" class="hut" style="transform-origin:94px 98px"><ellipse cx="94" cy="112" rx="26" ry="6" fill="#4a3322"/><path d="M80 112 Q80 84 94 82 Q108 84 108 112 Z" fill="#6a4a30"/><path d="M80 108 H108" stroke="#2a1a10" stroke-width="5"/><path d="M88 90 Q94 86 100 90" stroke="#8a6644" stroke-width="2" fill="none"/></g>';
+ s+='<path d="M96 330 q-14 -50 -2 -60" stroke="#222a38" stroke-width="3" fill="none"/><path d="M84 270 Q96 236 118 266 Q104 256 98 270 Q92 258 84 270" fill="#222a38"/><path d="M84 270 L94 394" stroke="#222a38" stroke-width="3"/>';
+ /* Schreibtisch */
+ s+='<polygon points="236,408 764,408 798,446 202,446" fill="url(#bwood2)"/><polygon points="236,408 764,408 770,414 230,414" fill="#a8733f" opacity=".8"/>';
+ s+='<polygon points="268,414 732,414 758,440 242,440" fill="#1f4a3a"/><polygon points="268,414 732,414 758,440 242,440" fill="none" stroke="#143327" stroke-width="2"/>';
+ s+='<rect x="202" y="446" width="596" height="22" fill="url(#bwood)"/><rect x="202" y="446" width="596" height="3" fill="#b07a45"/>';
+ s+='<rect x="210" y="468" width="120" height="116" fill="url(#bwood)"/><rect x="670" y="468" width="120" height="116" fill="url(#bwood)"/><rect x="330" y="468" width="340" height="116" fill="#1a0f07"/><rect x="330" y="468" width="340" height="10" fill="#000" opacity=".5"/>';
+ [0,1].forEach(side=>{const x0=side?670:210;[0,1].forEach(i=>{const y=474+i*54;s+='<rect x="'+(x0+8)+'" y="'+y+'" width="104" height="48" rx="3" fill="#6d4426" stroke="#2c1a0b" stroke-width="2"/><rect x="'+(x0+36)+'" y="'+(y+18)+'" width="48" height="8" rx="4" fill="#d6b25a"/><rect x="'+(x0+36)+'" y="'+(y+18)+'" width="48" height="3" rx="1.5" fill="#f4dd8c" opacity=".8"/>'})});
+ s+='<rect x="206" y="582" width="128" height="6" fill="#000" opacity=".35"/><rect x="666" y="582" width="128" height="6" fill="#000" opacity=".35"/>';
+ /* Tischlampe (Bankerslampe) */
+ s+='<g id="lampe" transform="translate(-24 0)"><ellipse cx="290" cy="428" rx="22" ry="5" fill="#000" opacity=".3"/><rect x="274" y="420" width="32" height="8" rx="3" fill="#c9a85a"/><rect x="286" y="392" width="7" height="30" fill="#c9a85a"/><path d="M262 390 Q290 360 322 392 Z" fill="#1f7a4e"/><path d="M262 390 Q290 360 322 392 Z" fill="none" stroke="#12432b" stroke-width="2"/><path d="M270 384 Q288 368 308 380" stroke="#6fe0a8" stroke-width="2.4" fill="none" opacity=".6"/><path d="M314 388 v14" stroke="#e8c878" stroke-width="1.6"/><circle cx="314" cy="404" r="2.4" fill="#e8c878"/></g>';
+ /* Akten */
+ s+='<g transform="translate(306 436)"><rect x="0" y="-10" width="70" height="10" rx="1" fill="#e2c279" transform="rotate(-3)"/><rect x="4" y="-20" width="66" height="10" rx="1" fill="#d9b565" transform="rotate(2 36 -15)"/><rect x="2" y="-30" width="64" height="10" rx="1" fill="#e8cc8a" transform="rotate(-1.5 34 -25)"/><g transform="translate(34 -26) rotate(-6)"><rect x="-27" y="-6" width="54" height="12" rx="2" fill="none" stroke="#c0392b" stroke-width="1.4"/><text y="2.6" text-anchor="middle" font-size="6.2" font-weight="900" letter-spacing=".6" fill="#c0392b">STRENG GEHEIM</text></g></g>';
+ /* Lupe liegend */
+ s+='<g id="lupeD" class="lupeD" transform="translate(412 428)"><ellipse cx="0" cy="3" rx="22" ry="5" fill="#000" opacity=".25"/><path d="M12 -2 L40 -6" stroke="#6a4326" stroke-width="7" stroke-linecap="round"/><ellipse cx="-4" cy="-4" rx="22" ry="14" fill="#cfe9ff" fill-opacity=".4" stroke="#d6a838" stroke-width="4.4"/><path d="M-16 -10 q8 -6 18 -4" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></g>';
+ /* Schreibmaschine */
+ s+='<g id="maschine"><ellipse cx="520" cy="434" rx="64" ry="6" fill="#000" opacity=".3"/>'+
+  '<g class="papier"><rect x="488" y="352" width="64" height="52" rx="1" fill="#fbf7ea"/><rect x="494" y="360" width="40" height="3" fill="#33445a" opacity=".8" class="t1"/><rect x="494" y="368" width="48" height="3" fill="#33445a" opacity=".8" class="t2"/><rect x="494" y="376" width="30" height="3" fill="#33445a" opacity=".8" class="t3"/><rect x="494" y="384" width="44" height="3" fill="#c0392b" opacity=".75" class="t4"/></g>'+
+  '<rect x="466" y="398" width="108" height="14" rx="3" fill="#1f2530"/><rect x="474" y="404" width="92" height="6" fill="#2d3646"/><circle cx="470" cy="403" r="6" fill="#161a22"/><circle cx="570" cy="403" r="6" fill="#161a22"/>'+
+  '<path d="M462 430 L476 408 H564 L578 430 Z" fill="#2a3140"/><path d="M462 430 H578 V434 H462 Z" fill="#161a22"/>';
+ for(let r=0;r<3;r++)for(let k=0;k<(9-r);k++)s+='<circle class="tast" style="animation-delay:'+(((r*9+k)*.27)%2.4).toFixed(2)+'s" cx="'+(486+k*(r%2?10:10.4)+r*3)+'" cy="'+(414+r*5.4)+'" r="2.3" fill="#e8e1cc"/>';
+ s+='<rect x="496" y="426" width="48" height="3" rx="1.5" fill="#e8e1cc"/></g>';
+ /* Telefon */
+ s+='<g id="telefon" class="tel" style="transform-origin:628px 424px"><ellipse cx="628" cy="434" rx="42" ry="5" fill="#000" opacity=".3"/><path d="M590 432 Q594 404 628 402 Q662 404 666 432 Z" fill="#14161c"/><path d="M588 432 H668 V436 H588 Z" fill="#0a0b0f"/><circle cx="628" cy="420" r="13" fill="#d9d4c4"/><circle cx="628" cy="420" r="13" fill="none" stroke="#14161c" stroke-width="1.6"/>';
+ for(let i=0;i<9;i++){const a=(i*34+20)*Math.PI/180;s+='<circle cx="'+(628+Math.cos(a)*8.6).toFixed(1)+'" cy="'+(420+Math.sin(a)*8.6).toFixed(1)+'" r="1.9" fill="#14161c"/>'}
+ s+='<circle cx="628" cy="420" r="2.2" fill="#14161c"/><path d="M598 400 Q628 384 658 400 Q662 394 654 392 Q628 380 602 392 Q594 394 598 400 Z" fill="#0a0b0f"/><rect x="594" y="396" width="14" height="9" rx="4" fill="#0a0b0f"/><rect x="648" y="396" width="14" height="9" rx="4" fill="#0a0b0f"/><path d="M590 428 Q570 440 586 442" stroke="#14161c" stroke-width="2" fill="none"/>'+
+  '<g class="wellen"><path d="M586 392 q-10 8 0 16 M578 386 q-16 14 0 28" stroke="#ffd166" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M670 392 q10 8 0 16 M678 386 q16 14 0 28" stroke="#ffd166" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>';
+ /* Tasse mit Dampf */
+ s+='<g id="tasse"><ellipse cx="704" cy="436" rx="17" ry="4" fill="#000" opacity=".3"/><path d="M690 410 h28 l-2 24 q-12 4 -24 0 z" fill="#f4f1e6"/><path d="M718 416 q12 2 8 12 q-3 4 -8 3" stroke="#f4f1e6" stroke-width="4" fill="none"/><ellipse cx="704" cy="410" rx="14" ry="3.4" fill="#5a3a22"/><rect x="694" y="418" width="20" height="9" rx="2" fill="#c0392b" opacity=".85"/>'+
+  '<g class="dampf"><path d="M698 404 q-5 -8 0 -14 q5 -6 0 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6"/><path d="M706 404 q-5 -8 0 -14 q5 -6 0 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6" style="animation-delay:-.8s"/><path d="M712 404 q-5 -8 0 -14 q5 -6 0 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".6" style="animation-delay:-1.5s"/></g></g>';
+ /* Stiftebecher */
+ s+='<path d="M734 430 l3 -26 h18 l3 26 z" fill="#3e6aa8"/><path d="M740 404 l-5 -18 M746 404 l1 -22 M752 404 l7 -16" stroke="#d6b25a" stroke-width="2.6" stroke-linecap="round"/><path d="M740 404 l-5 -18" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round"/>';
+ /* Deckenventilator + Hängelampe */
+ s+='<rect x="496" y="44" width="8" height="12" fill="#3b2412"/><g transform="translate(500 62) scale(1 .24)"><g class="fan"><rect x="-8" y="-8" width="16" height="16" rx="8" fill="#c9a85a"/><rect x="6" y="-7" width="64" height="14" rx="7" fill="#7b4f2a"/><rect x="-70" y="-7" width="64" height="14" rx="7" fill="#7b4f2a"/><rect x="-7" y="6" width="14" height="64" rx="7" fill="#7b4f2a"/><rect x="-7" y="-70" width="14" height="64" rx="7" fill="#7b4f2a"/></g></g><ellipse cx="500" cy="62" rx="9" ry="6" fill="#c9a85a"/>';
+ /* Mondlicht durch die Jalousie */
+ s+='<g id="shwrap"><g class="schaft"><polygon points="352,285 648,285 742,520 262,520" fill="url(#bshaft)" mask="url(#bsmask)" opacity=".55"/></g></g>';
+ for(let i=0;i<16;i++)s+='<circle class="stb" style="animation-delay:'+(-i*1.3).toFixed(1)+'s;animation-duration:'+(9+(i%5)*2)+'s" cx="'+(380+((i*71)%260))+'" cy="'+(320+((i*43)%160))+'" r="'+(1+(i%3)*.5)+'" fill="#e6eeff" opacity=".5"/>';
+ /* Hervorgehobene Stellen */
+ const spark=(x,y,d)=>'<g transform="translate('+x+' '+y+')"><path class="sp" style="animation-delay:'+d+'s" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z" fill="#fff3b0"/></g>';
+ const halo=(x,y,w,h,r)=>'<rect class="halo h2" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="#ffd166" stroke-width="9" opacity=".25"/><rect class="halo" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="none" stroke="#ffe08a" stroke-width="3"/>';
+ s+='<g class="spots" pointer-events="none">'+halo(116,74,212,232,12)+halo(748,230,196,188,9)+'<path class="halo h2" d="M582 442 H674 L674 432 Q668 414 668 404 Q670 394 662 388 Q628 370 594 388 Q586 394 588 404 Q588 414 582 432 Z" fill="none" stroke="#ffd166" stroke-width="9" stroke-linejoin="round" opacity=".25"/><path class="halo" d="M582 442 H674 L674 432 Q668 414 668 404 Q670 394 662 388 Q628 370 594 388 Q586 394 588 404 Q588 414 582 432 Z" fill="none" stroke="#ffe08a" stroke-width="3" stroke-linejoin="round"/>'+
+  spark(120,80,0)+spark(324,84,.8)+spark(122,300,1.4)+spark(326,296,.4)+spark(752,236,.6)+spark(940,240,1.2)+spark(940,412,.2)+spark(752,412,1)+spark(578,382,.9)+spark(680,384,.1)+spark(676,436,1.5)+
+  '<g transform="translate(628 364)"><g class="bang"><circle r="10" fill="#e5383b" stroke="#fff" stroke-width="2"/><text y="4.8" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">!</text></g></g></g>';
+ /* Lampenlicht und Dunkelheit */
+ s+='<g id="licht"><circle cx="268" cy="404" r="190" fill="url(#blamp)" class="lglow"/></g>';
+ s+='<path id="dunkel" d="M0 0H1000V600H0Z M352 72H648V278H352Z" fill-rule="evenodd" fill="#02060f" opacity="0"/>';
+ s+='<rect width="1000" height="600" fill="url(#bvig)" pointer-events="none"/>';
+ s+='<g id="stern2" class="wunsch"><path d="M0 -8 L2.4 -2.4 L8 0 L2.4 2.4 L0 8 L-2.4 2.4 L-8 0 L-2.4 -2.4 Z" fill="#fff6c0"/></g>';
+ return s+'</svg>'}
+/* Klickstellen: [id, Beschriftung, x, y, b, h, Nav?] in Szenenkoordinaten */
+const HOTS=[
+ ['telefon','Telefon: neuer Fall',586,388,84,50,1],['kartei','Aktenschrank: Lernwortkartei',756,238,180,172,1],['tafel','Pinnwand: Strategie-Tafel',124,82,196,216,1],
+ ['lampe','Schreibtischlampe an und aus',236,358,64,76],['katze','Katze',560,236,92,40],['maschine','Schreibmaschine',462,350,118,86],
+ ['uhr','Wanduhr',684,70,92,92],['globus','Globus',856,148,50,52],['strasse','Straße am Fenster',352,226,208,50],['mond','Mond',568,96,56,56],
+ ['mantel','Mantel und Hut',16,76,106,214],['ausweis','Detektiv-Ausweis',792,58,144,98],['tasse','Tasse',686,402,40,36],['lupe','Lupe',384,408,56,30],
+ ['fan','Ventilator',430,44,140,36],['jalousie','Jalousie',560,90,80,40,0,1],['akten','Akten',304,404,76,34]];
+
+/* ---- Aufbau und Bedienung ---- */
+function bueroHtml(name){
+ return '<section class="office" aria-label="Dein Detektivbüro"><div class="osc">'+bueroSvg(name)+HOTS.filter(h=>!h[7]).map(h=>'<button class="hs'+(h[6]?' nav':'')+'" data-h="'+h[0]+'" data-l="'+esc(h[1])+'" data-i="'+({telefon:'📞',kartei:'🗄️',tafel:'📌'}[h[0]]||'')+'" data-n="'+({telefon:'Detektiv-Fälle',kartei:'Lernwortkartei',tafel:'Strategie-Tafel'}[h[0]]||'')+'" data-s="'+({telefon:'Fälle',kartei:'Kartei',tafel:'Tafel'}[h[0]]||'')+'" aria-label="'+esc(h[1])+'" style="left:'+(h[2]/10)+'%;top:'+(h[3]/6)+'%;width:'+(h[4]/10)+'%;height:'+(h[5]/6)+'%"></button>').join('')+'<button class="hs knob" data-h="jalousie" role="slider" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Jalousie am Band hoch- und runterziehen" data-l="Am Band ziehen" style="left:61.9%;width:3.4%;height:6.7%"></button><button class="hs blindzone" data-h="blind" tabindex="-1" aria-hidden="true" style="left:35.2%;top:12%;width:29.6%;height:7%"></button><div class="bub" id="bub" role="status" aria-live="polite"></div></div></section>'}
+function fensterHtml(){return '<div class="fenster" aria-hidden="true"><svg viewBox="-6 -4 332 248" width="100%" height="100%">'+fensterGroup('f',true)+'</svg></div>'}
+function sweep(f1,f2,d,type,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.linearRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.1,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+const TIPPS=['Ein guter Detektiv schreibt genau.','Klack, klack, klack! Der Bericht ist fertig.','Zuerst schwingen, dann schreiben.','Bei jedem Fall hilft eine Strategie.','Wer genau hinschaut, findet jeden Fehler.'];
+function bueroInit(root){
+ const $r=s=>$(s,root),alive=()=>root.isConnected;let tm=null;
+ const bub=(id,msg)=>{const b=$r('#bub'),o=$r('.osc'),h=HOTS.find(x=>x[0]===id),W=o.clientWidth,Hh=o.clientHeight;b.textContent=msg;b.classList.remove('on','below');b.style.left='0px';b.style.top='0px';const bw=b.offsetWidth,bh=b.offsetHeight;
+  const hx=(h[2]+h[4]/2)/1000*W,ht=h[3]/600*Hh,hb=(h[3]+h[5])/600*Hh;const left=Math.min(W-bw/2-8,Math.max(bw/2+8,hx));let top=ht-bh-14,below=false;if(top<8){top=hb+14;below=true}if(below&&top+bh>Hh-8){top=Math.max(8,ht-bh-14);below=false}
+  b.style.left=(left-bw/2)+'px';b.style.top=top+'px';b.style.setProperty('--tx',Math.min(90,Math.max(10,(hx-(left-bw/2))/bw*100))+'%');b.classList.toggle('below',below);void b.offsetWidth;b.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('on'),3600)};
+ const pulse=(sel,cls,ms)=>{const e=$r(sel);if(!e)return;e.classList.remove(cls);void e.getBoundingClientRect();e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms||1500)};
+ const uhr=()=>{const d=new Date(),m=d.getMinutes(),h=d.getHours()%12;const a=$r('#uhrH'),b=$r('#uhrM');if(a)a.style.transform='rotate('+((h+m/60)*30)+'deg)';if(b)b.style.transform='rotate('+(m*6)+'deg)'};
+ uhr();const iv=setInterval(()=>{if(!alive()){clearInterval(iv);return}uhr()},20000);
+ const idle=()=>{if(!alive())return;pulse('#telefon','ring',2600);setTimeout(idle,16000+Math.random()*14000)};setTimeout(idle,9000);
+ const ring=()=>{for(let k=0;k<3;k++){tone(1040,.07,k*.3,'square',.06);tone(1400,.07,k*.3+.08,'square',.06);tone(1040,.07,k*.3+.16,'square',.06)}};
+ const A={
+  telefon(){ring();pulse('#telefon','ring',1500);bub('telefon','Kring! Ein neuer Fall!');later(root,()=>act('faelle'),1500)},
+  kartei(){tone(180,.18,0,'triangle',.1);tone(240,.14,.12,'triangle',.08);pulse('.lade','auf',1400);later(root,()=>act('kartei'),650)},
+  tafel(){tone(520,.06,0,'square',.05);act('tafel')},
+  lampe(b){const d=root.classList.toggle('dunkel');tone(d?380:520,.05,0,'square',.07);b.setAttribute('aria-pressed',d?'false':'true');bub('lampe',d?'Licht aus. Nur der Mond scheint.':'Licht an!')},
+  katze(){sweep(620,980,.28,'triangle',.09);sweep(980,520,.35,'triangle',.07);pulse('#cat','mau',1500);bub('katze','Miau! Pssst, die Katze schläft.')},
+  maschine(){for(let i=0;i<9;i++)tone(1700+Math.random()*500,.025,i*.075+Math.random()*.03,'square',.045);tone(2300,.3,.8,'sine',.07);pulse('#maschine','tippt',1700);bub('maschine',TIPPS[Math.floor(Math.random()*TIPPS.length)])},
+  uhr(){tone(196,1.3,0,'sine',.13);tone(294,1.1,0,'sine',.06);bub('uhr','Bong! Zeit für einen neuen Fall.')},
+  globus(){for(let i=0;i<6;i++)tone(420+i*50,.05,i*.1,'sine',.05);pulse('#globus','schnell',2800);bub('globus','Die Welt ist voller Wörter!')},
+  strasse(){tone(300,.4,0,'sawtooth',.06);tone(380,.4,0,'sawtooth',.05);pulse('.car.ca','hup',700);bub('strasse','Tuut! Wer fährt denn so spät noch?')},
+  mond(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,.18,i*.09,'sine',.05));pulse('#stern2','los',2200);bub('mond','Eine Sternschnuppe! Wünsch dir etwas.')},
+  mantel(){tone(330,.08,0,'triangle',.06);pulse('#mantel','wackelt',1300);pulse('#hut','wackelt',1300);bub('mantel','Hut und Mantel: Ein Detektiv ist immer bereit.')},
+  ausweis(){tone(660,.06,0,'square',.05);bub('ausweis','Detektiv-Ausweis von '+CUR)},
+  tasse(){sweep(300,200,.22,'sine',.06);pulse('.dampf','stark',1800);bub('tasse','Mmh, heiße Schokolade! Das hilft beim Denken.')},
+  lupe(){tone(784,.08,0,'sine',.06);pulse('#lupeD','huepf',900);bub('lupe','Mit der Lupe findest du jede Stolperstelle.')},
+  fan(b){const a=root.classList.toggle('fanaus');tone(a?260:340,.1,0,'triangle',.06);bub('fan',a?'Der Ventilator ruht.':'Wuuusch!')},
+  akten(){tone(240,.1,0,'triangle',.06);bub('akten','Streng geheim! Nur für Wortdetektive.')}};
+ /* Jalousie am Band */
+ const RMo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;let anim=0;
+ const msgEnd=f=>bub('jalousie',f>.9?'Jalousie unten. Gute Nacht!':f<.1?'Jalousie oben. Freie Sicht auf die Straße!':'Halb offen. Ein Detektiv lässt sich nicht gern beobachten.');
+ const fahre=to=>{cancelAnimationFrame(anim);const from=BLIND,t0=performance.now(),dur=RMo?1:950;let last=Math.round(from*14);(function f(now){if(!alive())return;const u=Math.min(1,(now-t0)/dur),e=u*u*(3-2*u),v=from+(to-from)*e;setBlind(v);const tk=Math.round(v*14);if(tk!==last){last=tk;tone(620+tk*36,.014,0,'square',.025)}if(u<1)anim=requestAnimationFrame(f);else msgEnd(to)})(t0)};
+ const umschalten=()=>fahre(BLIND<.5?1:0);
+ const kn=$r('[data-h="jalousie"]');let drag=null;
+ kn.addEventListener('pointerdown',e=>{try{kn.setPointerCapture(e.pointerId)}catch(_){}cancelAnimationFrame(anim);drag={y0:e.clientY,moved:0,last:Math.round(BLIND*14)};e.preventDefault()});
+ kn.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=Math.max(drag.moved,Math.abs(e.clientY-drag.y0));if(drag.moved<5)return;const r=$r('.osc').getBoundingClientRect(),ky=(e.clientY-r.top)/r.height*600,f=Math.min(1,Math.max(0,(ky-112-40)/168));setBlind(f);const tk=Math.round(f*14);if(tk!==drag.last){drag.last=tk;tone(620+tk*36,.014,0,'square',.025)}});
+ const ende=e=>{if(!drag)return;const m=drag.moved;drag=null;if(m<5)umschalten();else msgEnd(BLIND)};
+ kn.addEventListener('pointerup',ende);kn.addEventListener('pointercancel',()=>{drag=null});
+ kn.addEventListener('click',e=>{if(e.detail===0)umschalten()});
+ kn.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();fahre(Math.min(1,BLIND+.25))}else if(k==='ArrowUp'||k==='ArrowLeft'){e.preventDefault();fahre(Math.max(0,BLIND-.25))}else if(k==='Home'){e.preventDefault();fahre(0)}else if(k==='End'){e.preventDefault();fahre(1)}});
+ $r('[data-h="blind"]').addEventListener('click',umschalten);setBlind(BLIND);
+ $$('.hs',root).forEach(b=>b.addEventListener('click',()=>{const f=A[b.dataset.h];f&&f(b)}));
+ const l=$r('[data-h="lampe"]');l&&l.setAttribute('aria-pressed','true')}
+
+let BLIND=0;
+function setBlind(f){BLIND=f;const H=40+f*168;$$('.bl-s').forEach(e=>e.setAttribute('height',H));$$('.bl-b').forEach(e=>e.setAttribute('y',9+H));$$('.bl-c').forEach(e=>e.setAttribute('d','M296 '+(14+H)+' V'+(48+H)));$$('.bl-k').forEach(e=>e.setAttribute('cy',52+H));
+ const sh=$('#shwrap');if(sh)sh.setAttribute('opacity',(1-f*.85).toFixed(2));
+ const k=$('[data-h="jalousie"]'),z=$('[data-h="blind"]');if(k){k.style.top=((60+52+H-20)/6)+'%';k.setAttribute('aria-valuenow',Math.round(f*100))}if(z)z.style.height=((H+6)/6)+'%'}
+
+/* ===== Aktenschub: Strategie-Akten zum Herausziehen ===== */
+let SCHUBOPEN=false;
+const SHORT={schwingen:'Schwingen',verlaengern:'Verlängern',ableiten:'Ableiten',merken:'Merken',gross:'Groß/klein',bausteine:'Bausteine'};
+function schubHtml(st){
+ const fl=(x,h,col,lab,z,i)=>'<div class="f fl" aria-hidden="true" style="left:'+x+'px;height:'+h+'px;--m:'+col+';z-index:'+z+';--i:'+i+'"><span class="tb"><i>'+lab+'</i></span><span class="ln"></span></div>';
+ let f='';
+ f+=fl(0,206,'#e6d29b','FALL 11',1,0)+fl(36,214,'#dcc78c','FALL 12',2,1)+fl(66,210,'#e9d6a4','FALL 13',3,2);
+ const fx=96+118*(STR.length-1)+58;f+=fl(fx+26,204,'#e0cc94','FALL 20',2,9)+fl(fx,212,'#e8d49e','FALL 19',3,8);
+ STR.forEach((s,i)=>{
+  f+='<button class="f st" type="button" tabindex="-1" data-st="'+s.id+'" style="left:'+(96+118*i)+'px;--c:'+s.c+';--d:'+s.d+';z-index:'+(10+i)+';--i:'+(i+3)+'" aria-label="Akte '+esc(s.n)+' öffnen, '+(st[s.id]||0)+' von 3 Sternen">'+
+   '<span class="tb">'+symSvg(s.id,24)+'<i>'+esc(SHORT[s.id])+'</i></span><span class="ln"></span>'+
+   '<span class="cv">'+symSvg(s.id,64)+'<b>'+esc(s.n)+'</b>'+starsHtml(st[s.id]||0)+'<em class="stp">AKTE '+(i+1)+'</em><span class="clip" aria-hidden="true"></span></span></button>'});
+ return '<div class="schub'+(SCHUBOPEN?' open noanim':'')+'" id="schub"><div class="drawer"><div class="tray" id="tray">'+f+'</div>'+
+  '<div class="lip" aria-hidden="true"><span class="holder">STRATEGIE-AKTEN</span><i class="rv r1"></i><i class="rv r2"></i><i class="rv r3"></i><i class="rv r4"></i></div>'+
+  '<button class="front" id="sfront" type="button" aria-expanded="'+(SCHUBOPEN?'true':'false')+'" aria-controls="tray" aria-label="Aktenschub mit den Strategie-Akten '+(SCHUBOPEN?'schließen':'aufziehen')+'">'+
+  '<span class="hdl" aria-hidden="true"></span><span class="holder big">STRATEGIE-AKTEN</span><span class="sub3">'+['','Eine','Zwei','Drei','Vier','Fünf','Sechs'][STR.length]+' Strategien für jeden Rechtschreib-Fall</span><span class="pull"><em>Zieh den Schub auf</em><i aria-hidden="true">▶</i></span><span class="zu" aria-hidden="true">◀ zu</span><i class="rv r1"></i><i class="rv r2"></i><i class="rv r3"></i><i class="rv r4"></i></button></div></div>'}
+function schubInit(root){
+ const w=$('.schub',root);if(!w)return;const dr=$('.drawer',w),fr=$('#sfront',w),fs=$$('.f.st',w);
+ const fit=()=>{if(!root.isConnected){window.removeEventListener('resize',fit);return}const cw=w.parentNode.clientWidth;if(!cw)return;const k=Math.min(1,cw/920);dr.style.transform='scale('+k+')';w.style.height=((w.classList.contains('open')?372:140)*k)+'px'};
+ window.addEventListener('resize',fit);fit();
+ const setOpen=o=>{SCHUBOPEN=o;w.classList.remove('noanim');w.classList.toggle('open',o);fr.setAttribute('aria-expanded',o?'true':'false');fr.setAttribute('aria-label','Aktenschub mit den Strategie-Akten '+(o?'schließen':'aufziehen'));fs.forEach(f=>f.tabIndex=o?0:-1);fit();
+  tone(130,.3,0,'triangle',.08);if(o){[0,1,2,3].forEach(i=>tone(190+i*40,.05,.15+i*.08,'square',.03))}};
+ fr.addEventListener('click',()=>setOpen(!w.classList.contains('open')));
+ if(SCHUBOPEN)fs.forEach(f=>f.tabIndex=0);
+ let pt='mouse';
+ fs.forEach(f=>{
+  f.addEventListener('pointerdown',e=>{pt=e.pointerType||'mouse'});
+  f.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&w.classList.contains('open'))tone(700,.03,0,'triangle',.04)});
+  f.addEventListener('click',e=>{
+   const kb=e.detail===0;
+   if(pt!=='mouse'&&!kb&&!f.classList.contains('up')){fs.forEach(x=>x.classList.remove('up'));f.classList.add('up');tone(700,.04,0,'triangle',.05);return}
+   tone(520,.08,0,'triangle',.07);act('strat:'+f.dataset.st)})});
+ w.addEventListener('pointerdown',e=>{if(!e.target.closest('.f.st'))fs.forEach(x=>x.classList.remove('up'))})}
+
+/* ===== Wortdetektive · Oberfläche ===== */
+const app=$('#app');let V={scr:'hub'};
+function tb(title,back,extra){
+ return '<header class="top"><button class="bk" data-act="'+(back||'hub')+'" aria-label="Zurück">←<span> Zurück</span></button><h1>'+title+'</h1><div class="who">'+(extra||'')+'<button class="chip" data-act="settings" aria-label="Einstellungen">⚙<span class="lbl"> Einstellungen</span></button><button class="chip" id="wech" aria-label="Name wechseln">👤 <span>'+esc(CUR||'')+'</span></button></div></header>'}
+function setMain(h){document.body.classList.remove('inhub');app.innerHTML=h;window.scrollTo(0,0);const f=$('h1',app);f&&f.setAttribute('tabindex','-1')}
+function bindTop(){
+ $$('[data-act]',app).forEach(b=>b.addEventListener('click',()=>act(b.dataset.act)));
+ const w=$('#wech');w&&w.addEventListener('click',()=>wechseln())}
+function act(a){
+ if(a==='hub')hub();else if(a==='home')location.href='index.html';else if(a==='settings')settings();
+ else if(a==='faelle')fallGame();else if(a==='kartei')kartei();else if(a==='tafel')tafel();
+ else if(a.indexOf('strat:')===0)stratPage(a.slice(6));else if(a.indexOf('game:')===0)startGame(a.slice(5))}
+const stageHTML=(title,back)=>tb(title,back)+'<main class="stage"><p class="task" id="task" aria-live="polite"></p><div id="bhost"></div><div class="dots" id="dots" aria-hidden="true"></div></main>';
+function dotsBar(n,i){const d=$('#dots');if(d)d.innerHTML=Array.from({length:n},(_,k)=>'<i class="'+(k<i?'d':k===i?'c':'')+'"></i>').join('')}
+const starsHtml=n=>'<span class="stars" aria-label="'+n+' von 3 Sternen">'+'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i></span>';
+/* ---- Startseite ---- */
+function hub(){
+ V.scr='hub';const st=UD().st;
+ let h=tb('Wortdetektive','home')+'<main class="hubm"><p class="lead2">Willkommen im Detektivbüro, <b>'+esc(CUR)+'</b>! <small>Tippe auf das Telefon, den Aktenschrank oder die Pinnwand. Oder schau dich um: Es gibt vieles zu entdecken.</small></p>'+bueroHtml(CUR);
+ h+='<h2 class="sh">Strategie-Akten</h2>'+schubHtml(st)+'<div class="tools narrow">'+STR.map(s=>'<button class="tool" data-act="strat:'+s.id+'" style="--c:'+s.c+';--d:'+s.d+'" aria-label="Strategie '+esc(s.n)+', '+(st[s.id]||0)+' von 3 Sternen">'+symSvg(s.id,72)+'<b>'+esc(s.n)+'</b>'+starsHtml(st[s.id]||0)+'</button>').join('')+'</div>';
+ h+='<h2 class="sh">Zur Sache</h2><div class="cases"><button class="case" data-act="faelle"><span class="ci" aria-hidden="true">🕵️</span><span><b>Detektiv-Fälle</b><small>Welche Strategie hilft? Finde sie und löse den Fall.</small>'+starsHtml(st.faelle||0)+'</span></button>'+
+  '<button class="case" data-act="kartei"><span class="ci" aria-hidden="true">🗄️</span><span><b>Lernwortkartei</b><small>Dein Aktenschrank mit den Lernwörtern aus dem Grundwortschatz.</small></span></button>'+
+  '<button class="case" data-act="tafel"><span class="ci" aria-hidden="true">📋</span><span><b>Strategie-Tafel</b><small>Alle Strategien auf einen Blick.</small></span></button></div></main>';
+  setMain(h);bindTop();document.body.classList.add('inhub');bueroInit($('.office'));schubInit(app)}
+/* ---- Strategie-Seite ---- */
+/* ---- Strategie-Tafel ---- */
+function tafel(){
+ const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','tfh');
+ ov.innerHTML='<div class="dlg wide"><h2 id="tfh">Strategie-Tafel</h2><div class="tafel">'+STR.map(s=>'<div class="tf" style="--c:'+s.c+'">'+symSvg(s.id,64)+'<div><b>'+esc(s.n)+'</b><p>'+esc(s.tip)+'</p></div></div>').join('')+'</div><div class="ctr2"><button class="chip" id="tv">🔊 Vorlesen</button><button class="big sm" id="tok">Fertig</button></div></div>';
+ document.body.appendChild(ov);const c=()=>{ov.remove();document.removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Escape')c()};document.addEventListener('keydown',kd);
+ $('#tok',ov).addEventListener('click',c);$('#tv',ov).addEventListener('click',()=>say(STR.map(s=>s.n+'. '+s.tip).join(' ')));$('#tok',ov).focus()}
+/* ---- Aufgabenplanung ---- */
+const BADWORD=new Set(['Computer','Clown']);
+function skWords(n){
+ const young=KL<=2,maxSy=KL===1?2:KL===2?3:4;
+ const K1W='Hase Nase Wiese Katze Hose Gabel Besen Feder Hammer Eimer Leiter Insel Tante Lampe Suppe Blume Sonne Oma Opa Auge Affe Mutter Vater Tiger Tasche Puppe Apfel Ente Rose Löwe Wolke Dose Vase Kerze Kuchen Bohne Hexe Nadel Wagen Ofen Igel Esel Hummer Fenster Garten Wasser Teller Kinder Lehrer Ball Hand Haus'.split(' ');
+ const src=KL===1?K1W.map(w=>({w})):young?gws('12'):[].concat(gws('34'),gws('12'));
+ const pool=src.map(e=>e.w).filter(w=>w.length>=(young?4:5)&&w.length<=(KL===1?7:young?9:11)&&/^[A-Za-zÄÖÜäöüß]+$/.test(w)&&!BADWORD.has(w)&&!(young&&/^(ge|er|ver|be|ent|zer|vor|ab|an|auf|aus)/i.test(w)&&w.length>6));
+ const ok=sh(pool).filter(w=>{if(sylAmb(w))return false;const i=sylOf(w);return i.sy.length>=2&&i.sy.length<=maxSy&&i.u.length<=(KL===1?7:10)});
+ const sw=/(el|en|er|e)$/,by={2:[],3:[],4:[]},bs={2:[],3:[],4:[]};ok.forEach(w=>{const k=sylOf(w).sy.length;(sw.test(w)?bs:by)[k].push(w)});
+ const out=[];(KL===1?[2,2,2,2]:[2,3,2,3]).forEach(k=>{const c=bs[k].shift()||by[k].shift()||bs[2].shift()||by[2].shift();if(c)out.push(c)});
+ return sh(out).slice(0,n)}
+function planFor(id){
+ if(id==='schwingen'){const w=skWords(2),d=sh(DK).slice(0,2),l=sh(SL).slice(0,2);const out=[{k:'sk',w:w[0]},{k:'sl',it:l[0]},{k:'dk',it:d[0]},{k:'sk',w:w[1]},{k:'sl',it:l[1]},{k:'dk',it:d[1]}];return {items:out,fn:(host,c,done)=>c.k==='sk'?roundSK(host,c.w,done):c.k==='sl'?roundSL(host,c.it,done):roundDK(host,c.it,done)}}
+ if(id==='verlaengern'){const pk=(k,h,n)=>sh(VK.filter(x=>x.k===k&&(x.a==='h')===h)).slice(0,n);const all=KL<2?[].concat(pk('M',false,2),pk('M',true,1),pk('E',false,3)):[].concat(pk('M',false,1),pk('M',true,1),pk('S',false,1),pk('S',true,1),pk('G',false,1),pk('G',true,1));return {items:sh(all),fn:(host,it,done)=>roundVK(host,it,done)}}
+ if(id==='ableiten'){const a=sh(AB.filter(x=>x.s&&x.a==='äu')).slice(0,2),b=sh(AB.filter(x=>x.s&&x.a!=='äu')).slice(0,2),c=sh(AB.filter(x=>!x.s)).slice(0,2);return {items:sh(a.concat(b,c)),fn:(host,it,done)=>roundAB(host,it,done)}}
+ if(id==='merken')return {items:sh(MK).slice(0,6),fn:(host,it,done,i)=>roundME(host,it,done,i)};
+ if(id==='gross')return {items:sh(SAETZE).slice(0,3).concat(sh(SAETZE2).slice(0,3)).sort(()=>Math.random()-.5),fn:(host,s,done)=>roundGK(host,s,done)};
+ if(id==='bausteine')return {items:sh(BS).slice(0,6),fn:(host,it,done)=>roundBS(host,it,done)}}
+function startGame(id){
+ const s=SBY[id],plan=planFor(id);
+ setMain(stageHTML(symSvg(id,34,'ti')+' '+esc(s.n),'strat:'+id));bindTop();
+ run(id,plan.items,plan.fn)}
+function run(id,items,fn,after){
+ let i=0,hits=0;
+ function next(){dotsBar(items.length,i);const host=$('#bhost');host.innerHTML='';T('');fn(host,items[i],ok=>{if(ok)hits++;i++;if(i<items.length)next();else fin()},i)}
+ function fin(){
+  const u=UD();if(id!=='kartei')u.st[id]=Math.min(3,(u.st[id]||0)+1);u.n=(u.n||0)+1;save();sfx.stamp();later($('#app'),()=>sfx.star(),250);
+  const ov=document.createElement('div');ov.className='ov res';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="dlg ce"><div class="stamp" aria-hidden="true">GELÖST</div><h2>Fall gelöst!</h2><p>'+(after||'Du hast '+hits+' von '+items.length+' Fällen gleich beim ersten Versuch gelöst.')+'</p>'+(id==='kartei'?'':'<p>'+starsHtml(u.st[id])+'</p>')+'<div class="ctr2"><button class="big sm" id="rb">Weiter</button><button class="chip" id="ra">Nochmal</button></div></div>';
+  document.body.appendChild(ov);$('#rb',ov).focus();
+  $('#rb',ov).addEventListener('click',()=>{ov.remove();id==='faelle'?hub():id==='kartei'?kartei():stratPage(id)});$('#ra',ov).addEventListener('click',()=>{ov.remove();id==='faelle'?fallGame():id==='kartei'?kSession():startGame(id)})}
+ next()}
+/* ---- Detektiv-Fälle: Strategie wählen, dann lösen ---- */
+const WHYS={
+ verlaengern:'Am Wortende ist b/p, d/t oder g/k nicht sicher, oder ein stummes h fehlt. Dann hilft Verlängern.',
+ ableiten:'Bei ä/e oder äu/eu suchst du ein verwandtes Wort mit a oder au. Das ist Ableiten. Findest du keins, schreibt man e.',
+ schwingen:'Hier geht es um Silben, Vokale und doppelte Konsonanten (mm, tz). Auch das e in Gabel oder Lehrer ist ein Vokal. Schwinge das Wort in Silben.',
+ merken:'Dieses Wort kann man nicht ableiten oder verlängern. Es ist ein Merkwort.',
+ gross:'Bei der Frage, ob ein Wort groß oder klein geschrieben wird, hilft die Nomenprobe. Nomen sind groß, Verben und Adjektive klein.',
+ bausteine:'Das Wort ist aus Bausteinen zusammengesetzt. Zerlege es.'};
+function fallItems(n){
+ const mk=[];
+ sh(VK).slice(0,2).forEach(it=>mk.push({s:'verlaengern',it:it,pr:it.g,fn:roundVK}));
+ sh(AB).slice(0,2).forEach(it=>mk.push({s:'ableiten',it:it,pr:it.g,fn:roundAB}));
+ sh(DK).slice(0,1).forEach(it=>mk.push({s:'schwingen',it:it,pr:it.g,fn:(h,x,d)=>roundDK(h,x,d)}));
+ sh(SL).slice(0,1).forEach(it=>mk.push({s:'schwingen',it:it,pr:it.b1,fn:(h,x,d)=>roundSL(h,x,d)}));
+ sh(MK).slice(0,1).forEach(it=>mk.push({s:'merken',it:it,pr:it.w.replace(it.h,'_'),fn:(h,x,d)=>roundME(h,x,d,1)}));
+ sh(SAETZE.concat(SAETZE2)).slice(0,1).forEach(it=>mk.push({s:'gross',it:it,pr:it.toLowerCase().replace(/[.!?*]/g,''),fn:roundGK}));
+ sh(BS).slice(0,1).forEach(it=>mk.push({s:'bausteine',it:it,pr:it.g,fn:roundBS}));
+ return sh(mk).slice(0,n)}
+function fallGame(){
+ const items=fallItems(8);
+ setMain(stageHTML('Detektiv-Fälle','hub'));bindTop();
+ run('faelle',items,(host,c,done,i)=>{
+  T('<b>Fall Nr. '+(i+1)+'</b>: Schau dir den Fall an. Welche Strategie hilft hier?');
+  host.innerHTML='<div class="casecard"><span class="tape" aria-hidden="true"></span><div class="pr">'+esc(c.pr)+'</div></div><div class="picks" id="pk">'+STR.map(s=>'<button class="pick" data-a="'+s.id+'" style="--c:'+s.c+'" aria-label="'+esc(s.n)+'">'+symSvg(s.id,56)+'<b>'+esc(s.kurz)+'</b></button>').join('')+'</div><p class="fb" id="fb" role="status"></p>';
+  let wrong=false;
+  $$('.pick',host).forEach(b=>b.addEventListener('click',()=>{
+   if(b.dataset.a===c.s){sfx.ok();b.classList.add('good');$$('.pick',host).forEach(x=>x.disabled=true);hint(host,'<b>'+esc(SBY[c.s].n)+'</b> ist richtig. '+WHYS[c.s]);
+    later(host,()=>{host.innerHTML='';T('');c.fn(host,c.it,ok=>done(ok&&!wrong))},1700)}
+   else{wrong=true;sfx.no();b.classList.add('bad');b.disabled=true;hint(host,'Denke noch einmal nach: Was ist an diesem Fall schwierig?')}}))},'Du hast die Strategie gefunden und den Fall gelöst.')}
+/* ---- Lernwortkartei ---- */
+const MKH={};MK.forEach(m=>MKH[m.w]=m.h);
+function tipsFor(e){
+ const tg=sortTags(tagsOf(e)),out=[];
+ tg.slice(0,2).forEach(t=>{
+  let txt='';
+  if(t==='verlaengern'){const f=(e.f||[]).find(x=>norm(x).startsWith(norm(e.w)))||(e.f||[])[0];txt='Verlängern: '+esc(e.w)+(f?' – '+esc(f):'')}
+  else if(t==='ableiten'){const f=(e.f||[]).find(x=>/[äÄ]/.test(x))||(e.f||[])[0];txt='Ableiten: '+(f?esc(f)+' ← '+esc(e.w):esc(e.w)+' hat ein verwandtes Wort mit a/au')}
+  else if(t==='schwingen'){const x=extOf(e)||e.w;txt=sylAmb(x)?'Schwingen: Sprich das Wort langsam. Ist der Vokal kurz oder lang?':'Schwingen: '+esc(sylOf(x).sy.join('-'))+(x!==e.w?' (aus '+esc(e.w)+' wird '+esc(x)+')':'')+(/(el|en|er)$/.test(x)?'. Auch in der letzten Silbe steckt ein e als Vokal.':'')}
+  else if(t==='merken')txt='Merkwort: Merke dir die Stolperstelle.';
+  else txt='Wortbausteine: Zerlege das Wort in Bausteine.';
+  out.push('<span class="tp">'+symSvg(t,30)+'<span>'+txt+'</span></span>')});
+ if(!out.length&&isNoun(e.w))out.push('<span class="tp">'+symSvg('gross',30)+'<span>Nomen: Schreibe es mit großem Anfangsbuchstaben.</span></span>');
+ return out.join('')}
+function boxOf(w){return (UD().box[w]||0)}
+function kartei(){
+ V.scr='kartei';const ws=activeWords(),u=UD();
+ const cnt=[0,0,0,0,0,0];ws.forEach(e=>cnt[Math.min(5,boxOf(e.w))]++);
+ let h=tb('Lernwortkartei','hub')+'<main class="kartm"><section class="akte"><div class="sy" aria-hidden="true" style="font-size:64px">🗄️</div><div><h2>Dein Aktenschrank</h2><p class="ex">'+ws.length+' Wörter in den Karteikästen. Jedes Wort wandert nach oben, wenn du es sicher schreiben kannst.</p></div></section>';
+ h+='<div class="drawers" role="list">'+['Neu','Fach 1','Fach 2','Fach 3','Fach 4','Gekonnt'].map((n,i)=>'<div class="dr d'+i+'" role="listitem"><b>'+cnt[i]+'</b><span>'+n+'</span></div>').join('')+'</div>';
+ h+='<div class="ctr2"><button class="big" id="kst"'+(ws.length?'':' disabled')+'>🔍 Karten üben<small>8 Wörter</small></button><button class="chip" data-act="settings">📚 Wortlisten wählen</button></div>';
+ h+='<p class="note">Wortlisten: '+esc(listNames())+'</p></main>';
+ setMain(h);bindTop();$('#kst')&&$('#kst').addEventListener('click',kSession)}
+function listNames(){const a=['Grundwortschatz Jgst. '+(DB.cfg.gws==='34'?'3/4':'1/2')];if(DB.cfg.alt)a.push('Grundwortschatz Jgst. '+(DB.cfg.gws==='34'?'1/2':'3/4')+' (Wiederholung)');(DB.cfg.own||[]).filter(l=>l.on!==0).forEach(l=>a.push(l.name||'Eigene Liste'));return a.join(' · ')}
+function kPick(n){
+ const ws=activeWords();const W=[5,5,4,3,2,1];
+ const arr=sh(ws).map(e=>({e:e,wt:W[Math.min(5,boxOf(e.w))]*(0.5+Math.random())}));
+ arr.sort((a,b)=>b.wt-a.wt);return arr.slice(0,n).map(x=>x.e)}
+function kSession(){
+ const list=kPick(8);
+ setMain(stageHTML('Lernwortkartei','kartei'));bindTop();
+ run('kartei',list,(host,e,done)=>{
+  const b=boxOf(e.w),isNew=b===0,h=MKH[e.w];
+  memoWord(host,{w:e.w,h:h,show:isNew,tips:tipsFor(e)},ok=>{
+   const u=UD();if(ok)u.box[e.w]=Math.min(5,b+1);else if(b>0)u.box[e.w]=1;else u.box[e.w]=0;
+   if(isNew&&ok)u.box[e.w]=1;save();done(ok)})},'Deine Karteikarten sind wieder einsortiert.')}
+/* ---- Einstellungen ---- */
+function settings(){
+ const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','sth');
+ let own=(DB.cfg.own||[]).map(l=>Object.assign({},l));
+ const rl=()=>{$('#own',ov).innerHTML=own.map((l,i)=>'<div class="ol"><label class="chk"><input type="checkbox" data-t="'+i+'"'+(l.on!==0?' checked':'')+'> <b>'+esc(l.name||'Eigene Liste')+'</b> ('+parseOwn(l.text||'','x').length+' Wörter)</label><button class="chip" data-e="'+i+'">Ändern</button><button class="chip" data-d="'+i+'">Löschen</button></div>').join('')||'<p class="hint">Noch keine eigenen Listen.</p>';
+  $$('[data-t]',ov).forEach(c=>c.addEventListener('change',()=>{own[+c.dataset.t].on=c.checked?1:0}));
+  $$('[data-d]',ov).forEach(c=>c.addEventListener('click',()=>{own.splice(+c.dataset.d,1);rl()}));
+  $$('[data-e]',ov).forEach(c=>c.addEventListener('click',()=>{const l=own[+c.dataset.e];$('#ln',ov).value=l.name||'';$('#lt',ov).value=l.text||'';$('#ln',ov).dataset.ed=c.dataset.e;$('#la',ov).textContent='Änderung speichern'}))};
+ ov.innerHTML='<div class="dlg wide"><h2 id="sth">Einstellungen</h2><p class="hint">Hier stellt die Lehrkraft die Lernwörter für die Karteikarten ein. Alles bleibt auf diesem Gerät.</p>'+
+  '<fieldset><legend>Grundwortschatz (LehrplanPLUS)</legend><label class="chk"><input type="radio" name="gw" value="34"'+(DB.cfg.gws==='34'?' checked':'')+'> Jahrgangsstufe 3/4 (191 Wörter)</label><label class="chk"><input type="radio" name="gw" value="12"'+(DB.cfg.gws==='12'?' checked':'')+'> Jahrgangsstufe 1/2 (243 Wörter)</label><label class="chk"><input type="checkbox" id="alt"'+(DB.cfg.alt?' checked':'')+'> Die andere Liste zur Wiederholung dazunehmen</label></fieldset>'+
+  '<fieldset><legend>Eigene Wortlisten</legend><div id="own"></div><label>Name der Liste<input id="ln" type="text" maxlength="30" placeholder="z. B. Woche 12"></label><label>Wörter (durch Komma oder Zeilenumbruch getrennt)<textarea id="lt" rows="5" placeholder="Hund (Hunde), Bäume (Baum), Vogel"></textarea></label><p class="hint">Tipp: Wortformen in Klammern, z. B. <b>Hund (Hunde)</b>. Daraus entstehen die Strategie-Tipps (Verlängern, Ableiten).</p><div class="ctr2"><button class="chip" id="la">Liste hinzufügen</button></div></fieldset>'+
+  '<p class="hint">Quelle des Grundwortschatzes: ISB, LehrplanPLUS Grundschule Bayern. Die Strategie-Tipps bei den Wörtern sind automatische Vorschläge.</p><div class="ctr2"><button class="big sm" id="sok">Fertig</button></div></div>';
+ document.body.appendChild(ov);rl();
+ const close=()=>{ov.remove();document.removeEventListener('keydown',kd)};const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
+ $('#la',ov).addEventListener('click',()=>{const t=$('#lt',ov).value.trim();if(!t){$('#lt',ov).focus();return}const nm=$('#ln',ov).value.trim()||'Eigene Liste',ed=$('#ln',ov).dataset.ed;
+  if(ed!=null&&ed!==''&&own[+ed]){own[+ed].name=nm;own[+ed].text=t}else own.push({id:'o'+Date.now(),name:nm,text:t,on:1});
+  $('#ln',ov).value='';$('#lt',ov).value='';$('#ln',ov).dataset.ed='';$('#la',ov).textContent='Liste hinzufügen';rl()});
+ $('#sok',ov).addEventListener('click',()=>{const r=$('input[name=gw]:checked',ov);DB.cfg.gws=r?r.value:DB.cfg.gws;DB.cfg.alt=$('#alt',ov).checked?1:0;
+  const t=$('#lt',ov).value.trim();if(t){own.push({id:'o'+Date.now(),name:$('#ln',ov).value.trim()||'Eigene Liste',text:t,on:1})}
+  DB.cfg.own=own;save();close();const cur=V.scr;cur==='kartei'?kartei():hub()});
+ $('input[name=gw]:checked',ov)&&$('input[name=gw]:checked',ov).focus()}
+/* ---- Anmeldung und Start ---- */
+function loginDlg(){
+ setMain('<main class="hubm"><p class="lead">Wortdetektive</p></main>');
+ const ov=document.createElement('div');ov.className='ov';ov.id='lgov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','lgh');
+ const names=Object.keys(DB.u).filter(n=>n&&!nameErr(n));
+ ov.innerHTML='<div class="dlg ce"><div class="bigstar" aria-hidden="true">'+lupe(72)+'</div><h2 id="lgh">Willkommen im Detektivbüro!</h2><p>Denke dir einen <b>Geheimnamen</b> aus, zum Beispiel „Sternenfuchs“.</p><p><b>Schreibe nicht deinen echten Namen!</b></p>'+
+  '<input type="text" id="lgi" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Dein Geheimname"><p id="lge" role="alert" style="color:#b3261e;font-weight:700;min-height:1.3em;margin:0"></p>'+
+  '<div class="ctr2"><button class="big sm" id="lgb">Los geht’s</button></div>'+
+  (names.length?'<p>Schon dabei? Tippe auf deinen Namen:</p><div class="ctr2" id="lgn">'+names.map(n=>'<button class="chip" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>':'')+
+  '<p class="sm2"><a href="index.html">Zur Startseite</a></p></div>';
+ document.body.appendChild(ov);
+ const go=n=>{try{localStorage.setItem('kastner-user',n)}catch(e){}CUR=n;const k=Object.keys(DB.u).find(x=>x.toLowerCase()===CUR.toLowerCase());if(k)CUR=k;UD();save();ov.remove();hub()};
+ const ok=()=>{const v=nrm($('#lgi',ov).value),e=nameErr(v);$('#lge',ov).textContent=v?e:'Bitte schreibe deinen Geheimnamen.';if(v&&!e)go(v)};
+ $('#lgb',ov).addEventListener('click',ok);$('#lgi',ov).addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+ $$('[data-n]',ov).forEach(b=>b.addEventListener('click',()=>go(b.dataset.n)));
+ $('#lgi',ov).focus()}
+(function init(){
+ const fw=$('#fwrap');if(fw)fw.innerHTML=fensterHtml();
+ CUR=(window.ksU?ksU():'');if(CUR&&nameErr(CUR))CUR='';
+ if(!CUR){loginDlg();return}
+ const k=Object.keys(DB.u).find(x=>x.toLowerCase()===CUR.toLowerCase());if(k)CUR=k;UD();save();hub()})();
+
+</script>
+</body></html>

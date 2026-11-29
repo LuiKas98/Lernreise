@@ -138,6 +138,7 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
 .warp.gr{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0c4a22,#02140a 75%)!important}
 .warp.sp{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0f8f7e,#022b27 75%)!important}
 .warp.st{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#0b7f8a,#032a31 75%)!important}
+.warp.dt{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#a8713a,#2b170a 78%)!important}
 .warp.bu{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffd166,#ffb703 78%)!important}
 .warp.at{background:radial-gradient(circle at var(--x,50%) var(--y,50%),#b8307a,#1d0b45 75%)!important}
 .warp.lo{background:linear-gradient(90deg,transparent 43%,rgba(200,16,46,.2) 47%,rgba(255,255,255,.1) 50%,rgba(200,16,46,.2) 53%,transparent 57%),linear-gradient(0deg,transparent 40%,rgba(200,16,46,.18) 46%,rgba(255,255,255,.09) 50%,rgba(200,16,46,.18) 54%,transparent 60%),linear-gradient(34deg,transparent 45%,rgba(255,255,255,.09) 49%,rgba(255,255,255,.09) 51%,transparent 55%),linear-gradient(-34deg,transparent 45%,rgba(255,255,255,.09) 49%,rgba(255,255,255,.09) 51%,transparent 55%),radial-gradient(circle at var(--x,50%) var(--y,50%),#17368a,#020a28 80%)!important}
@@ -179,7 +180,7 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
  <h1>Herr Kastners Lernapps</h1>
  <div class="hi">
   <p><b>Hallo, du kleiner Entdecker, hallo, du kleine Entdeckerin!</b> 👋</p>
-  <p>Hier warten spannende Lernabenteuer auf dich. Du übst Mathe, Deutsch, Englisch, Sachunterricht, Kunst, Musik, Geometrie und Sport und sammelst dabei Sterne. Such dir eine Reise aus (im All, im Dschungel, am Strand, im Vulkan, im Künstleratelier, im Konzerthaus, im Formenland, beim Sportfest oder in den Englisch-Welten) und tippe auf das Portal. Viel Spaß!</p>
+  <p>Hier warten spannende Lernabenteuer auf dich. Du übst Mathe, Deutsch, Englisch, Sachunterricht, Kunst, Musik, Geometrie und Sport und sammelst dabei Sterne. Such dir eine Reise aus (im All, im Dschungel, am Strand, im Vulkan, im Künstleratelier, im Konzerthaus, im Formenland, beim Sportfest oder in den Englisch-Welten oder im Detektivbüro) und tippe auf das Portal. Viel Spaß!</p>
  </div>
 
  <div class="who" id="who" hidden><span class="nm1"><span aria-hidden="true">👤</span><span id="who-nm"></span></span><button class="lb" id="lg-out" type="button">🔄 Name wechseln</button></div>
@@ -213,54 +214,16 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
  </div>
 
  <div class="portals">
- <a class="pcard" id="c-weltall" href="#klasse" aria-label="Lernreise im All: Mathe und Deutsch. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="weltall" aria-hidden="true"></canvas><span class="badge" id="b-weltall" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🚀 Lernreise im All</h3>
-  <p class="sub" id="s-weltall">Mathe und Deutsch · Klasse 1 bis 4</p>
+ <a class="pcard" id="c-detektiv" href="#klasse" aria-label="Wortdetektive: Rechtschreibung und Grammatik mit Strategien. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="detektiv" aria-hidden="true"></canvas><span class="badge" id="b-detektiv" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🔍 Wortdetektive</h3>
+  <p class="sub" id="s-detektiv">Rechtschreib-Strategien und Lernwörter · Klasse 1 bis 4</p>
   <span class="go">Los geht’s!</span>
  </a>
-
- <a class="pcard" id="c-dschungel" href="#klasse" aria-label="Dschungel-Abenteuer: Heimat- und Sachunterricht. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="dschungel" aria-hidden="true"></canvas><span class="badge" id="b-dschungel" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🌴 Dschungel-Abenteuer</h3>
-  <p class="sub" id="s-dschungel">Heimat- und Sachunterricht · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
-
- <a class="pcard" id="c-strand" href="#klasse" aria-label="Strand-Abenteuer: Mathe am Strand. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="strand" aria-hidden="true"></canvas><span class="badge" id="b-strand" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🏖️ Strand-Abenteuer</h3>
-  <p class="sub" id="s-strand">Mathe am Strand · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
- <a class="pcard" id="c-vulkan" href="#klasse" aria-label="Vulkan-Rätsel: Schnelle Rätsel gegen die Zeit. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="vulkan" aria-hidden="true"></canvas><span class="badge" id="b-vulkan" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🌋 Vulkan-Rätsel</h3>
-  <p class="sub" id="s-vulkan">Schnelle Rätsel gegen die Zeit · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
- <a class="pcard" id="c-atelier" href="#klasse" aria-label="Atelier Montmartre: Farben mischen, Künstler kennenlernen und Bilder nachgestalten. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="atelier" aria-hidden="true"></canvas><span class="badge" id="b-atelier" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🎨 Atelier Montmartre</h3>
-  <p class="sub" id="s-atelier">Farben, Künstler und Kunst · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
- <a class="pcard" id="c-konzert" href="#klasse" aria-label="Konzerthaus: Instrumente, Noten, Rhythmus und eigene Musik. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="konzert" aria-hidden="true"></canvas><span class="badge" id="b-konzert" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🎼 Konzerthaus</h3>
-  <p class="sub" id="s-konzert">Musik hören, spielen und erfinden · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
- <a class="pcard" id="c-formen" href="#klasse" aria-label="Formenland: Tangram, Geobrett, Würfelgebäude und optische Täuschungen. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="formen" aria-hidden="true"></canvas><span class="badge" id="b-formen" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🔷 Formenland</h3>
-  <p class="sub" id="s-formen">Geometrie, Tangram und Würfelbauten · Klasse 1 bis 4</p>
-  <span class="go">Los geht’s!</span>
- </a>
- <a class="pcard" id="c-sport" href="#klasse" aria-label="Sportfest: Rechnen, Wissen und Bewegungspausen rund um den Sport. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="sport" aria-hidden="true"></canvas><span class="badge" id="b-sport" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>🏅 Sportfest</h3>
-  <p class="sub" id="s-sport">Rechnen, Wissen und Bewegen · Klasse 1 bis 4</p>
+ <a class="pcard" id="c-buchstaben" href="#klasse" aria-label="Buchstabenland: Buchstaben und Schrift schreiben lernen. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="buchstaben" aria-hidden="true"></canvas><span class="badge" id="b-buchstaben" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>✏️ Buchstabenland</h3>
+  <p class="sub" id="s-buchstaben">Buchstaben und Schrift schreiben · Klasse 1 und 2</p>
   <span class="go">Los geht’s!</span>
  </a>
  <a class="pcard" id="c-englisch" href="#klasse" aria-label="Englisch-Welten: Eine Karte der Britischen Inseln mit Bauernhof, Obstmarkt, Gemüsemarkt, Sandwich-Laden, Eisdiele, Schulsachen, London-Tour und Festen, dazu Flüge nach New York (Diner, Yellow Cab, Freiheitsstatue, Sports Center, Thanksgiving, Fourth of July) und nach Sydney mit Hafen, Strand und Outback-Tieren. Wörter, Dialoge, Suchbilder, Sortieren und Sprechen. Ab Klasse 3. Wähle zuerst deine Klasse.">
@@ -269,10 +232,52 @@ h2.pick{margin:2.2em 0 .4em;font-size:1.1em;font-weight:700;letter-spacing:.08em
   <p class="sub" id="s-englisch">Karte, Wörter, Dialoge · Klasse 3 und 4</p>
   <span class="go">Los geht’s!</span>
  </a>
- <a class="pcard" id="c-buchstaben" href="#klasse" aria-label="Buchstabenland: Buchstaben und Schrift schreiben lernen. Wähle zuerst deine Klasse.">
-  <div class="pt"><canvas data-scene="buchstaben" aria-hidden="true"></canvas><span class="badge" id="b-buchstaben" aria-hidden="true"><small>Klasse</small><b></b></span></div>
-  <h3>✏️ Buchstabenland</h3>
-  <p class="sub" id="s-buchstaben">Buchstaben und Schrift schreiben · Klasse 1 und 2</p>
+ <a class="pcard" id="c-sport" href="#klasse" aria-label="Sportfest: Rechnen, Wissen und Bewegungspausen rund um den Sport. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="sport" aria-hidden="true"></canvas><span class="badge" id="b-sport" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🏅 Sportfest</h3>
+  <p class="sub" id="s-sport">Rechnen, Wissen und Bewegen · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-formen" href="#klasse" aria-label="Formenland: Tangram, Geobrett, Würfelgebäude und optische Täuschungen. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="formen" aria-hidden="true"></canvas><span class="badge" id="b-formen" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🔷 Formenland</h3>
+  <p class="sub" id="s-formen">Geometrie, Tangram und Würfelbauten · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-konzert" href="#klasse" aria-label="Konzerthaus: Instrumente, Noten, Rhythmus und eigene Musik. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="konzert" aria-hidden="true"></canvas><span class="badge" id="b-konzert" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🎼 Konzerthaus</h3>
+  <p class="sub" id="s-konzert">Musik hören, spielen und erfinden · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-atelier" href="#klasse" aria-label="Atelier Montmartre: Farben mischen, Künstler kennenlernen und Bilder nachgestalten. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="atelier" aria-hidden="true"></canvas><span class="badge" id="b-atelier" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🎨 Atelier Montmartre</h3>
+  <p class="sub" id="s-atelier">Farben, Künstler und Kunst · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-vulkan" href="#klasse" aria-label="Vulkan-Rätsel: Schnelle Rätsel gegen die Zeit. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="vulkan" aria-hidden="true"></canvas><span class="badge" id="b-vulkan" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🌋 Vulkan-Rätsel</h3>
+  <p class="sub" id="s-vulkan">Schnelle Rätsel gegen die Zeit · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-strand" href="#klasse" aria-label="Strand-Abenteuer: Mathe am Strand. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="strand" aria-hidden="true"></canvas><span class="badge" id="b-strand" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🏖️ Strand-Abenteuer</h3>
+  <p class="sub" id="s-strand">Mathe am Strand · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-dschungel" href="#klasse" aria-label="Dschungel-Abenteuer: Heimat- und Sachunterricht. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="dschungel" aria-hidden="true"></canvas><span class="badge" id="b-dschungel" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🌴 Dschungel-Abenteuer</h3>
+  <p class="sub" id="s-dschungel">Heimat- und Sachunterricht · Klasse 1 bis 4</p>
+  <span class="go">Los geht’s!</span>
+ </a>
+ <a class="pcard" id="c-weltall" href="#klasse" aria-label="Lernreise im All: Mathe und Deutsch. Wähle zuerst deine Klasse.">
+  <div class="pt"><canvas data-scene="weltall" aria-hidden="true"></canvas><span class="badge" id="b-weltall" aria-hidden="true"><small>Klasse</small><b></b></span></div>
+  <h3>🚀 Lernreise im All</h3>
+  <p class="sub" id="s-weltall">Mathe und Deutsch · Klasse 1 bis 4</p>
   <span class="go">Los geht’s!</span>
  </a>
  </div>
@@ -654,6 +659,66 @@ function szeneBuchstaben(g,c,R,t,hov,p){
 }
 const rimBuchstaben=['#ffb703','#fff3c4','#2447d6'];
 
+function szeneDetektiv(g,c,R,t,hov,p){
+ const hf=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)},sm=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)};
+ /* Korkwand */
+ let q=g.createRadialGradient(c-R*.35,c-R*.45,R*.1,c,c,R*1.35);q.addColorStop(0,'#d1a066');q.addColorStop(.6,'#b27a43');q.addColorStop(1,'#8a5a2e');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
+ for(let i=0;i<170;i++){const x=c+(hf(i)*2-1)*R*1.3,y=c+(hf(i+500)*2-1)*R*1.3,s=R*(.008+hf(i+900)*.022);g.fillStyle=i%3?'rgba(96,58,24,.34)':'rgba(248,214,160,.30)';g.beginPath();g.ellipse(x,y,s*1.3,s,hf(i+77)*3,0,TAU);g.fill()}
+ /* warmes Licht der Schreibtischlampe */
+ const fl=.92+.08*Math.sin(t*1.7)*Math.sin(t*.6);q=g.createRadialGradient(c-R*.55,c-R*.8,0,c-R*.55,c-R*.8,R*1.2);q.addColorStop(0,'rgba(255,226,160,'+(.42*fl).toFixed(2)+')');q.addColorStop(1,'rgba(255,226,160,0)');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
+ const sw=(k,a)=>Math.sin(t*.8+k*1.9)*a*(1+hov*.5);
+ const pin=(x,y,col)=>{g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.arc(c+x*R+R*.018,c+y*R+R*.03,R*.042,0,TAU);g.fill();g.fillStyle=col;g.beginPath();g.arc(c+x*R,c+y*R,R*.04,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.arc(c+x*R-R*.013,c+y*R-R*.014,R*.014,0,TAU);g.fill()};
+ const paper=(x,y,w,h,rot,fill,fn)=>{g.save();g.translate(c+x*R,c+y*R);g.rotate(rot);g.shadowColor='rgba(40,20,0,.45)';g.shadowBlur=R*.07;g.shadowOffsetY=R*.035;g.fillStyle=fill;g.fillRect(-w*R/2,-h*R/2,w*R,h*R);g.shadowColor='transparent';fn&&fn();g.restore()};
+ const txt=(s,x,y,size,col,al)=>{g.font='900 '+(size*R)+'px system-ui,-apple-system,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;if(al!=null)g.globalAlpha=al;g.fillText(s,x*R,y*R);g.globalAlpha=1};
+ /* Zettel A: Hun-de (Verlängern) */
+ const A={x:-.46,y:-.5,r:-.1+sw(1,.02)};
+ paper(A.x,A.y,.46,.4,A.r,'#ffe27a',()=>{txt('Hun-de',0,-.015,.115,'#4a3510');g.fillStyle='rgba(47,158,68,.35)';g.fillRect(-.07*R,-.085*R,.075*R,.14*R);txt('länger!',0,.12,.07,'#9a6a10')});
+ /* Foto: Hund */
+ const P={x:.46,y:-.46,r:.09+sw(2,.02)};
+ paper(P.x,P.y,.42,.5,P.r,'#fffaf0',()=>{g.fillStyle='#cfe3f2';g.fillRect(-.17*R,-.2*R,.34*R,.31*R);g.font=(.26*R)+'px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText('🐕',0,-.05*R);txt('Hund',0,.18,.08,'#3a3a3a')});
+ /* Zettel B: Ha-se (Schwingen) */
+ const B={x:-.5,y:.56,r:.07+sw(3,.02)};
+ paper(B.x,B.y,.4,.28,B.r,'#bfe8c4',()=>{txt('Ha-se',0,.01,.1,'#1f4d2b');g.strokeStyle='#2f7d46';g.lineWidth=R*.016;g.lineCap='round';[[-.09,-.09],[.09,-.09]].forEach(a=>{g.beginPath();g.arc(a[0]*R,a[1]*R,R*.07,.15*Math.PI,.85*Math.PI);g.stroke()})});
+ /* Fall-Karte */
+ const phs=((t*.105)%1),a=sm((phs-.47)/.07)*(1-sm((phs-.92)/.07));
+ const C={x:0,y:.1,r:-.035+sw(4,.012)};
+ const sp2=.27,x0=-sp2*1.5,fs=.34;
+ paper(C.x,C.y,1.36,.62,C.r,'#fff4d6',()=>{
+  txt('NEUER FALL',-.38,-.235,.065,'#c0392b');g.fillStyle='rgba(192,57,43,.9)';g.fillRect(-.66*R,-.275*R,.05*R,.08*R);
+  'Hun'.split('').forEach((ch,i)=>txt(ch,x0+i*sp2,-.02,fs,'#16324f'));
+  const hx=x0+3*sp2;
+  g.save();g.globalAlpha=1-a;g.strokeStyle='#e8590c';g.lineWidth=R*.028;g.setLineDash([R*.05,R*.04]);g.strokeRect((hx-sp2*.36)*R,(-.02-fs*.5)*R,sp2*.72*R,fs*1.02*R);g.setLineDash([]);g.restore();
+  txt('d',hx,-.02,fs,'#2f9e44',a);
+  txt('d oder t?',0,.215,.095,'#e8590c',1-a);txt('Hund – Hunde ✔',0,.215,.095,'#2f9e44',a)});
+ /* Roter Faden */
+ const cr=Math.cos(C.r),sr=Math.sin(C.r),cp=(x,y)=>[C.x+x*cr-(y-0)*sr,C.y+x*sr+(y-0)*cr];
+ const top=cp(0,-.285),ll=cp(-.62,.27);
+ const ths=[[A.x,A.y-.15,top,.14,'#ff5a4f'],[P.x,P.y-.19,top,.14,'#ff5a4f'],[B.x+.1,B.y-.1,ll,.07,'#ff5a4f']];
+ g.lineCap='round';
+ ths.forEach((h,k)=>{const x1=h[0],y1=h[1],x2=h[2][0],y2=h[2][1],mx=(x1+x2)/2,my=(y1+y2)/2+h[3]+Math.sin(t*1.1+k*2)*.012*(1+hov*.5);
+  g.beginPath();g.moveTo(c+x1*R,c+y1*R);g.quadraticCurveTo(c+mx*R,c+my*R,c+x2*R,c+y2*R);
+  g.strokeStyle='rgba(60,10,10,.35)';g.lineWidth=R*.03;g.stroke();
+  g.strokeStyle='#d62828';g.lineWidth=R*.02;g.stroke();g.strokeStyle='rgba(255,170,160,.7)';g.lineWidth=R*.006;g.stroke()});
+ pin(A.x,A.y-.15,'#2a7fdc');pin(P.x,P.y-.19,'#f2c230');pin(B.x+.1,B.y-.1,'#d62828');pin(ll[0],ll[1],'#2a7fdc');pin(top[0],top[1],'#d62828');
+ if(p&&p.nl){return}
+ /* Lupe: weicher, geschlossener Weg (Anfang = Ende, kein Sprung) */
+ const f=.5-.5*Math.cos(TAU*phs),s=sm(f);
+ const H=[.1,.67],T=[x0+3*sp2,.08],dx=T[0]-H[0],dy=T[1]-H[1],L=Math.hypot(dx,dy),ox=-dy/L,oy=dx/L,arc=Math.sin(Math.PI*s)*.2;
+ const wob=.012+.012*s;
+ const lx=c+(H[0]+dx*s+ox*arc+Math.sin(t*1.7)*wob)*R,ly=c+(H[1]+dy*s+oy*arc+Math.cos(t*1.3)*wob)*R;
+ const lr=R*.27,gx=c+T[0]*R,gy=c+T[1]*R;
+ g.save();g.beginPath();g.arc(lx,ly,lr,0,TAU);g.clip();
+ const tm=g.getTransform(),Z=1.55,zs=lr/Z;
+ try{g.drawImage(g.canvas,(lx-zs)*tm.a+tm.e,(ly-zs)*tm.d+tm.f,zs*2*tm.a,zs*2*tm.d,lx-lr,ly-lr,lr*2,lr*2)}catch(e){}
+ g.fillStyle='rgba(255,255,255,.14)';g.fillRect(lx-lr,ly-lr,lr*2,lr*2);
+ g.restore();
+ g.strokeStyle='#ffb703';g.lineWidth=R*.07;g.beginPath();g.arc(lx,ly,lr,0,TAU);g.stroke();
+ g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=R*.016;g.beginPath();g.arc(lx,ly,lr*.78,3.5,4.6);g.stroke();
+ g.strokeStyle='#6b4513';g.lineWidth=R*.1;g.beginPath();g.moveTo(lx+lr*.72,ly+lr*.72);g.lineTo(lx+lr*1.55,ly+lr*1.55);g.stroke();
+ q=g.createRadialGradient(c,c,R*.62,c,c,R*1.08);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(40,18,0,.38)');g.fillStyle=q;g.fillRect(c-R*1.3,c-R*1.3,R*2.6,R*2.6);
+}
+const rimDetektiv=['#c98b4b','#f6dcb0','#5a3412'];
+
 
 /* ---------- Portal-Motor: wabernder Rand, schneller und unregelmäßiger bei Hover ---------- */
 const portals=[];
@@ -668,15 +733,15 @@ function zeichne(p,dt){
  if(p.px!=Math.round(w*dpr)){p.px=Math.round(w*dpr);cv.width=cv.height=p.px}
  const g=p.g;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,w);
  if(!RM)p.h+=(p.tg-p.h)*Math.min(1,dt*5);
- p.t+=dt*(1+p.h*1.8);p.t0=(p.t0||0)+dt;
+ p.t+=dt*(1+p.h*(p.hs==null?1.8:p.hs));const hk=p.h*(p.rk==null?1:p.rk);p.t0=(p.t0||0)+dt;
  const u=w/1.36,c=w/2,e=p.h*p.h*(3-2*p.h),R=u*(.355+.06*e);
  /* Leuchten außen */
- g.save();weg(g,c,R,p.t,p.h,1.03);g.strokeStyle=p.rim[0];g.globalAlpha=.16+.1*p.h;g.lineWidth=u*(.1+.04*p.h);g.stroke();g.globalAlpha=.28;g.lineWidth=u*.055;g.stroke();g.strokeStyle=p.rim[1];g.globalAlpha=.55;g.lineWidth=u*.02;g.stroke();g.restore();
+ g.save();weg(g,c,R,p.t,hk,1.03);g.strokeStyle=p.rim[0];g.globalAlpha=.16+.1*p.h;g.lineWidth=u*(.1+.04*p.h);g.stroke();g.globalAlpha=.28;g.lineWidth=u*.055;g.stroke();g.strokeStyle=p.rim[1];g.globalAlpha=.55;g.lineWidth=u*.02;g.stroke();g.restore();
  /* Inhalt im wabernden Rand */
- g.save();weg(g,c,R,p.t,p.h,1);g.clip();p.scene(g,c,R,p.t,p.h,p);g.restore();
+ g.save();weg(g,c,R,p.t,hk,1);g.clip();p.scene(g,c,R,p.t,p.h,p);g.restore();
  /* Rand: heller Kern + laufende Funken */
- g.save();weg(g,c,R,p.t,p.h,1);g.strokeStyle=p.rim[0];g.globalAlpha=.35;g.lineWidth=u*.03;g.stroke();g.globalAlpha=1;g.lineWidth=u*.012;g.stroke();g.restore();
- g.save();weg(g,c,R,p.t*1.3+2,p.h,.965);g.setLineDash([u*.04,u*.05]);g.lineDashOffset=-p.t*u*.18;g.strokeStyle=p.rim[2];g.globalAlpha=.55+.3*p.h;g.lineWidth=u*.006;g.stroke();g.restore();
+ g.save();weg(g,c,R,p.t,hk,1);g.strokeStyle=p.rim[0];g.globalAlpha=.35;g.lineWidth=u*.03;g.stroke();g.globalAlpha=1;g.lineWidth=u*.012;g.stroke();g.restore();
+ g.save();weg(g,c,R,p.t*1.3+2,hk,.965);g.setLineDash([u*.04,u*.05]);g.lineDashOffset=-p.t*u*.18;g.strokeStyle=p.rim[2];g.globalAlpha=.55+.3*p.h;g.lineWidth=u*.006;g.stroke();g.restore();
 }
 function neu(cv,scene,rim){
  const a=cv.closest('.pcard'),p={cv,g:cv.getContext('2d'),scene,rim,t:rnd()*50,h:0,tg:0,vis:true,px:0};portals.push(p);
@@ -694,6 +759,7 @@ neu($('canvas[data-scene=formen]'),szeneFormen,rimFormen);
 neu($('canvas[data-scene=sport]'),szeneSport,rimSport);
 neu($('canvas[data-scene=englisch]'),szeneEnglisch,rimEnglisch);
 neu($('canvas[data-scene=buchstaben]'),szeneBuchstaben,rimBuchstaben);
+{const pd=neu($('canvas[data-scene=detektiv]'),szeneDetektiv,rimDetektiv);pd.hs=.45;pd.rk=.5}
 let last=performance.now();
 let fr=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;fr++;
@@ -706,22 +772,22 @@ function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;fr++;
 if(RM){portals.forEach(p=>zeichne(p,0));addEventListener('resize',()=>portals.forEach(p=>zeichne(p,0)))}else requestAnimationFrame(frame);
 
 /* ---------- Warpantrieb ---------- */
-function warp(cx,cy,fertig,modus){const gruen=modus=='dschungel',sp=modus=='sport',strand=modus=='strand',vk=modus=='vulkan',at=modus=='atelier',bu=modus=='buchstaben',ko=modus=='konzert',fo=modus=='formen',lo=modus=='london'||modus=='englisch';
- const c=document.createElement('canvas');c.className='warp'+(bu?' bu':lo?' lo':gruen?' gr':sp?' sp':strand?' st':vk?' vk':at?' at':ko?' ko':fo?' fo':'');c.style.setProperty('--x',cx+'px');c.style.setProperty('--y',cy+'px');document.body.appendChild(c);
+function warp(cx,cy,fertig,modus){const gruen=modus=='dschungel',sp=modus=='sport',strand=modus=='strand',vk=modus=='vulkan',at=modus=='atelier',bu=modus=='buchstaben'||modus=='detektiv',dtm=modus=='detektiv',ko=modus=='konzert',fo=modus=='formen',lo=modus=='london'||modus=='englisch';
+ const c=document.createElement('canvas');c.className='warp'+(modus=='detektiv'?' dt':bu?' bu':lo?' lo':gruen?' gr':sp?' sp':strand?' st':vk?' vk':at?' at':ko?' ko':fo?' fo':'');c.style.setProperty('--x',cx+'px');c.style.setProperty('--y',cy+'px');document.body.appendChild(c);
  const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
- const diag=Math.hypot(W,H),S=Array.from({length:320},()=>({a:Math.random()*TAU,r:Math.random()*diag*.5,v:.4+Math.random()*.9,h:bu?38+Math.random()*10:lo?(Math.random()<.5?222+Math.random()*14:352+Math.random()*10):sp?158+Math.random()*28:fo?190+Math.random()*50:ko?(Math.random()<.6?38+Math.random()*14:350+Math.random()*10):at?(Math.random()<.5?300+Math.random()*50:40+Math.random()*20):vk?4+Math.random()*44:strand?(Math.random()<.5?168+Math.random()*22:38+Math.random()*18):(gruen?80:190)+Math.random()*(gruen?75:80),l:lo?(Math.random()<.4?93:70+Math.random()*14):80+Math.random()*18}));
+ const diag=Math.hypot(W,H),S=Array.from({length:320},()=>({a:Math.random()*TAU,r:Math.random()*diag*.5,v:.4+Math.random()*.9,h:dtm?24+Math.random()*16:bu?38+Math.random()*10:lo?(Math.random()<.5?222+Math.random()*14:352+Math.random()*10):sp?158+Math.random()*28:fo?190+Math.random()*50:ko?(Math.random()<.6?38+Math.random()*14:350+Math.random()*10):at?(Math.random()<.5?300+Math.random()*50:40+Math.random()*20):vk?4+Math.random()*44:strand?(Math.random()<.5?168+Math.random()*22:38+Math.random()*18):(gruen?80:190)+Math.random()*(gruen?75:80),l:lo?(Math.random()<.4?93:70+Math.random()*14):80+Math.random()*18}));
  const DUR=1700,t0=performance.now();
  (function f(now){const tau=Math.min(1,(now-t0)/DUR),sp=1+90*tau*tau*tau,dt=1/60;
   g.clearRect(0,0,W,H);g.lineCap='round';
   /* Tunnel-Ringe */
-  for(let i=0;i<6;i++){const u=((tau*2.6+i/6)%1),r=u*u*diag*.8;g.strokeStyle=`rgba(${bu?'255,183,3':lo?'255,255,255':gruen?'140,255,170':sp?'120,245,210':strand?'140,240,235':vk?'255,150,80':at?'255,150,210':ko?'255,215,130':fo?'150,215,255':'140,170,255'},${(1-u)*.28*(.3+tau)})`;g.lineWidth=2+u*10;g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
+  for(let i=0;i<6;i++){const u=((tau*2.6+i/6)%1),r=u*u*diag*.8;g.strokeStyle=`rgba(${dtm?'205,140,72':bu?'255,183,3':lo?'255,255,255':gruen?'140,255,170':sp?'120,245,210':strand?'140,240,235':vk?'255,150,80':at?'255,150,210':ko?'255,215,130':fo?'150,215,255':'140,170,255'},${(1-u)*.28*(.3+tau)})`;g.lineWidth=2+u*10;g.beginPath();g.arc(cx,cy,r,0,TAU);g.stroke()}
   /* Sterne werden zu Streifen */
   for(const s of S){const r0=s.r;s.r+=(s.r+24)*s.v*.8*sp*dt*.9;if(s.r>diag){s.r=Math.random()*40;s.a=Math.random()*TAU}
    const tail=s.r/(1+.06*sp*s.v),ca=Math.cos(s.a),sa=Math.sin(s.a);
    g.strokeStyle=`hsla(${s.h},100%,${s.l}%,${Math.min(1,.35+s.r/diag+tau)})`;g.lineWidth=1+s.r/260*(1+tau*2);
    g.beginPath();g.moveTo(cx+ca*Math.min(tail,r0),cy+sa*Math.min(tail,r0));g.lineTo(cx+ca*s.r,cy+sa*s.r);g.stroke()}
   /* Lichtblitz am Ende */
-  if(tau>.7){const k=Math.pow((tau-.7)/.3,1.6),q=g.createRadialGradient(cx,cy,0,cx,cy,diag*(.15+1.1*k));q.addColorStop(0,`rgba(255,255,255,${Math.min(1,k*1.4)})`);q.addColorStop(.6,`rgba(${bu?'255,214,102':lo?'255,240,240':sp?'200,255,240':gruen?'190,255,200':strand?'255,240,200':vk?'255,225,170':at?'255,205,235':ko?'255,235,180':fo?'225,240,255':'190,215,255'},${k*.85})`);q.addColorStop(1,bu?'rgba(255,183,3,0)':lo?'rgba(200,16,46,0)':sp?'rgba(120,245,210,0)':gruen?'rgba(150,255,170,0)':strand?'rgba(160,240,235,0)':vk?'rgba(255,170,90,0)':at?'rgba(255,150,210,0)':ko?'rgba(255,215,130,0)':fo?'rgba(150,215,255,0)':'rgba(150,180,255,0)');g.fillStyle=q;g.fillRect(0,0,W,H);if(tau>.97){g.fillStyle='#fff';g.fillRect(0,0,W,H)}}
+  if(tau>.7){const k=Math.pow((tau-.7)/.3,1.6),q=g.createRadialGradient(cx,cy,0,cx,cy,diag*(.15+1.1*k));q.addColorStop(0,`rgba(255,255,255,${Math.min(1,k*1.4)})`);q.addColorStop(.6,`rgba(${dtm?'236,196,150':bu?'255,214,102':lo?'255,240,240':sp?'200,255,240':gruen?'190,255,200':strand?'255,240,200':vk?'255,225,170':at?'255,205,235':ko?'255,235,180':fo?'225,240,255':'190,215,255'},${k*.85})`);q.addColorStop(1,dtm?'rgba(190,125,60,0)':bu?'rgba(255,183,3,0)':lo?'rgba(200,16,46,0)':sp?'rgba(120,245,210,0)':gruen?'rgba(150,255,170,0)':strand?'rgba(160,240,235,0)':vk?'rgba(255,170,90,0)':at?'rgba(255,150,210,0)':ko?'rgba(255,215,130,0)':fo?'rgba(150,215,255,0)':'rgba(150,180,255,0)');g.fillStyle=q;g.fillRect(0,0,W,H);if(tau>.97){g.fillStyle='#fff';g.fillRect(0,0,W,H)}}
   tau<1?requestAnimationFrame(f):fertig()})(t0)}
 
 /* ---------- Anmeldung (gilt für alle Portale; wird nur in diesem Browser gemerkt) ---------- */
@@ -757,9 +823,9 @@ let K=0;const KEY='kastner-klasse';
 try{const v=+localStorage.getItem(KEY);if(v>=1&&v<=4)K=v}catch(_){}
 function zeigeK(){
  document.querySelectorAll('.kb').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===K)));
- const T=[['weltall','Lernreise im All','Mathe und Deutsch','weltall-klasse'],['dschungel','Dschungel-Abenteuer','Heimat- und Sachunterricht','dschungel-klasse'],['strand','Strand-Abenteuer','Mathe am Strand','strand-klasse'],['vulkan','Vulkan-Rätsel','Schnelle Rätsel gegen die Zeit','vulkan-klasse'],['atelier','Atelier Montmartre','Farben, Künstler und Kunst','atelier-klasse'],['konzert','Konzerthaus','Musik hören, spielen und erfinden','konzerthaus-klasse'],['formen','Formenland','Geometrie, Tangram und Würfelbauten','formen-klasse'],['sport','Sportfest','Rechnen, Wissen und Bewegen','sport-klasse'],['englisch','Englisch-Welten','Karte, Wörter, Dialoge, London','englisch-klasse'],['buchstaben','Buchstabenland','Buchstaben und Schrift schreiben','buchstaben-klasse']];
+ const T=[['weltall','Lernreise im All','Mathe und Deutsch','weltall-klasse'],['dschungel','Dschungel-Abenteuer','Heimat- und Sachunterricht','dschungel-klasse'],['strand','Strand-Abenteuer','Mathe am Strand','strand-klasse'],['vulkan','Vulkan-Rätsel','Schnelle Rätsel gegen die Zeit','vulkan-klasse'],['atelier','Atelier Montmartre','Farben, Künstler und Kunst','atelier-klasse'],['konzert','Konzerthaus','Musik hören, spielen und erfinden','konzerthaus-klasse'],['formen','Formenland','Geometrie, Tangram und Würfelbauten','formen-klasse'],['sport','Sportfest','Rechnen, Wissen und Bewegen','sport-klasse'],['englisch','Englisch-Welten','Karte, Wörter, Dialoge, London','englisch-klasse'],['buchstaben','Buchstabenland','Buchstaben und Schrift schreiben','buchstaben-klasse'],['detektiv','Wortdetektive','Rechtschreib-Strategien und Lernwörter','detektiv-klasse']];
  for(const [id,nm,fach,pre] of T){const a=$('#c-'+id),bd=$('#b-'+id),low=((id=='englisch')&&K&&K<3)||((id=='buchstaben')&&K>2);
-  if(low&&USER){a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+(id=='buchstaben'?': Das gibt es für Klasse 1 und 2.':': Englisch gibt es ab Klasse 3.'));$('#s-'+id).textContent=fach+(id=='buchstaben'?' · Klasse 1 und 2':' · ab Klasse 3');bd.classList.remove('on')}
+  if(low&&USER){a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+(id=='buchstaben'?': Das gibt es für Klasse 1 und 2.':id=='detektiv'?': Das gibt es zunächst für Klasse 3.':': Englisch gibt es ab Klasse 3.'));$('#s-'+id).textContent=fach+(id=='buchstaben'?' · Klasse 1 und 2':id=='detektiv'?' · zunächst Klasse 3':' · ab Klasse 3');bd.classList.remove('on')}
   else if(K&&USER){a.setAttribute('href',pre+K+'.html');a.setAttribute('aria-label',nm+' starten: '+fach+', Klasse '+K);
    $('#s-'+id).textContent=fach+' · Klasse '+K;bd.querySelector('b').textContent=K;bd.classList.add('on')}
   else{a.setAttribute('href','#klasse');a.setAttribute('aria-label',nm+': '+fach+(USER?'. Wähle zuerst deine Klasse.':'. Melde dich zuerst an.'));
@@ -770,7 +836,7 @@ document.querySelectorAll('.kb').forEach(b=>b.addEventListener('click',()=>{K=+b
 zeigeL();zeigeK();
 
 /* ---------- Filter, Suche und Zufall (Filter wird nur in diesem Browser gemerkt) ---------- */
-const PT={weltall:'Lernreise im All',dschungel:'Dschungel-Abenteuer',strand:'Strand-Abenteuer',vulkan:'Vulkan-Rätsel',atelier:'Atelier Montmartre',konzert:'Konzerthaus',formen:'Formenland',sport:'Sportfest',englisch:'Englisch-Welten',buchstaben:'Buchstabenland'};
+const PT={weltall:'Lernreise im All',dschungel:'Dschungel-Abenteuer',strand:'Strand-Abenteuer',vulkan:'Vulkan-Rätsel',atelier:'Atelier Montmartre',konzert:'Konzerthaus',formen:'Formenland',sport:'Sportfest',englisch:'Englisch-Welten',buchstaben:'Buchstabenland',detektiv:'Wortdetektive'};
 const FB={Mathe:['🔢','Rechnen & Zahlen','Zeit, Geld & Größen','Geometrie & Formen','Daten & Diagramme','Knobeln & Logik'],
  Deutsch:['📖','Lesen & Verstehen','Rechtschreibung','Wörter & Grammatik','Schreiben & Schrift'],
  Sachunterricht:['🌍','Natur & Umwelt','Körper & Gesundheit','Zusammenleben','Zeit & Geschichte','Raum & Verkehr','Technik & Bauen'],
@@ -900,6 +966,10 @@ const EN=[
 ['buchstaben','Buchstaben-Weg','Deutsch','Schreiben & Schrift','buchstaben abc schreiben schrift druckschrift schreibschrift vereinfachte ausgangsschrift va nachspuren spuren anlaut laute hören finden fibel erstklässler zweitklässler sätze'],
 ['buchstaben','Wörter und Sätze schreiben','Deutsch','Schreiben & Schrift','wörter sätze schreiben mit dem finger buchstaben wörterschreiben schreibschrift'],
 ['buchstaben','Buchstaben-Weg','Deutsch','Wörter & Grammatik','anlaut inlaut endlaut laute heraushören'],
+['detektiv','Detektiv-Fälle','Deutsch','Rechtschreibung','wortdetektive detektiv strategien fresch rechtschreibung fälle schwingen verlängern ableiten merkwörter bausteine'],
+['detektiv','Lernwortkartei','Deutsch','Rechtschreibung','lernwörter lernwortkartei karteikasten grundwortschatz wörter üben diktat'],
+['detektiv','Groß oder klein?','Deutsch','Wörter & Grammatik','nomen großschreibung kleinschreibung nomenprobe groß klein artikel'],
+['detektiv','Wortbausteine','Deutsch','Wörter & Grammatik','wortbausteine vorsilben nachsilben wortfamilie wortstamm'],
 ['sport','Laufbahn','Sport','Leichtathletik','laufen sprint staffel runden stoppuhr'],
 ['sport','Laufbahn','Mathe','Zeit, Geld & Größen','uhr zeit strecken meter runden'],
 ['sport','Laufbahn','Deutsch','Wörter & Grammatik','wörter silben'],
@@ -1006,7 +1076,7 @@ function reise(id,idx,pre){
   if(RM){location.href=href;return}
   portals[idx].tg=1;const[cx,cy]=mitte('#c-'+id+' .pt');
   SH.fly(cx,cy,()=>{document.body.classList.add('warping');warp(cx,cy,()=>{location.href=href},id)})})}
-reise('weltall',0,'weltall-klasse');reise('dschungel',1,'dschungel-klasse');reise('strand',2,'strand-klasse');reise('vulkan',3,'vulkan-klasse');reise('atelier',4,'atelier-klasse');reise('konzert',5,'konzerthaus-klasse');reise('formen',6,'formen-klasse');reise('sport',7,'sport-klasse');reise('englisch',8,'englisch-klasse');reise('buchstaben',9,'buchstaben-klasse');
+reise('weltall',0,'weltall-klasse');reise('dschungel',1,'dschungel-klasse');reise('strand',2,'strand-klasse');reise('vulkan',3,'vulkan-klasse');reise('atelier',4,'atelier-klasse');reise('konzert',5,'konzerthaus-klasse');reise('formen',6,'formen-klasse');reise('sport',7,'sport-klasse');reise('englisch',8,'englisch-klasse');reise('buchstaben',9,'buchstaben-klasse');reise('detektiv',10,'detektiv-klasse');
 addEventListener('pageshow',e=>{if(e.persisted){going=false;SH.busy=false;SH.mode='idle';SH.o=0;document.body.classList.remove('warping');document.querySelectorAll('.warp').forEach(x=>x.remove());portals.forEach(p=>p.tg=0)}});
 
 </script>
