@@ -1289,7 +1289,9 @@ function num(n){return n.toLocaleString('de-DE')}
 function st(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function sv(o){try{o?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}}
 function url(p){return new URL(p,location.href).href}
-function set(cls,s,t,b,d){box.className='off'+(cls?' '+cls:'');sum.textContent=s;txt.innerHTML=t;
+var BUILD='Offline v2 (30.11.)',WHY={};
+function why(){try{return JSON.parse(localStorage.getItem(KEY+'w')||'{}')}catch(e){return{}}}
+function set(cls,s,t,b,d){box.className='off'+(cls?' '+cls:'');sum.textContent=s;txt.innerHTML=t+'<br><small style="opacity:.65">Programmstand: '+BUILD+'</small>';
  if(b!==undefined){go.hidden=!b;if(b)go.textContent=b}del.hidden=!d}
 async function getList(){
  var r=await fetch('offline-liste.json',{cache:'no-store'});if(!r.ok)throw new Error('liste');
@@ -1310,12 +1312,12 @@ async function status(){
   else set('','Offline nutzen','Zum Herunterladen brauchst du gerade eine Internetverbindung.',false,false);
   return}
  // schon einmal geladen: prüfen, ob noch alles da ist und ob es Neues gibt
- var have=await cached(),miss=0,G=(s.g&&s.g.length)?s.g:[];
- if(LIST){LIST.dateien.forEach(function(e){if(!have[url(e[0])]&&G.indexOf(e[0])<0)miss++})}
+ var have=await cached(),miss=0,mn=[],G=(s.g&&s.g.length)?s.g:[],W=why();
+ if(LIST){LIST.dateien.forEach(function(e){if(!have[url(e[0])]&&G.indexOf(e[0])<0){miss++;mn.push(e[0]+(W[e[0]]?' ('+W[e[0]]+')':''))}})}
  var neu=LIST&&LIST.version!==s.v;
  if(LIST&&(neu||miss)){
   set('upd','Offline nutzen: Update',neu?'Es gibt neue Inhalte. Tippe auf „Aktualisieren“, damit sie auch offline bereitliegen. Schon geladene Audiodateien werden nicht noch einmal geladen.':
-   'Es fehlen noch '+num(miss)+' Dateien (z. B. nach einem unterbrochenen Download oder weil das Gerät Speicher freigegeben hat). Tippe auf „Fertig laden“.',neu?'Aktualisieren':'Fertig laden',true);
+   'Es fehlen noch '+num(miss)+' Dateien (z. B. nach einem unterbrochenen Download oder weil das Gerät Speicher freigegeben hat). Tippe auf „Fertig laden“.'+(mn.length?'<br><b>Betroffen:</b> '+mn.slice(0,8).join(', ')+(mn.length>8?' …':''):''),neu?'Aktualisieren':'Fertig laden',true);
  }else{
   set('ok','Offline bereit',
    '✓ Alles liegt offline bereit'+(s.n?' ('+num(s.n)+' Dateien, '+mb(s.b||0)+' MB)':'')+'. Stand: '+(s.t||'')+'.'+(LIST?'':' <i>(Updates kann ich gerade nicht prüfen, weil keine Verbindung besteht.)</i>')+(G.length?'<br><b>Hinweis:</b> Auf dem Server (GitHub) fehlen '+num(G.length)+' Dateien, die in der Liste stehen: <b>'+G.slice(0,8).join(', ')+(G.length>8?' …':'')+'</b>. Bitte diese Dateien hochladen. Alles andere funktioniert schon offline.':''),
@@ -1350,20 +1352,20 @@ async function run(){
     try{
      var r=await fetch(u,{cache:e[2]==='audio'?'default':'reload'});
      if(r.status===404){gone++;goneL.push(e[0]);return}
-     if(!r.ok)throw new Error(r.status);
+     if(!r.ok)throw new Error('Status '+r.status);
      await put(c,u,r);return
-    }catch(err){if(t===2){fail++;return}await new Promise(function(s){setTimeout(s,600*(t+1))})}
+    }catch(err){if(t===2){fail++;WHY[e[0]]=String(err&&err.message||err).slice(0,70);return}await new Promise(function(s){setTimeout(s,600*(t+1))})}
    }}
   async function worker(){while(i<todo.length){var e=todo[i++];await one(e);done++;bytes+=(e[1]||20000);if(done%8===0||done===all)show()}}
   var ws=[];for(var k=0;k<6;k++)ws.push(worker());await Promise.all(ws);
-  bar.hidden=true;
+  bar.hidden=true;try{localStorage.setItem(KEY+'w',JSON.stringify(WHY))}catch(e){}
   var mbT=total,nT=L.dateien.length;
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   var d=new Date(),ts=d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   if(!fail){sv({v:L.version,n:nT-gone,b:mbT,t:ts,g:goneL})}
   else sv({v:old?old.v:'unvollstaendig',n:0,b:0,t:ts});
   await status();
-  if(fail)txt.innerHTML='Es konnten <b>'+num(fail)+'</b> Dateien nicht geladen werden (schwache Verbindung?). Tippe auf „Fertig laden“, dann werden nur diese noch geholt.';
+  if(fail)txt.innerHTML='Es konnten <b>'+num(fail)+'</b> Dateien nicht geladen werden (schwache Verbindung?). Tippe auf „Fertig laden“, dann werden nur diese noch geholt.<br><b>Betroffen:</b> '+Object.keys(WHY).slice(0,8).map(function(n){return n+' ('+WHY[n]+')'}).join(', ')+'<br><small style="opacity:.65">Programmstand: '+BUILD+'</small>';
  }catch(err){
   bar.hidden=true;set('','Offline nutzen','Das hat leider nicht geklappt. Prüfe die Internetverbindung und versuche es noch einmal.','Noch einmal versuchen',st()?true:false);
  }finally{busy=false;go.disabled=false;del.disabled=false;try{wl&&wl.release()}catch(e){}}
