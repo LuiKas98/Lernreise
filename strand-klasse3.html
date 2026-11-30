@@ -393,6 +393,184 @@ input.wc{background:#fff;width:clamp(52px,17vw,76px);min-height:52px;padding:2px
 
 .jm.w .lk{font-size:3.2cqw;right:-14%;bottom:-2%}.jm.p .lk{font-size:7cqw;right:-14%}
 .jm{isolation:isolate}
+/* ===== Neue interaktive Formate (Bauen, Zeichnen, Verschieben) ===== */
+.fxl{margin:0 0 8px;font-size:.88em;color:#3a3ca8;font-weight:600}
+.fxr1{min-height:1.4em;margin:6px 0;font-weight:800;color:#1b1464}
+.fxr{margin:4px 0 0;min-height:44px;font-size:.85em;background:#eef0ff;color:#3a3ca8;border:2px solid #cfd4f5;box-shadow:none}
+.fxb{min-height:48px;min-width:48px;padding:6px 14px;margin:3px;background:#fff;border:2px solid #cfd4f5;box-shadow:0 2px 0 #cfd4f5;color:#1b1464;font-weight:800;border-radius:14px}
+.fxb:hover{background:#eef0ff}
+.fxbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:4px 0}
+.fxem{font-size:4.2rem;line-height:1.1;text-align:center;margin:4px 0 8px}
+.fxnl svg,.fxck svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.fxnl svg{max-width:640px;margin:0 auto}.fxck svg{max-width:300px;margin:0 auto;cursor:pointer}
+.nlm{cursor:grab}.nlm:focus-visible{outline:none}.nlm:focus-visible path{stroke:#ff4d6d;stroke-width:5}
+#nls{cursor:pointer}
+/* Geld */
+.fxsh,.fxtb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.fxtb{min-height:92px;background:#eaf7ec;border:3px dashed #7ac98a;border-radius:18px;padding:10px;margin:8px 0}.fxtb i{color:#4c7a56;font-weight:700}
+.fxcb{margin:0;min-width:0;min-height:0;padding:0;background:transparent;border:0;box-shadow:none;border-radius:50%}
+.fxcb:hover{background:transparent;transform:scale(1.06)}
+.fxcn{display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:50%;font-size:.8em;font-weight:900;border:4px solid #8a5a1a;box-shadow:inset 0 0 0 3px #ffffff80,0 3px 0 #0003;color:#4a2c00;background:#e3a566;text-align:center;line-height:1.05}
+.fxcn.cg{background:#f3d36b;border-color:#a8801a}.fxcn.cs{background:#e6e8ee;border-color:#6e7488;color:#1b1464;box-shadow:inset 0 0 0 6px #f0c76a,0 3px 0 #0003}
+
+.fxnt{display:inline-flex;align-items:center;justify-content:center;width:112px;height:58px;border-radius:8px;font-weight:900;color:#0e4d2a;background:#bfe9c9;border:3px solid #3f9b61;box-shadow:inset 0 0 0 3px #ffffff90,0 3px 0 #0003}
+.fxcb.pl{margin:0}
+/* Rechteck */
+.gr{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:0;max-width:440px;margin:6px auto;touch-action:none;user-select:none;-webkit-user-select:none;border:3px solid #1b1464;border-radius:10px;overflow:hidden;background:#fff}
+.gc{min-width:0;min-height:0;aspect-ratio:1;margin:0;padding:0;border:1px solid #c6ccf0;border-radius:0;background:#fff;box-shadow:none;transition:none}
+.gc:active{transform:none}.gc:hover{background:#eef0ff}
+.gc.on{background:#ff8fa3;border-color:#fff}.gc.an{outline:3px solid #1b1464;outline-offset:-3px}
+.gc:focus-visible{outline:4px solid #ff4d6d;outline-offset:-4px;z-index:1}
+/* Spiegeln */
+.sy{position:relative;display:grid;grid-template-columns:repeat(var(--c),1fr);max-width:400px;margin:8px auto;border:3px solid #1b1464;border-radius:10px;overflow:hidden;background:#fff}
+.sc{aspect-ratio:1;min-width:0;min-height:0;margin:0;padding:0;border:1px solid #c6ccf0;border-radius:0;background:#fff;box-shadow:none;transition:none;display:block}
+.sc:active{transform:none}
+.sc.fix{background:#3e7bfa}.sc.mk{background:#3e7bfa}
+button.sc:hover{background:#eef0ff}button.sc.mk:hover{background:#3e7bfa}
+.sy .ax{position:absolute;top:0;bottom:0;left:calc(100%*var(--h)/var(--c));width:0;border-left:4px solid #ff4d6d;pointer-events:none;margin-left:-2px}
+/* Säulen */
+.bs{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:6px 0}
+.bcl{flex:1 1 0;min-width:0;max-width:96px;text-align:center}
+.bst{display:flex;flex-direction:column;border-bottom:4px solid #1b1464;background:repeating-linear-gradient(#f4f6ff 0 1px,transparent 1px)}
+.fxbc{min-height:0;min-width:0;height:26px;margin:0;padding:0;border:1px solid #cfd4f5;border-radius:3px;background:#fff;box-shadow:none;font-size:.62em;color:#98a0d0;display:flex;align-items:center;justify-content:flex-start;padding-left:3px;transition:none}
+.fxbc:active{transform:none}.fxbc.on{background:#7ac9ff;border-color:#3e7bfa;color:#0b3a7a}.fxbc:hover{background:#eef0ff}.fxbc.on:hover{background:#7ac9ff}
+.bpm{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}.bpm output{flex:1 0 100%;order:-1;font-weight:900;font-size:1.1em}.bpm .fxb{min-height:44px;min-width:0;flex:1 1 0;padding:0;margin:1px}
+.bn{display:block;font-size:.8em;overflow-wrap:anywhere}
+/* Silben */
+.fxsw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0;row-gap:8px}
+.fsl{font-size:clamp(1.4rem,6vw,2.4rem);font-weight:900;color:#1b1464;line-height:1.1;flex:none}
+.fxsg{flex:none;min-width:0;min-height:0;width:22px;height:48px;margin:0 1px;padding:0;background:transparent;border:2px dashed #cfd4f5;border-radius:8px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;transition:none}
+.fxsg i{display:block;width:4px;height:100%;border-radius:2px;background:transparent}
+.fxsg.on{border-style:solid;border-color:#ff5d8f;background:#ffe4ec}.fxsg.on i{background:#ff5d8f}.fxsg:hover{background:#eef0ff}.fxsg:active{transform:none}
+@media(max-width:420px){.fxsg{width:15px;height:40px;margin:0}}
+/* Bausteine */
+.tbd,.tbk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.tbd{min-height:72px;background:#f4f6ff;border:3px dashed #cfd4f5;border-radius:16px;padding:8px;margin:6px 0}.tbd i{color:#7078b8;font-weight:700}
+.fxtl{min-width:52px;min-height:52px;margin:0;padding:6px 14px;font-size:1.2em;background:#c9f0ff;border:2px solid #7ac9ff;box-shadow:0 3px 0 #7ac9ff;border-radius:12px;font-weight:800;color:#1b1464;display:inline-flex;align-items:center;justify-content:center}
+.fxtl.on{background:#ffe07a;border-color:#e0b020;box-shadow:0 3px 0 #e0b020}
+.fxtl.gh{background:transparent;border:2px dashed #cfd4f5;box-shadow:none;color:transparent;user-select:none}
+/* Markieren */
+.msn{line-height:2.6;font-size:1.2em;margin:6px 0}
+.mw{min-width:0;min-height:44px;margin:2px 1px;padding:2px 10px;font-size:1em;background:#fff;border:2px solid #cfd4f5;box-shadow:0 2px 0 #cfd4f5;border-radius:10px;font-weight:700}
+.mw.on{background:#ffe07a;border-color:#e0b020;box-shadow:0 2px 0 #e0b020}.fxmp{font-weight:800}
+@media(prefers-reduced-motion:reduce){.fxcb:hover{transform:none}}
+
+
+/* ===== Dienes-Material und Stellenwerttafel ===== */
+.dnk{display:block;width:var(--w);max-width:100%;height:auto;filter:drop-shadow(0 2px 1px rgba(20,20,80,.28));flex:none}
+.dnE{--w:22px}.dnZ{--w:20px}.dnH,.dnT{--w:var(--pw)}.dnt,.dnp{--pw:84px}
+.dnt{display:flex;gap:8px;justify-content:center;align-items:stretch}
+.dnc{flex:1 1 0;min-width:0;max-width:280px;display:flex;flex-direction:column;text-align:center;background:linear-gradient(#fff,#eef1ff);border:2px solid #dde2fb;border-radius:18px;padding:8px 4px 6px}
+.dnh{font-size:.8em;color:#3a3ca8;letter-spacing:.2px}
+.dnz{flex:1;min-height:132px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-end;padding:6px 2px;margin:4px 0;border-radius:12px;background:radial-gradient(ellipse at 50% 100%,#dfe5ff,transparent 70%)}
+.dnz.emp{background:repeating-linear-gradient(45deg,transparent 0 8px,#eef0ff 8px 16px)}
+.dnn{font-size:1.6em;font-weight:900;color:#1b1464;line-height:1}
+.dnb{display:block;margin:0;padding:0;min-width:0;min-height:0;border:0;background:transparent;box-shadow:none;border-radius:0;cursor:default;transition:none}
+button.dnb{cursor:pointer}button.dnb:hover{background:transparent;filter:brightness(1.1)}button.dnb:active{transform:none;box-shadow:none}
+button.dnb:focus-visible{outline:4px solid #ff4d6d;outline-offset:2px;border-radius:6px}
+.pile{position:relative;flex:none;width:var(--pw);max-width:100%;height:calc(var(--pw)*(52 + 9*(var(--n) - 1))/82)}
+.pile>.dnk,.pile>.dnb{position:absolute;left:0;bottom:calc(var(--i)*var(--pw)*9/82);width:var(--pw)}
+.pile>.dnb>.dnk{width:100%}
+.dnz .dnb.nw{animation:dnpop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dnpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.dnbank{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}
+.dnbk{flex:1 1 0;max-width:280px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:92px;margin:0;padding:6px 10px;background:linear-gradient(#fff,#f1f3ff);border:2px solid #d5daf8;border-radius:16px;box-shadow:0 3px 0 #d5daf8,0 8px 14px #1b146414;font-weight:900;color:#1b1464}
+.dnbk span{font-size:1.05em}
+.dnk.ic{--w:auto;filter:drop-shadow(0 1px 1px rgba(20,20,80,.25))}
+.dnbk .dnH.ic{width:60px}.dnbk .dnT.ic{width:50px}.dnbk .dnZ.ic{width:14px}.dnbk .dnE.ic{width:20px}
+.dnex{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 2px}
+.dnxb{display:flex;align-items:center;justify-content:center;gap:5px;min-height:56px;margin:0;padding:4px 6px;font-size:.82em;background:#fff;border:2px solid #d5daf8;box-shadow:0 2px 0 #d5daf8;border-radius:14px;color:#1b1464;font-weight:800}
+.dnxb i{font-style:normal;font-weight:900;color:#5b6bd6}
+.dnxb .dnH.ic{width:34px}.dnxb .dnT.ic{width:30px}.dnxb .dnZ.ic{width:9px}.dnxb .dnE.ic{width:13px}
+.dnxb:disabled{opacity:.4}
+/* statische Bilder */
+.dnp{margin:6px 0;text-align:center}
+.dnp{--pw:92px}.dnp .dnZ{--w:21px}.dnp .dnE{--w:25px}
+.dnp.sm{--pw:68px}.dnp.sm .dnZ{--w:16px}.dnp.sm .dnE{--w:19px}
+.dnrow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;justify-content:center;padding:12px 8px 8px;border-radius:18px;background:radial-gradient(ellipse at 50% 100%,#dbe2ff,transparent 72%)}
+.dng{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:2px}
+.dngZ{max-width:210px}.dngE{max-width:130px;gap:1px}.dnp.sm .dngE{max-width:100px}.dnp.sm .dngZ{max-width:160px}
+.dnl{display:block;font-size:1.3em;color:#1b1464}
+.dncmp{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.dncmp .dnp{flex:1 1 220px}
+@media(min-width:700px){.dnt{--pw:98px}.dnZ{--w:24px}.dnE{--w:28px}}
+@media(max-width:480px){.dnt{--pw:76px}.dnZ{--w:15px}.dnE{--w:19px}.dnc{padding:6px 2px}.dnt{gap:6px}.dnz{min-height:120px}.dnex{grid-template-columns:1fr}.dnp{--pw:66px}.dnp .dnZ{--w:16px}.dnp .dnE{--w:19px}.dnp.sm{--pw:50px}.dnp.sm .dnZ{--w:12px}.dnp.sm .dnE{--w:14px}.dnbk{padding:6px 2px}.dnp.sm .dnrow{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){.dnz .dnb.nw{animation:none}}
+
+/* ===== Optik-Politur der neuen Formate ===== */
+#fxh{background:linear-gradient(180deg,#f8f9ff,#eef1ff);border:1.5px solid #dfe3fb;border-radius:22px;padding:14px 12px 10px;margin:8px 0 14px}
+.fxb{background:linear-gradient(#fff,#f1f3ff);border:2px solid #d5daf8;box-shadow:0 3px 0 #d5daf8,0 8px 14px #1b146414;border-radius:999px}
+.fxr{background:transparent;border:2px dashed #cfd4f5;border-radius:999px;color:#5560b8}
+.fxl{font-weight:700;color:#4a52b4}
+.nlm{filter:drop-shadow(0 3px 2px rgba(27,20,100,.35))}
+.fxck svg{filter:drop-shadow(0 8px 10px rgba(27,20,100,.22))}
+#ckh,#ckm{filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.fxcn{background:radial-gradient(circle at 32% 26%,#ffd9ad,#e09a5a 55%,#b0702e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.28),inset 0 -5px 7px rgba(80,40,0,.28),0 4px 6px rgba(0,0,0,.28);border-color:#9a5f22;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.fxcn.cg{background:radial-gradient(circle at 32% 26%,#fff3b8,#f1cc55 55%,#c8981c);border-color:#a8801a}
+.fxcn.cs{background:radial-gradient(circle at 32% 26%,#ffffff,#d9dce6 55%,#9ea3b8);border-color:#7b8196;box-shadow:inset 0 0 0 7px #f3cb68,inset 0 0 0 9px #c99a2e,0 4px 6px rgba(0,0,0,.28)}
+.fxnt{background:linear-gradient(135deg,#d3f5da,#a9e2b6);border-color:#3f9b61;color:#0e4d2a}
+.fxtb{background:linear-gradient(#eef9f0,#e3f4e7);border:2px dashed #8bd19b;border-radius:20px}
+.gr{gap:3px;border:0;background:transparent;overflow:visible;padding:0}
+.gc{border:2px solid #dde2fb;border-radius:7px;background:#fff}
+.gc.on{background:linear-gradient(135deg,#ff9ec0,#ff6f9f);border-color:#ff6f9f;box-shadow:0 2px 0 #d94a7c}
+.gc:hover{background:#eef0ff}.gc.on:hover{background:linear-gradient(135deg,#ff9ec0,#ff6f9f)}
+.sy{gap:3px;border:0;background:transparent;overflow:visible}
+.sc{border:2px solid #dde2fb;border-radius:7px}
+.sc.fix,.sc.mk{background:linear-gradient(135deg,#6aa2ff,#3e7bfa);border-color:#3e7bfa;box-shadow:0 2px 0 #2858c4}
+button.sc.mk:hover{background:linear-gradient(135deg,#6aa2ff,#3e7bfa)}
+.sy .ax{border-left:4px dashed #ff4d6d;margin-left:-3px}
+.fxbc{border-radius:6px;border:1.5px solid #dde2fb}.fxbc.on{background:linear-gradient(90deg,#8fd0ff,#5aaeff);border-color:#3e7bfa}
+.bst{border-bottom:4px solid #5b6bd6;border-radius:0}
+.fxtl{background:linear-gradient(#fff6d6,#fbe09a);border:2px solid #e1b84c;border-bottom-width:4px;box-shadow:0 3px 6px rgba(120,80,0,.18);color:#4a2c00;border-radius:12px;font-size:1.3em}
+.fxtl.on{background:linear-gradient(#ffe7a0,#ffcf5a);border-color:#d49a14}
+.fxtl.gh{background:transparent;border:2px dashed #dde2fb;box-shadow:none}
+.tbd{background:#fff;border:3px dashed #cfd4f5}
+.mw{border-radius:999px;padding:2px 14px;box-shadow:0 2px 0 #d5daf8;background:linear-gradient(#fff,#f3f5ff)}
+.mw.on{background:linear-gradient(#fff0a8,#ffdc4d);border-color:#e0b020;box-shadow:0 2px 0 #c99a10}
+.fxsg{border-radius:999px}
+
+@media(max-width:480px){.dnt.c4{gap:4px}.dnt.c4 .dnh{font-size:.58em;overflow-wrap:anywhere}.dnt.c4 .dnn{font-size:1.3em}}
+
+/* ===== Euro-Münzen: Größe und Farbe wie echt (Durchmesser in mm × 2,9) ===== */
+.fxcn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--d,60px)*var(--s,1));height:calc(var(--d,60px)*var(--s,1));border-radius:50%;font-size:calc(.8em*var(--s,1));font-weight:900;line-height:1.05;text-align:center;border:0;color:#3a2a00;text-shadow:0 1px 0 rgba(255,255,255,.45);background:var(--co);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 0 3px rgba(0,0,0,.18),inset 0 -5px 7px rgba(60,40,0,.25),0 4px 6px rgba(0,0,0,.3)}
+.fxcn.sm{--s:.85}
+.fxcn.c1{--d:47px;font-size:calc(.68em*var(--s,1))}.fxcn.c2{--d:54px;font-size:calc(.7em*var(--s,1))}.fxcn.c5{--d:62px}
+.fxcn.c10{--d:57px}.fxcn.c20{--d:65px}.fxcn.c50{--d:70px}.fxcn.c100{--d:67px}.fxcn.c200{--d:75px}
+.fxcn.c1,.fxcn.c2,.fxcn.c5{--co:radial-gradient(circle at 32% 26%,#ffd9ad,#e09a5a 55%,#b0702e);color:#4a2400}
+.fxcn.c10,.fxcn.c20,.fxcn.c50{--co:radial-gradient(circle at 32% 26%,#fff3b8,#f1cc55 55%,#c8981c)}
+.fxcn.c100,.fxcn.c200{font-size:calc(.95em*var(--s,1))}
+.fxcn.c100::before,.fxcn.c200::before{content:"";position:absolute;inset:17%;border-radius:50%;z-index:-1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.2),0 0 0 2px rgba(255,255,255,.4)}
+/* 1 €: Ring gold, Mitte silber */
+.fxcn.c100{--co:radial-gradient(circle at 32% 26%,#fff3b8,#f1cc55 55%,#c8981c);color:#1b1464}
+.fxcn.c100::before{background:radial-gradient(circle at 32% 26%,#ffffff,#dfe2ec 55%,#a5abc0)}
+/* 2 €: Ring silber, Mitte gold */
+.fxcn.c200{--co:radial-gradient(circle at 32% 26%,#ffffff,#dfe2ec 55%,#9ea3b8);color:#4a2c00}
+.fxcn.c200::before{background:radial-gradient(circle at 32% 26%,#fff3b8,#f1cc55 55%,#c8981c)}
+.fxsh{align-items:flex-end}
+/* ===== Felder auswählen (Zwanzigerfeld, Brüche, Hälfte von ...) ===== */
+.dnt.c4 .dnz .dnT{--w:calc(var(--pw)*.62)}
+.pkw{display:grid;gap:5px;margin:8px auto;max-width:520px;touch-action:manipulation}
+.pk{min-width:0;min-height:0;margin:0;padding:0;background:#fff;border:2px solid #cfd6fb;border-radius:10px;box-shadow:0 2px 0 #cfd6fb;cursor:pointer;transition:background .12s,transform .12s;color:#1b1464}
+.pk:active{transform:none}
+.pk:focus-visible{outline:4px solid #ff4d6d;outline-offset:2px}
+.pk-frame{grid-template-columns:repeat(5,1fr) 12px repeat(5,1fr);max-width:480px;gap:4px}.pk-frame .pk:nth-child(10n+6){grid-column:7}
+.pk-frame .pk{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 3px #fff}
+.pk-frame .pk.r1.on{background:radial-gradient(circle at 35% 30%,#ff9aa8,#e8344d);border-color:#c2203a;box-shadow:0 2px 0 #9c1a2f}
+.pk-frame .pk.r2.on{background:radial-gradient(circle at 35% 30%,#9cc3ff,#2f6fe4);border-color:#1f55b8;box-shadow:0 2px 0 #163f8c}
+.pk-bar{grid-template-columns:repeat(var(--n),1fr);gap:0;border:3px solid #1b1464;border-radius:12px;overflow:hidden;max-width:520px;background:#fff}
+.pk-bar .pk{border-radius:0;border:0;border-right:2px solid #1b1464;box-shadow:none;min-height:64px}
+.pk-bar .pk:last-child{border-right:0}
+.pk-bar .pk.on,.pk-items .pk.on{background:linear-gradient(135deg,#ffe486,#ffc93c)}
+.pk-bar .pk.on{background:linear-gradient(135deg,#ff9ec0,#ff6f9f)}
+.pk-items{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));max-width:560px}
+.pk-items .pk{min-height:54px;font-size:1.7em;line-height:1;padding:4px;filter:grayscale(.55)}
+.pk-items .pk.on{filter:none;border-color:#e0a800;box-shadow:0 2px 0 #c99a10,0 0 0 3px #fff3b0}
+.pkc{display:block;width:min(100%,280px);margin:6px auto;overflow:visible}
+.pkc .pk{fill:#fff;stroke:#1b1464;stroke-width:2.2;stroke-linejoin:round;cursor:pointer;transition:fill .12s}
+.pkc .pk:hover{fill:#eef0ff}.pkc .pk.on{fill:#ff8fb4}
+.pkc .pk:focus-visible{outline:none;stroke:#ff4d6d;stroke-width:4}
+.fxti .tbd{overflow-wrap:anywhere}
+@media(max-width:480px){.pk-bar .pk{min-height:52px}.pk-frame{gap:3px}}
+@media(prefers-reduced-motion:reduce){.pk{transition:none}}
 </style>
 <!--KFAV--><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><!--/KFAV-->
 <!--KPWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1040"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lernreise"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script><!--/KPWA-->
@@ -450,8 +628,10 @@ const NM=a=>{const s=new Set();for(const x of [a+10,a-10,a+1,a-1,a+2,a-2,a+5])if
 const NQ=(q,a,h)=>MC(q,a,NM(a),h);
 const L=['Leicht','Mittel','Schwierig'],LC=['🟢','🟡','🔴'];
 /* Zufällige Auswahl aus einem Aufgabenpool: höchstens 2 Aufgaben pro Format, solange der Pool es erlaubt */
-const draw=(pool,l,n,cnt={})=>{const out=[],used=new Set;
- for(const lim of[2,9])for(const f of sh(pool)){if(out.length>=n)break;if(used.has(f))continue;const t=f(l);if(!t||(cnt[t.t]||0)>=lim)continue;cnt[t.t]=(cnt[t.t]||0)+1;used.add(f);out.push(t)}
+const draw=(pool,l,n,cnt={})=>{const out=[],used=new Set,ky=t=>t.t=='fx'?'fx'+t.fx:t.t,fxs=pool.filter(f=>f.fx),nfx=()=>out.filter(x=>x.t=='fx').length;
+ /* Pro Runde mindestens zwei Aufgaben aus den interaktiven Formaten (Bauen, Zeichnen, Verschieben) */
+ for(const f of sh(fxs).sort((a,b)=>(b.dn||0)-(a.dn||0))){if(!(fxs.length&&n>=4&&nfx()<2))break;const t=f(l);if(!t||(cnt[ky(t)]||0)>=1)continue;cnt[ky(t)]=1;used.add(f);out.push(t)}
+ for(const lim of[2,9])for(const f of sh(pool)){if(out.length>=n)break;if(used.has(f))continue;if(f.fx&&nfx()>=3)continue;const t=f(l);if(!t||(cnt[ky(t)]||0)>=lim)continue;cnt[ky(t)]=(cnt[ky(t)]||0)+1;used.add(f);out.push(t)}
  return sh(out)};
 const bal=(gen,k,i=1)=>{let it;for(let n=0;n<80;n++){it=gen();if(new Set(it.map(x=>x[i])).size>=k)return it}return it};
 const uniq=(n,gen)=>{const s=new Set;for(let i=0;i<500&&s.size<n;i++)s.add(gen());return[...s]};
@@ -1046,6 +1226,448 @@ const g_sort=l=>{
 const z6=[g_strich,g_bars,g_lesen,g_tab2,g_pikto,g_beutel,g_rad,g_zieh,g_ereig,g_sort];
 
 /* ---------- Zusammenstellung ---------- */
+/* ===================== Neue interaktive Formate: Bauen, Zeichnen, Verschieben ===================== */
+/* ---------- Hilfsfunktionen (unabhängig vom Portal) ---------- */
+const fxFm=(h,m)=>h+':'+String(m).padStart(2,'0')+' Uhr';
+const fxZE=c=>`${Math.floor(c/100)},${String(c%100).padStart(2,'0')} €`;
+const fxN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const fxDsp=n=>[Math.floor(n/1000)%10,Math.floor(n/100)%10,Math.floor(n/10)%10,n%10];
+const fxDv=c=>c[0]*1000+c[1]*100+c[2]*10+c[3];
+const fxNum=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'];
+const fxH=(h,uhr)=>h==1?(uhr?'ein':'eins'):fxNum[h];
+const fxTw=(h,m)=>{const n=h%12+1;const w={0:fxH(h,1)+' Uhr',5:'fünf nach '+fxH(h),10:'zehn nach '+fxH(h),15:'Viertel nach '+fxH(h),20:'zwanzig nach '+fxH(h),25:'fünf vor halb '+fxH(n),30:'halb '+fxH(n),35:'fünf nach halb '+fxH(n),40:'zwanzig vor '+fxH(n),45:'Viertel vor '+fxH(n),50:'zehn vor '+fxH(n),55:'fünf vor '+fxH(n)};return w[m]};
+const fxFrN={2:'Halbe',3:'Drittel',4:'Viertel',5:'Fünftel',6:'Sechstel',7:'Siebtel',8:'Achtel',9:'Neuntel',10:'Zehntel',12:'Zwölftel'};
+const fxFr=(k,n)=>n==2&&k==1?'die Hälfte':`${k==1?'ein':fxNum[k]} ${fxFrN[n]}`;
+const fxg=f=>(f.fx=1,f);
+const FX=(sub,q,h,o)=>({t:'fx',fx:sub,q,h,...o});
+const fxE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fxRst=(t)=>`<button class="fxr" type="button" aria-label="Neu beginnen" onclick="T[I].reset&&T[I].reset()">↺ Neu beginnen</button>`;
+const gcdv=(a,b)=>b?gcdv(b,a%b):a;
+/* ---------- Zahlenstrahl und Lineal: Marker ziehen ---------- */
+function nlTask(o){
+ let val=o.start??o.min,moved=false;const W=600,X0=34,X1=566,span=o.max-o.min,
+  xv=v=>X0+(v-o.min)/span*(X1-X0),vx=x=>{let v=o.min+(x-X0)/(X1-X0)*span;v=Math.round(v/o.step)*o.step;return Math.max(o.min,Math.min(o.max,v))},
+  fmt=o.fmt||(v=>String(v));
+ const t=FX(o.ruler?'ruler':'nl',o.q,o.h,{v:o.v||''});
+ t.init=host=>{
+  let ticks='',lab='';
+  const nM=Math.round((o.max-o.min)/o.major),ml=Math.max(...Array.from({length:nM+1},(_,i)=>fmt(o.ruler?(o.min+i*o.major)/o.major:o.min+i*o.major).length));
+  let lf=nM>8?20:26;lf=Math.max(13,Math.min(lf,Math.floor(((X1-X0)/Math.max(nM,1))*.94/(ml*.6))));
+  const lx=(x,s)=>{const w=s.length*lf*.6,h=w/2+4;return Math.max(h,Math.min(W-h,+x)).toFixed(1)};
+  for(let v=o.min;v<=o.max+1e-9;v+=o.minor){const mj=Math.abs(v/o.major-Math.round(v/o.major))<1e-9,x=xv(v).toFixed(1);
+   if(o.ruler){const mid=Math.abs(v/(o.major/2)-Math.round(v/(o.major/2)))<1e-9;ticks+=`<path d="M${x} 36v${mj?30:mid?22:14}" stroke="#1b1464" stroke-width="${mj?2.4:1.4}"/>`;if(mj)lab+=`<text x="${lx(x,String(fmt(v/o.major)))}" y="92" text-anchor="middle" font-size="${lf}" font-weight="800" fill="#1b1464">${fmt(v/o.major)}</text>`}
+   else{ticks+=`<path d="M${x} ${mj?66:72}v${mj?30:18}" stroke="#3a3ca8" stroke-width="${mj?3.6:2.2}" stroke-linecap="round"/>`;if(mj)lab+=`<text x="${lx(x,String(fmt(v)))}" y="132" text-anchor="middle" font-size="${lf}" font-weight="800" fill="#1b1464">${fmt(v)}</text>`}}
+  const mk=(c,id)=>`<g id="${id}" class="nlm"><path d="M0 ${o.ruler?118:80}L-13 ${o.ruler?96:50}A16 16 0 1 1 13 ${o.ruler?96:50}Z" fill="url(#nlmg)" stroke="#1b1464" stroke-width="3" stroke-linejoin="round"/><text id="${id}t" y="${o.ruler?93:47}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff"></text></g>`;
+  host.innerHTML=`<div class="fxnl"><svg viewBox="0 0 ${W} ${o.ruler?154:150}" id="nls" role="group" aria-label="${o.ruler?'Lineal':'Zahlenstrahl'}"><defs><linearGradient id="nlmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient><linearGradient id="rlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#ffd66b"/></linearGradient></defs>${o.ruler?`<rect x="14" y="30" width="572" height="64" rx="10" fill="url(#rlg)" stroke="#c99a2e" stroke-width="2.5"/>`:`<rect x="16" y="77" width="568" height="9" rx="4.5" fill="#5b6bd6"/><path d="M586 81.5l-13-10v20z" fill="#5b6bd6"/>`}${ticks}${lab}<g id="nlf"></g><g id="nlr"></g>${o.ruler?`<path id="nlp" d="M${X0} 126H${X0}" stroke="#ff5d8f" stroke-width="7" stroke-linecap="round"/>`:''}${mk('#ff5d8f','nlm')}</g></svg>
+  <div class="fxbtns" role="group" aria-label="Genau einstellen">${o.nudge.map(d=>`<button type="button" class="fxb" data-d="${d}" aria-label="${d<0?'um':'um'} ${o.nlab?o.nlab(d):Math.abs(d)} ${d<0?'nach links':'nach rechts'}">${d<0?'◀ −':'+'}${o.nlab?o.nlab(d):Math.abs(d)+(o.unit?' '+o.unit:'')}${d>0?' ▶':''}</button>`).join('')}</div>
+  <p class="fxr1" id="nlo" aria-live="polite"></p>${fxRst()}</div>`;
+  host.querySelector('#nlf').innerHTML=(o.flags||[]).map((v,i)=>{const gp=14,fw=Math.max(40,String(fmt(v)).length*11+14)+gp;let d=(o.flags.length>1&&i==0)?-1:1;if(xv(v)+d*fw>W-4)d=-1;if(xv(v)+d*fw<4)d=1;return`<g transform="translate(${xv(v).toFixed(1)} 0)"><path d="M0 ${o.ruler?30:78}V${o.ruler?-4:30}" stroke="#3e7bfa" stroke-width="3"/><path d="M0 ${o.ruler?-4:30}h${d*fw}l${-d*10} 13l${d*10} 13h${-d*fw}z" fill="#3e7bfa" stroke="#1b1464" stroke-width="2"/><text x="${d*(gp+4)}" text-anchor="${d>0?'start':'end'}" y="${o.ruler?17:51}" font-size="18" font-weight="900" fill="#fff">${fmt(v)}</text></g>`}).join('');
+  const svg=host.querySelector('#nls'),m=host.querySelector('#nlm');
+  m.setAttribute('tabindex','0');m.setAttribute('role','slider');m.setAttribute('aria-label',o.ruler?'Stift am Lineal':'Marker');m.setAttribute('aria-valuemin',o.min);m.setAttribute('aria-valuemax',o.max);
+  const up=()=>{m.setAttribute('transform',`translate(${xv(val).toFixed(1)} 0)`);m.setAttribute('aria-valuenow',val);m.setAttribute('aria-valuetext',o.ruler?o.say(val):fmt(val));
+   const tx=host.querySelector('#nlmt');tx.textContent=o.bubble?(o.ruler?'':fmt(val)):'';
+   if(o.ruler)host.querySelector('#nlp').setAttribute('d',`M${X0} 126H${xv(val).toFixed(1)}`);
+   host.querySelector('#nlo').textContent=o.show?(o.ruler?o.say(val):'Dein Marker: '+fmt(val)):''};
+  const set=v=>{if(t.locked)return;moved=true;val=Math.max(o.min,Math.min(o.max,v));up()};
+  const px=e=>{const r=svg.getBoundingClientRect();return(e.clientX-r.left)/r.width*(o.ruler?600:600)};
+  let dn=false;
+  svg.addEventListener('pointerdown',e=>{if(t.locked)return;dn=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}set(vx(px(e)));e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(dn)set(vx(px(e)))});
+  const end=()=>{dn=false};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  m.addEventListener('keydown',e=>{const k=e.key;let d=0;if(k=='ArrowRight'||k=='ArrowUp')d=o.step;else if(k=='ArrowLeft'||k=='ArrowDown')d=-o.step;else if(k=='PageUp')d=o.nudge[o.nudge.length-1];else if(k=='PageDown')d=o.nudge[0];else if(k=='Home')return(set(o.min),e.preventDefault());else if(k=='End')return(set(o.max),e.preventDefault());if(d){set(val+d);e.preventDefault()}});
+  host.querySelectorAll('.fxb').forEach(b=>b.addEventListener('click',()=>set(val+ +b.dataset.d)));
+  t.reset=()=>{if(t.locked)return;val=o.start??o.min;moved=false;up()};
+  t.rv=()=>{const r=host.querySelector('#nlr'),x=xv(o.target).toFixed(1);r.innerHTML=o.ruler?`<path d="M${x} 28V126" stroke="#17a34a" stroke-width="4" stroke-dasharray="6 5"/>`:`<g transform="translate(${x} 0)"><path d="M0 80L-13 50A16 16 0 1 1 13 50Z" fill="#17a34a" stroke="#1b1464" stroke-width="3" stroke-linejoin="round"/><text y="47" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">✓</text></g>`};
+  up()};
+ t.chk=()=>{if(!moved)return{empty:o.ruler?'Ziehe zuerst den roten Stift. 👆':'Verschiebe zuerst den Marker. 👆'};const ok=Math.abs(val-o.target)<=(o.tol||0)+1e-9;return{ok,ans:o.ruler?o.say(o.target):fmt(o.target),g:o.ruler?o.say(val):fmt(val),
+  msg:val<o.target?(o.ruler?'Die Linie ist noch zu kurz.':'Der Marker steht noch zu weit links.'):(o.ruler?'Die Linie ist zu lang.':'Der Marker steht schon zu weit rechts.')}};
+ return t}
+/* ---------- Uhr stellen ---------- */
+function clockTask(o){
+ let h=o.start[0]%12,m=o.start[1],prev=m,moved=false;const t=FX('clock',o.q,o.h,{v:o.v||''});
+ t.init=host=>{
+  let tk='',nm='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?93:88,x1=110+r1*Math.sin(a),y1=110-r1*Math.cos(a),x2=110+98*Math.sin(a),y2=110-98*Math.cos(a);tk+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#1b1464" stroke-width="${i%5?1.4:3}"/>`}
+  for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;nm+=`<text x="${(110+72*Math.sin(a)).toFixed(1)}" y="${(110-72*Math.cos(a)+7).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="900" fill="#1b1464">${i}</text>`}
+  host.innerHTML=`<div class="fxck"><svg viewBox="0 0 220 220" id="cks" role="img" aria-label="Uhr zum Einstellen"><defs><radialGradient id="ckf" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e6eaff"/></radialGradient><linearGradient id="ckb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c7be0"/><stop offset="1" stop-color="#1b1464"/></linearGradient></defs><circle cx="110" cy="110" r="104" fill="url(#ckf)" stroke="url(#ckb)" stroke-width="9"/>${tk}${nm}<g id="ckg"></g><g id="ckh"><path d="M110 118V62" stroke="#1b1464" stroke-width="9" stroke-linecap="round"/></g><g id="ckm"><path d="M110 120V28" stroke="#ff5d8f" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="28" r="9" fill="#ff5d8f" stroke="#1b1464" stroke-width="2.4"/></g><circle cx="110" cy="110" r="8" fill="#ffd23f" stroke="#1b1464" stroke-width="3"/></svg>
+  <div class="fxbtns" role="group" aria-label="Zeiger bewegen"><button type="button" class="fxb" data-a="h-">◀ Stunde −</button><button type="button" class="fxb" data-a="h+">Stunde + ▶</button><button type="button" class="fxb" data-a="m-">◀ Minuten −${o.step}</button><button type="button" class="fxb" data-a="m+">Minuten +${o.step} ▶</button></div>
+  <p class="fxr1" id="cko" aria-live="polite"></p>${fxRst()}</div>`;
+  const svg=host.querySelector('#cks');
+  const up=()=>{host.querySelector('#ckh').setAttribute('transform',`rotate(${((h+m/60)*30).toFixed(1)} 110 110)`);host.querySelector('#ckm').setAttribute('transform',`rotate(${m*6} 110 110)`);host.querySelector('#cko').textContent=o.show?'Deine Uhr: '+fxFm(h||12,m):'Der lange Zeiger zeigt auf die '+(m/5)+(m%5?' (dazwischen)':'')+'.';if(!o.show)host.querySelector('#cko').textContent='Ziehe den langen Zeiger. Mit den Tasten stellst du genauer ein.'};
+  const setM=nm2=>{moved=true;nm2=((nm2%60)+60)%60;if(prev>=45&&nm2<=15)h=(h+1)%12;else if(prev<=15&&nm2>=45)h=(h+11)%12;m=nm2;prev=m;up()};
+  let dn=false;const mv=e=>{const r=svg.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let a=Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI;if(a<0)a+=360;setM(Math.round(a/6/o.step)*o.step)};
+  svg.addEventListener('pointerdown',e=>{if(t.locked)return;dn=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}mv(e);e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(dn&&!t.locked)mv(e)});const end=()=>{dn=false};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  host.querySelectorAll('.fxb').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const a=b.dataset.a;moved=true;if(a=='h+')h=(h+1)%12;else if(a=='h-')h=(h+11)%12;else if(a=='m+')setM(m+o.step);else setM(m-o.step);up()}));
+  t.reset=()=>{if(t.locked)return;h=o.start[0]%12;m=o.start[1];prev=m;moved=false;up()};
+  t.rv=()=>{const g=host.querySelector('#ckg');g.innerHTML=`<g transform="rotate(${((o.th%12+o.tm/60)*30).toFixed(1)} 110 110)"><path d="M110 118V62" stroke="#17a34a" stroke-width="9" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(${o.tm*6} 110 110)"><path d="M110 120V28" stroke="#17a34a" stroke-width="6" stroke-linecap="round" opacity=".55"/></g>`};
+  up()};
+ t.chk=()=>{if(!moved)return{empty:'Stelle zuerst die Zeiger. 🕐'};const ok=h==o.th%12&&m==o.tm;return{ok,ans:fxFm(o.th||12,o.tm),g:fxFm(h||12,m),msg:m!=o.tm?'Der lange Zeiger (Minuten) zeigt noch nicht richtig.':'Der kurze Zeiger (Stunde) zeigt noch nicht richtig.'}};
+ return t}
+/* ---------- Geld legen ---------- */
+const eurL=c=>c<100?c+' ct':(c%100?fxZE(c):(c/100)+' €');
+function coinTask(o){
+ const D=o.den,FM=o.fm||fxZE;let pl=[];const t=FX('coin',o.q,o.h,{v:o.v||''});
+ const sum=()=>pl.reduce((a,x)=>a+x,0);
+ t.init=host=>{
+    const tok=(c,small)=>`<span class="${c>=500?'fxnt':'fxcn c'+c}${small?' sm':''}">${eurL(c)}</span>`;
+  host.innerHTML=`<div class="fxco"><p class="fxl">Tippe auf Münzen und Scheine, um sie auf den Tisch zu legen.</p><div class="fxsh" role="group" aria-label="Münzen und Scheine">${D.map(c=>`<button type="button" class="fxcb" data-c="${c}" aria-label="${eurL(c)} hinzufügen">${tok(c)}</button>`).join('')}</div>
+  <div class="fxtb" id="cot" aria-label="Dein Geld auf dem Tisch"></div><p class="fxr1" id="cos" aria-live="polite"></p>${fxRst()}</div>`;
+  const up=()=>{host.querySelector('#cot').innerHTML=pl.length?pl.map((c,k)=>`<button type="button" class="fxcb pl" data-k="${k}" aria-label="${eurL(c)} wieder wegnehmen">${tok(c,1)}</button>`).join(''):'<i>Der Tisch ist noch leer.</i>';
+   host.querySelector('#cos').textContent=o.show?'Auf dem Tisch liegen: '+FM(sum()):'';
+   host.querySelectorAll('#cot .fxcb').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;pl.splice(+b.dataset.k,1);up()}))};
+  host.querySelectorAll('.fxsh .fxcb').forEach(b=>b.addEventListener('click',()=>{if(t.locked||pl.length>=24)return;pl.push(+b.dataset.c);pl.sort((a,b)=>b-a);up()}));
+  t.reset=()=>{if(t.locked)return;pl=[];up()};
+  t.rv=()=>{let r=o.target;pl=[];for(const c of [...D].sort((a,b)=>b-a))while(r>=c){pl.push(c);r-=c}up()};
+  up()};
+ t.chk=()=>{const s=sum();if(!pl.length)return{empty:'Lege zuerst Geld auf den Tisch. 💶'};return{ok:s==o.target&&(!o.maxN||pl.length<=o.maxN),ans:FM(o.target)+(o.maxN?' mit höchstens '+o.maxN+(o.maxN==1?' Münze':' Münzen'):''),g:FM(s)+' ('+pl.length+' Stück)',msg:s<o.target?'Es fehlt noch Geld.':s>o.target?'Das ist zu viel Geld.':'Der Betrag stimmt, aber du brauchst zu viele Stücke. Nimm größere Münzen.'}};
+ return t}
+
+/* ---------- Rechteck zeichnen (Kästchen ziehen oder zwei Ecken antippen) ---------- */
+function gridTask(o){
+ const RR=o.R||8,CC=o.C||10;let a=null,b=null,pend=false,dn=false;
+ const t=FX('grid',o.q,o.h,{v:o.v||''}),rect=()=>a&&b?{r0:Math.min(a[0],b[0]),r1:Math.max(a[0],b[0]),c0:Math.min(a[1],b[1]),c1:Math.max(a[1],b[1])}:null;
+ t.init=host=>{
+  let cs='';for(let r=0;r<RR;r++)for(let c=0;c<CC;c++)cs+=`<button type="button" class="gc" data-r="${r}" data-c="${c}" aria-label="Reihe ${r+1}, Feld ${c+1}"></button>`;
+  host.innerHTML=`<div class="fxgr"><p class="fxl">Ziehe mit dem Finger über die Kästchen. Oder tippe zwei gegenüberliegende Ecken an.</p><div class="gr" id="gr" style="--c:${CC}" role="group" aria-label="Kästchenfeld">${cs}</div><p class="fxr1" id="gro" aria-live="polite">Noch kein Rechteck.</p>${fxRst()}</div>`;
+  const g=host.querySelector('#gr'),cells=[...g.querySelectorAll('.gc')];
+  const draw=()=>{const q=rect();cells.forEach(x=>{const r=+x.dataset.r,c=+x.dataset.c,on=q&&r>=q.r0&&r<=q.r1&&c>=q.c0&&c<=q.c1;x.classList.toggle('on',!!on);x.classList.toggle('fxan',pend&&a&&a[0]==r&&a[1]==c)});
+   host.querySelector('#gro').textContent=q?`Dein Rechteck: ${q.r1-q.r0+1} Reihen mit je ${q.c1-q.c0+1} Feldern`:pend?'Tippe jetzt die gegenüberliegende Ecke an.':'Noch kein Rechteck.'};
+  const at=e=>{const x=document.elementFromPoint(e.clientX,e.clientY),y=x&&x.closest&&x.closest('.gc');return y&&g.contains(y)?[+y.dataset.r,+y.dataset.c]:null};
+  g.addEventListener('pointerdown',e=>{if(t.locked)return;const p=at(e);if(!p)return;e.preventDefault();
+   if(pend&&(p[0]!=a[0]||p[1]!=a[1])){b=p;pend=false;dn=false;draw();return}
+   a=p;b=p;pend=false;dn=true;draw()});
+  g.addEventListener('pointermove',e=>{if(!dn||t.locked)return;const p=at(e);if(p&&(p[0]!=b[0]||p[1]!=b[1])){b=p;draw()}});
+  const up=()=>{if(!dn)return;dn=false;if(a&&b&&a[0]==b[0]&&a[1]==b[1])pend=true;draw()};
+  g.addEventListener('pointerup',up);g.addEventListener('pointercancel',()=>{dn=false});
+  g.addEventListener('click',e=>{if(e.detail!==0||t.locked)return;const y=e.target.closest('.gc');if(!y)return;const p=[+y.dataset.r,+y.dataset.c];
+   if(pend&&(p[0]!=a[0]||p[1]!=a[1])){b=p;pend=false}else{a=p;b=p;pend=true}draw();const n=g.querySelector(`.gc[data-r="${p[0]}"][data-c="${p[1]}"]`);n&&n.focus()});
+  t.reset=()=>{if(t.locked)return;a=b=null;pend=false;draw()};
+  t.rv=()=>{a=[0,0];b=[o.sol[0]-1,o.sol[1]-1];pend=false;draw()};
+  draw()};
+ t.chk=()=>{const q=rect();if(!q)return{empty:'Zeichne zuerst ein Rechteck. ✏️'};const r=q.r1-q.r0+1,c=q.c1-q.c0+1,v=o.test(r,c);return{ok:v===true,ans:o.ans,g:`${r} Reihen · ${c} Felder`,msg:typeof v=='string'?v:'Das Rechteck passt noch nicht ganz.'}};
+ return t}
+/* ---------- Spiegeln: die zweite Hälfte ausmalen ---------- */
+function symTask(o){
+ const RR=o.rows,H=o.half,L=o.left;let on=new Set;const k=(r,c)=>r+','+c;
+ const t=FX('sym',o.q,o.h,{v:o.v||''});
+ const want=()=>{const s=new Set;L.forEach(x=>{const[r,c]=x.split(',').map(Number);s.add(k(r,2*H-1-c))});return s};
+ t.init=host=>{
+  let cs='';for(let r=0;r<RR;r++)for(let c=0;c<2*H;c++){const left=c<H;cs+=left?`<span class="sc ${L.has(k(r,c))?'fix':''}" aria-hidden="true"></span>`:`<button type="button" class="sc" data-r="${r}" data-c="${c}" aria-pressed="false" aria-label="Reihe ${r+1}, Spalte ${c+1}, leer"></button>`}
+  host.innerHTML=`<div class="fxsy"><p class="fxl">Tippe die Felder rechts von der roten Linie an. Dort soll das Spiegelbild entstehen.</p><div class="sy" style="--c:${2*H};--h:${H}" role="group" aria-label="Spiegelbild">${cs}<i class="ax" aria-hidden="true"></i></div>${fxRst()}</div>`;
+  const up=()=>host.querySelectorAll('.sc[data-r]').forEach(b=>{const v=on.has(k(+b.dataset.r,+b.dataset.c));b.classList.toggle('fxmk',v);b.setAttribute('aria-pressed',v);b.setAttribute('aria-label',`Reihe ${+b.dataset.r+1}, Spalte ${+b.dataset.c+1}, ${v?'gefüllt':'leer'}`)});
+  host.querySelectorAll('.sc[data-r]').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const q=k(+b.dataset.r,+b.dataset.c);on.has(q)?on.delete(q):on.add(q);up()}));
+  t.reset=()=>{if(t.locked)return;on=new Set;up()};t.rv=()=>{on=want();up()};up()};
+ t.chk=()=>{if(!on.size)return{empty:'Male zuerst Felder auf der rechten Seite an. 🎨'};const w=want();let bad=0;w.forEach(x=>{if(!on.has(x))bad++});on.forEach(x=>{if(!w.has(x))bad++});
+  return{ok:!bad,ans:'Das Bild ist an der roten Linie gespiegelt.',g:bad+' Felder falsch',msg:bad==1?'Ein Feld stimmt noch nicht. Zähle von der roten Linie aus.':'Ein paar Felder stimmen noch nicht. Gleich weit von der roten Linie entfernt!'}};
+ return t}
+/* ---------- Säulendiagramm bauen ---------- */
+function barTask(o){
+ const C=o.cats,MX=o.max||10;let hh=C.map(()=>0);const t=FX('bars',o.q,o.h,{v:o.v||'',sy:'Tabelle: '+C.map(c=>c[0]+' '+c[1]).join(', ')});
+ t.init=host=>{
+  host.innerHTML=`<div class="fxba"><p class="fxl">Tippe in jeder Spalte auf das Kästchen in der richtigen Höhe. Mit − und + geht es genauer.${o.unit?` 1 Kästchen steht für ${o.unit}.`:''}</p><div class="bs">${C.map((c,i)=>`<div class="bcl"><div class="bst" id="bs${i}">${Array.from({length:MX},(_,j)=>`<button type="button" class="fxbc" data-i="${i}" data-j="${MX-j}" aria-label="${fxE(c[0])}: Höhe ${(MX-j)*(o.unit||1)}"><small>${(MX-j)*(o.unit||1)}</small></button>`).join('')}</div><div class="bpm"><button type="button" class="fxb" data-i="${i}" data-d="-1" aria-label="${fxE(c[0])} weniger">−</button><output id="bo${i}" aria-live="polite">0</output><button type="button" class="fxb" data-i="${i}" data-d="1" aria-label="${fxE(c[0])} mehr">+</button></div><b class="bn">${fxE(c[0])}</b></div>`).join('')}</div>${fxRst()}</div>`;
+  const up=()=>C.forEach((c,i)=>{host.querySelector('#bo'+i).textContent=hh[i]*(o.unit||1);host.querySelectorAll(`.fxbc[data-i="${i}"]`).forEach(b=>b.classList.toggle('on',+b.dataset.j<=hh[i]))});
+  host.querySelectorAll('.fxbc').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const i=+b.dataset.i,j=+b.dataset.j;hh[i]=hh[i]==j?j-1:j;up()}));
+  host.querySelectorAll('.fxb[data-i]').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const i=+b.dataset.i;hh[i]=Math.max(0,Math.min(MX,hh[i]+ +b.dataset.d));up()}));
+  t.reset=()=>{if(t.locked)return;hh=C.map(()=>0);up()};t.rv=()=>{hh=C.map(c=>c[1]);up()};up()};
+ t.chk=()=>{if(hh.every(x=>!x))return{empty:'Baue zuerst die Säulen. 📊'};const bad=C.filter((c,i)=>hh[i]!=c[1]);
+  return{ok:!bad.length,ans:C.map(c=>c[0]+': '+c[1]*(o.unit||1)).join(', '),g:C.map((c,i)=>c[0]+': '+hh[i]*(o.unit||1)).join(', '),msg:bad.length==1?`Die Säule „${bad[0][0]}“ stimmt noch nicht.`:`${bad.length} Säulen stimmen noch nicht. Vergleiche mit der Tabelle.`}};
+ return t}
+/* ---------- Silben trennen ---------- */
+function sylTask(o){
+ const parts=o.word.split('-'),L=[...parts.join('')],cut=new Set;let s=0;parts.slice(0,-1).forEach(p=>{s+=[...p].length;cut.add(s)});let on=new Set;
+ const t=FX('syl',o.q,o.h,{v:o.v||'',sy:parts.join('')});
+ t.init=host=>{
+  host.innerHTML=`<div class="fxsl"><p class="fxl">Tippe zwischen zwei Buchstaben, wo du das Wort trennen willst. Noch einmal tippen nimmt den Strich weg.</p><div class="fxsw" role="group" aria-label="Das Wort ${fxE(L.join(''))}">${L.map((ch,i)=>`<span class="fsl">${fxE(ch)}</span>${i<L.length-1?`<button type="button" class="fxsg" data-g="${i+1}" aria-pressed="false" aria-label="Trennen nach ${fxE(L.slice(0,i+1).join(''))}"><i></i></button>`:''}`).join('')}</div><p class="fxr1" id="slo" aria-live="polite"></p>${fxRst()}</div>`;
+  const up=()=>{host.querySelectorAll('.fxsg').forEach(b=>{const v=on.has(+b.dataset.g);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});const w=[];let p=0;[...on].sort((x,y)=>x-y).concat([L.length]).forEach(c=>{w.push(L.slice(p,c).join(''));p=c});host.querySelector('#slo').textContent=on.size?w.join(' – '):''};
+  host.querySelectorAll('.fxsg').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const g=+b.dataset.g;on.has(g)?on.delete(g):on.add(g);up()}));
+  t.reset=()=>{if(t.locked)return;on=new Set;up()};t.rv=()=>{on=new Set(cut);up()};up()};
+ t.chk=()=>{if(!on.size)return{empty:'Tippe zuerst zwischen die Buchstaben. ✏️'};const ok=on.size==cut.size&&[...on].every(x=>cut.has(x));
+  return{ok,ans:o.word,g:(()=>{const w=[];let p=0;[...on].sort((x,y)=>x-y).concat([L.length]).forEach(c=>{w.push(L.slice(p,c).join(''));p=c});return w.join('-')})(),msg:on.size<cut.size?'Es fehlen noch Trennstriche. Sprich das Wort und klatsche die Silben.':on.size>cut.size?'Das sind zu viele Trennstriche. Jede Silbe hat einen Vokal oder Zwielaut.':'Die Striche sitzen noch nicht an der richtigen Stelle.'}};
+ return t}
+/* ---------- Wörter aus Bausteinen bauen ---------- */
+function tilesTask(o){
+ const T0=o.tiles;let bd=[];const t=FX('tiles',o.q,o.h,{v:o.v||'',sy:'Bausteine: '+T0.join(', ')});
+ t.init=host=>{
+  host.innerHTML=`<div class="fxti"><p class="fxl">${o.say||'Tippe die Bausteine in der richtigen Reihenfolge an.'}</p><div class="tbd" id="tbd" aria-label="${o.join?'Dein Satz':'Dein Wort'}"></div><div class="tbk" id="tbk" role="group" aria-label="Bausteine"></div>${fxRst()}</div>`;
+  const up=()=>{host.querySelector('#tbd').innerHTML=bd.length?bd.map((i,n)=>`<button type="button" class="fxtl on" data-n="${n}" aria-label="${fxE(T0[i])}, wieder zurücklegen">${fxE(T0[i])}</button>`).join(''):'<i>'+(o.hold||(o.join?'Hier entsteht dein Satz.':'Hier entsteht dein Wort.'))+'</i>';
+   host.querySelector('#tbk').innerHTML=T0.map((x,i)=>bd.includes(i)?`<span class="fxtl fxgh" aria-hidden="true">${fxE(x)}</span>`:`<button type="button" class="fxtl" data-i="${i}">${fxE(x)}</button>`).join('');
+   host.querySelectorAll('#tbk button').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;bd.push(+b.dataset.i);up();const f=host.querySelector('#tbk button');f&&f.focus()}));
+   host.querySelectorAll('#tbd button').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;bd.splice(+b.dataset.n,1);up()}))};
+  t.reset=()=>{if(t.locked)return;bd=[];up()};
+  t.rv=()=>{bd=[...o.sol];up()};up()};
+ t.chk=()=>{if(!bd.length)return{empty:'Tippe zuerst Bausteine an. 🧱'};const w=bd.map(i=>T0[i]).join(o.join||'');
+  return{ok:w==o.target,ans:o.target,g:w,msg:w.length<o.target.length?(o.join?'Der Satz ist noch nicht fertig.':'Das Wort ist noch nicht fertig.'):(o.join?'Das ist noch nicht die richtige Reihenfolge.':'Das ist noch nicht das richtige Wort.')}};
+ return t}
+/* ---------- Wörter im Satz markieren ---------- */
+function markTask(o){
+ const W=o.words;let on=new Set;const t=FX('mark',o.q,o.h,{v:o.v||'',sy:W.map(w=>w.w+w.p).join(' ')});
+ const good=()=>W.map((w,i)=>o.tg.includes(w.g)?i:-1).filter(i=>i>=0);
+ t.init=host=>{
+  host.innerHTML=`<div class="fxmk"><p class="fxl">Tippe die passenden Wörter an. Noch einmal tippen nimmt die Markierung weg.</p><p class="msn" role="group" aria-label="Der Satz">${W.map((w,i)=>`<button type="button" class="mw" data-i="${i}" aria-pressed="false">${fxE(w.w)}</button>${w.p?`<span class="fxmp">${fxE(w.p)}</span>`:''}`).join(' ')}</p>${fxRst()}</div>`;
+  const up=()=>host.querySelectorAll('.mw').forEach(b=>{const v=on.has(+b.dataset.i);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
+  host.querySelectorAll('.mw').forEach(b=>b.addEventListener('click',()=>{if(t.locked)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);up()}));
+  t.reset=()=>{if(t.locked)return;on=new Set;up()};t.rv=()=>{on=new Set(good());up()};up()};
+ t.chk=()=>{if(!on.size)return{empty:'Tippe zuerst auf mindestens ein Wort. 👆'};const g=good(),miss=g.filter(i=>!on.has(i)).length,extra=[...on].filter(i=>!g.includes(i)).length;
+  return{ok:!miss&&!extra,ans:g.map(i=>W[i].w).join(', '),g:[...on].map(i=>W[i].w).join(', '),msg:extra&&miss?'Ein paar Wörter sind falsch markiert, und es fehlen noch welche.':extra?'Ein markiertes Wort gehört nicht dazu.':'Es fehlen noch Wörter.'}};
+ return t}
+
+/* ---------- Felder auswählen: Zwanzigerfeld, Brüche, Hälfte von ... ---------- */
+function pickTask(o){
+ const N=o.n;let on=new Set;const t=FX('pick',o.q,o.h,{v:o.v||'',sy:o.sy||''});
+ const ar=(Math.PI*2)/N,pt=(r,a)=>[(60+r*Math.sin(a)).toFixed(2),(60-r*Math.cos(a)).toFixed(2)];
+ t.init=host=>{
+  let cs='';
+  if(o.layout=='circle'){cs=`<svg class="pkc" viewBox="0 0 120 120" role="group" aria-label="Kreis aus ${N} gleichen Teilen">${Array.from({length:N},(_,i)=>{const p=pt(54,i*ar),q=pt(54,(i+1)*ar);return`<path class="pk" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="Teil ${i+1} von ${N}" d="M60 60L${p[0]} ${p[1]}A54 54 0 0 1 ${q[0]} ${q[1]}Z"/>`}).join('')}</svg>`}
+  else cs=`<div class="pkw pk-${o.layout}" role="group" aria-label="${fxE(o.lab||'Felder')}" style="--n:${N}">${Array.from({length:N},(_,i)=>`<button type="button" class="pk${o.layout=='frame'?(i<10?' r1':' r2'):''}" data-i="${i}" aria-pressed="false" aria-label="${o.layout=='items'?'Bild':'Feld'} ${i+1} von ${N}">${o.layout=='items'?`<span aria-hidden="true">${o.em}</span>`:''}</button>`).join('')}</div>`;
+  host.innerHTML=`<div class="fxpk"><p class="fxl">${o.say||(o.layout=='frame'?'Tippe auf die Felder, um Plättchen zu legen. Noch einmal tippen nimmt das Plättchen weg.':o.layout=='items'?'Tippe die Bilder an. Noch einmal tippen nimmt die Markierung weg.':'Tippe auf die Teile, die du färben willst. Noch einmal tippen nimmt die Farbe weg.')}</p>${cs}<p class="fxr1" id="pko" aria-live="polite"></p>${fxRst()}</div>`;
+  const els=()=>[...host.querySelectorAll('.pk')];
+  const up=()=>{els().forEach(b=>{const v=on.has(+b.dataset.i);b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});host.querySelector('#pko').textContent=o.show?o.show(on.size):''};
+  const tg=b=>{if(t.locked)return;const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);up()};
+  els().forEach(b=>{b.addEventListener('click',()=>tg(b));b.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();tg(b)}})});
+  t.reset=()=>{if(t.locked)return;on=new Set;up()};
+  t.rv=()=>{on=new Set(Array.from({length:o.k},(_,i)=>i));up()};up()};
+ t.chk=()=>{const n=on.size;if(!n)return{empty:o.empty||'Tippe zuerst auf Felder. 👆'};
+  const ok=o.test?o.test(n)===true:n==o.k;
+  return{ok,ans:o.ans,g:String(n),msg:(o.test&&typeof o.test(n)=='string')?o.test(n):n<o.k?'Es sind noch zu wenige Felder. Es fehlen welche.':'Es sind zu viele Felder.'}};
+ return t}
+
+/* ===================== Dienes-Material (Stellenwertblöcke) – wiederverwendbar =====================
+   Tausender = roter Würfel, Hunderter = blaue Platte, Zehner = grüne Stange, Einer = gelber Würfel.
+   dnB(k)        einzelner Block als SVG (k = 'T','H','Z','E')
+   dnPic(c,opt)  statisches Bild, c = [Tausender,Hunderter,Zehner,Einer]
+   pvTask(o)     interaktive Stellenwerttafel (Bauen, Tauschen, Wegnehmen)                          */
+const DN=(()=>{
+ const line=(a,b,s)=>`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${s}" stroke-width=".7" fill="none"/>`;
+ const poly=(p,f)=>`<path d="M${p.map(x=>x[0]+' '+x[1]).join('L')}Z" fill="${f}" stroke="rgba(0,0,0,.38)" stroke-width=".8" stroke-linejoin="round"/>`;
+ const col={E:['#fff0a0','#ffd83d','#f0b800','#c98f00'],Z:['#c4f59a','#6bd35a','#3fae49','#278a36'],H:['#8db6ff','#4f8cff','#2d62d6','#1d47a8'],T:['#ffa3a3','#ff6b6b','#e03d3d','#b02525']};
+ const grad=k=>`<linearGradient id="dnT${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${col[k][0]}"/><stop offset="1" stop-color="${col[k][1]}"/></linearGradient><linearGradient id="dnL${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col[k][1]}"/><stop offset="1" stop-color="${col[k][2]}"/></linearGradient><linearGradient id="dnR${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col[k][2]}"/><stop offset="1" stop-color="${col[k][3]}"/></linearGradient>`;
+ const gl='rgba(0,0,0,.22)';
+ /* Quader mit Deckfläche (Breite w, Halbhöhe hh) und Seitenhöhe d */
+ const box=(k,w,hh,d,top,sides)=>{const A=[w/2+1,1],B=[w+1,1+hh],C=[w/2+1,1+2*hh],D=[1,1+hh];
+  let s=poly([D,C,[C[0],C[1]+d],[D[0],D[1]+d]],`url(#dnL${k})`)+poly([C,B,[B[0],B[1]+d],[C[0],C[1]+d]],`url(#dnR${k})`)+poly([A,B,C,D],`url(#dnT${k})`);
+  if(top)for(let i=1;i<top;i++){const f=i/top;s+=line([A[0]+f*(B[0]-A[0]),A[1]+f*(B[1]-A[1])],[D[0]+f*(C[0]-D[0]),D[1]+f*(C[1]-D[1])],gl)+line([A[0]+f*(D[0]-A[0]),A[1]+f*(D[1]-A[1])],[B[0]+f*(C[0]-B[0]),B[1]+f*(C[1]-B[1])],gl)}
+  if(sides)for(let i=1;i<sides;i++){const f=i/sides;
+   s+=line([D[0]+f*(C[0]-D[0]),D[1]+f*(C[1]-D[1])],[D[0]+f*(C[0]-D[0]),D[1]+f*(C[1]-D[1])+d],gl)+line([D[0],D[1]+f*d],[C[0],C[1]+f*d],gl);
+   s+=line([C[0]+f*(B[0]-C[0]),C[1]+f*(B[1]-C[1])],[C[0]+f*(B[0]-C[0]),C[1]+f*(B[1]-C[1])+d],gl)+line([C[0],C[1]+f*d],[B[0],B[1]+f*d],gl)}
+  return s};
+ const rod=()=>{const w=20,hh=5,d=80,A=[11,1],B=[21,6],C=[11,11],D=[1,6];let s=poly([D,C,[11,11+d],[1,6+d]],'url(#dnLZ)')+poly([C,B,[21,6+d],[11,11+d]],'url(#dnRZ)')+poly([A,B,C,D],'url(#dnTZ)');
+  for(let i=1;i<10;i++){const y=i*8;s+=line([1,6+y],[11,11+y],'rgba(0,0,0,.3)')+line([11,11+y],[21,6+y],'rgba(0,0,0,.3)')}return s};
+ const sym={
+  E:`<symbol id="dnE" viewBox="0 0 22 24">${box('E',20,5,12)}<path d="M11 4L16 6.5L11 9L6 6.5Z" fill="rgba(160,110,0,.28)"/></symbol>`,
+  Z:`<symbol id="dnZ" viewBox="0 0 22 92">${rod()}</symbol>`,
+  H:`<symbol id="dnH" viewBox="0 0 82 52">${box('H',80,20,9,10,0)}</symbol>`,
+  T:`<symbol id="dnT" viewBox="0 0 82 98">${box('T',80,20,56,10,10)}</symbol>`};
+ const sp=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${'EZHT'.split('').map(grad).join('')}</defs>${Object.values(sym).join('')}</svg>`;
+ const VB={E:[22,24],Z:[22,92],H:[82,52],T:[82,98]};
+ return{sp,VB}})();
+if(!document.getElementById('dnsp'))document.body.insertAdjacentHTML('afterbegin',DN.sp.replace('<svg ','<svg id="dnsp" '));
+const dnB=(k,cls='',st='')=>`<svg class="dnk dn${k} ${cls}"${st?` style="${st}"`:''} viewBox="0 0 ${DN.VB[k][0]} ${DN.VB[k][1]}" aria-hidden="true" focusable="false"><use href="#dn${k}"/></svg>`;
+const dnNm=['Tausender','Hunderter','Zehner','Einer'],dnK=['T','H','Z','E'];
+function dnPic(c,o={}){
+ const g=(i,inner,cls)=>c[i]?`<div class="dng dng${dnK[i]}${cls?' '+cls:''}">${inner}</div>`:'';
+ return`<div class="dnp${o.small?' sm':''}" role="img" aria-label="Stellenwertmaterial aus Würfeln, Platten und Stangen">${o.lab?`<b class="dnl">${o.lab}</b>`:''}<div class="dnrow">`
+  +g(0,Array(c[0]).fill(dnB('T')).join(''))
+  +g(1,`<div class="pile" style="--n:${c[1]}">${Array.from({length:c[1]},(_,i)=>dnB('H','',`--i:${i}`)).join('')}</div>`)
+  +g(2,Array(c[2]).fill(dnB('Z')).join(''))
+  +g(3,Array(c[3]).fill(dnB('E')).join(''))
+  +`</div></div>`}
+/* ---------- Interaktive Stellenwerttafel ---------- */
+function pvTask(o){
+ let c=[...o.start],moved=false,prev=[...c];const t=FX('pv',o.q,o.h,{v:o.v||'',tg:o.target,cfg:o});
+ const val=x=>x[0]*1000+x[1]*100+x[2]*10+x[3],cols=o.cols||(o.T?[0,1,2,3]:[1,2,3]),CAP=[o.T?9:3,12,19,24];
+ t.cnt=()=>[...c];
+ t.init=host=>{
+  const pairs=cols.slice(1).map((x,i)=>[cols[i],x]),ic=k=>dnB(k,'ic');
+  host.innerHTML=`<div class="fxpv"><div class="dnt${cols.length==4?' c4':cols.length==2?' c2':''}" role="group" aria-label="Stellenwerttafel">${cols.map(i=>`<div class="dnc dnc${dnK[i]}"><b class="dnh">${dnNm[i]}</b><div class="dnz dnz${dnK[i]}" id="dz${i}"></div><output class="dnn" id="dn${i}" aria-live="polite"></output></div>`).join('')}</div>
+  ${o.add?`<div class="dnbank" role="group" aria-label="Material holen">${cols.map(i=>`<button type="button" class="dnbk" data-a="${i}" aria-label="${dnNm[i]} dazulegen">${ic(dnK[i])}<span>+1</span></button>`).join('')}</div>`:''}
+  ${o.ex?`<div class="dnex" role="group" aria-label="Tauschen">${pairs.map(([b,s])=>`<button type="button" class="dnxb" data-e="b${s}" aria-label="10 ${dnNm[s]} gegen 1 ${dnNm[b]} tauschen"><span>10×</span>${ic(dnK[s])}<i>➜</i>${ic(dnK[b])}</button><button type="button" class="dnxb" data-e="u${s}" aria-label="1 ${dnNm[b]} gegen 10 ${dnNm[s]} tauschen">${ic(dnK[b])}<i>➜</i><span>10×</span>${ic(dnK[s])}</button>`).join('')}</div>`:''}
+  <p class="fxr1" id="dnr" aria-live="polite"></p>${fxRst()}</div>`;
+  const up=()=>{cols.forEach(i=>{const z=host.querySelector('#dz'+i),k=dnK[i],n=c[i],isNew=n>prev[i];
+    const blk=j=>{const cl=(isNew&&j>=prev[i])?' dnnw':'',st=`style="--i:${j}"`;return o.rm?`<button type="button" class="dnb${cl}" ${st} data-r="${i}" aria-label="${dnNm[i]} wegnehmen">${dnB(k)}</button>`:`<span class="dnb${cl}" ${st}>${dnB(k)}</span>`};
+    const items=Array.from({length:n},(_,j)=>blk(j)).join('');
+    z.innerHTML=k=='H'?`<div class="pile" style="--n:${n}">${items}</div>`:items;z.classList.toggle('emp',!n);
+    host.querySelector('#dn'+i).textContent=n;host.querySelector('#dn'+i).setAttribute('aria-label',dnNm[i]+': '+n)});
+   prev=[...c];
+   if(o.add)host.querySelectorAll('.dnbk').forEach(b=>b.disabled=c[+b.dataset.a]>=CAP[+b.dataset.a]);
+   if(o.ex)host.querySelectorAll('.dnxb').forEach(b=>{const e=b.dataset.e,s=+e.slice(1),bi=s-1;b.disabled=e[0]=='b'?c[s]<10:c[bi]<1});
+   const r=host.querySelector('#dnr');r.textContent=o.show?o.show(val(o.start)-val(c),c):''};
+  host.addEventListener('click',e=>{if(t.locked)return;
+   const a=e.target.closest('.dnbk'),r=e.target.closest('.dnb[data-r]'),x=e.target.closest('.dnxb');
+   if(a){const i=+a.dataset.a;if(c[i]<CAP[i]){c[i]++;moved=true;up()}}
+   else if(r){const i=+r.dataset.r;if(c[i]>0){c[i]--;moved=true;up();const f=host.querySelector('#dz'+i+' .dnb');f&&f.focus()}}
+   else if(x&&!x.disabled){const e2=x.dataset.e,s=+e2.slice(1),b=s-1;if(e2[0]=='b'){c[s]-=10;c[b]++}else{c[b]--;c[s]+=10}moved=true;up()}});
+  t.reset=()=>{if(t.locked)return;c=[...o.start];prev=[...c];moved=false;up()};
+  t.rv=()=>{c=[...o.target];moved=true;up()};
+  up()};
+ t.chk=()=>{if(!moved)return{empty:o.add?'Baue zuerst die Zahl mit dem Material. 🧱':'Tausche oder nimm zuerst Blöcke weg. 👆'};
+  const ok=c.every((x,i)=>x==o.target[i]),v=val(c),tv=val(o.target),big=c.some((x,i)=>i&&x>9);
+  let msg;if(v==tv)msg=o.ex?'Die Zahl stimmt, aber du hast noch 10 oder mehr gleiche Blöcke. Tausche sie gegen einen größeren Block.':'Die Zahl stimmt, aber die Blöcke liegen anders als gefordert.';
+  else if(o.rmMsg)msg=o.rmMsg(val(o.start)-v);else msg=v<tv?'Es sind noch zu wenige Blöcke.':'Es sind zu viele Blöcke.';
+  return{ok,ans:o.ans,g:c.map((x,i)=>x?x+' '+dnNm[i]:'').filter(Boolean).join(', ')||'nichts',msg}};
+ return t}
+
+const rP=[],zP=[],knP=[],sP=[],wP=[],FXKL=3;
+(()=>{const MIN3=[[0,30],[0,15,30,45],[0,5,10,15,20,30,40,45,50,55]],timeOf=l=>[R(1,12),pk(MIN3[l])],tw3=fxTw,fm=fxFm,ZE=fxZE;
+const nw3=n=>{const h=Math.floor(n/100),r=n%100;return(h?(h==1?'ein':W1[h])+'hundert':'')+(r?nw(r):'')};
+/* ===================== Generatoren für die neuen Formate ===================== */
+const nlSay=v=>v%10?`${Math.floor(v/10)} cm ${v%10} mm`:`${v/10} cm`;
+const nlLab=d=>Math.abs(d)>=10&&Math.abs(d)%10==0&&Math.abs(d)<100?(Math.abs(d)/10)+' cm':Math.abs(d)+'';
+/* Planet 1: Rechni */
+rP.push(fxg(l=>{ /* Zahl auf dem Zahlenstrahl einstellen */
+ let o;
+ if(l==0){const x=50*R(1,19);o={min:0,max:1000,minor:50,major:100,step:50,nudge:[-100,-50,50,100],target:x,q:`Setze den Marker auf die Zahl ${x}.`,h:'Die großen Striche sind die vollen Hunderter. Zwischen zwei Hundertern liegt noch die 50.'}}
+ else if(l==1){const b=100*R(0,8),x=b+10*R(1,19);o={min:b,max:b+200,minor:10,major:50,step:10,nudge:[-50,-10,10,50],target:x,q:`Setze den Marker auf die Zahl ${x}.`,h:'Jeder kleine Strich ist 10 mehr. Beginne bei einer Zahl, die du lesen kannst.'}}
+ else{const b=100*R(0,9),x=b+5*pk([1,3,5,7,9,11,13,15,17,19]);o={min:b,max:b+100,minor:5,major:10,step:5,nudge:[-10,-5,5,10],target:x,q:`Setze den Marker auf die Zahl ${x}.`,h:'Jeder kleine Strich ist 5 mehr. Die Zahlen unter den langen Strichen helfen dir.'}}
+ return nlTask(o)}));
+rP.push(fxg(l=>{ /* Rechnen am Zahlenstrahl */
+ const pl=R(0,1);let o,a,b;
+ if(l==0){a=100*(pl?R(1,6):R(4,9));b=100*R(1,3);o={min:0,max:1000,minor:100,major:100,step:100,nudge:[-100,100],h:'Springe in Hunderterschritten.'}}
+ else if(l==1){const base=100*R(0,8);a=base+10*(pl?R(1,8):R(10,19));b=10*R(2,Math.min(10,pl?(base+200-a)/10:(a-base)/10));o={min:base,max:base+200,minor:10,major:50,step:10,nudge:[-50,-10,10,50],h:'Springe in Zehnerschritten. Zähle die Striche.'}}
+ else{const base=100*R(0,9);a=base+5*(pl?R(2,8):R(12,19));b=5*R(2,Math.max(2,Math.min(9,pl?(base+100-a)/5:(a-base)/5)));o={min:base,max:base+100,minor:5,major:10,step:5,nudge:[-10,-5,5,10],h:'Springe zuerst die Zehner, dann die Einer.'}}
+ const x=pl?a+b:a-b;o.flags=[a];o.start=a;o.target=x;o.q=`Du startest bei ${a}. Springe ${b} ${pl?'nach rechts (plus)':'nach links (minus)'}. Setze den Marker auf das Ergebnis.`;
+ return nlTask(o)}));
+rP.push(fxg(l=>{ /* Mitte finden */
+ let o,a,b;
+ if(l==0){a=100*R(0,5);b=a+200*R(1,2);o={min:0,max:1000,minor:100,major:100,step:100,nudge:[-100,100],h:'Die Mitte hat von beiden Zahlen gleich viele Schritte Abstand.'}}
+ else if(l==1){const base=100*R(0,8);a=base+10*R(1,4);b=a+20*R(1,4);o={min:base,max:base+200,minor:10,major:50,step:10,nudge:[-50,-10,10,50],h:'Zähle die Schritte von a nach b und gehe die Hälfte davon.'}}
+ else{const base=100*R(0,9);a=base+10*R(1,3);b=a+10*R(1,5);o={min:base,max:base+100,minor:5,major:10,step:5,nudge:[-10,-5,5,10],h:'Rechne (b − a) : 2 und gehe so weit von a aus.'}}
+ const mm=(a+b)/2;
+ o.flags=[a,b];o.target=mm;o.q=`Welche Zahl liegt genau in der Mitte zwischen ${a} und ${b}? Setze den Marker dorthin.`;return nlTask(o)}));
+/* Planet 2: Zeitola */
+zP.push(fxg(l=>{ /* Uhr stellen */
+ const[h,m]=timeOf(l),st=[R(1,12),0],step=l==2?5:15;
+ const wt=l==0?fm(h,m):l==1?pk([fm(h,m),'„'+tw3(h,m)+'“']):'„'+tw3(h,m)+'“';
+ return clockTask({th:h,tm:m,start:st,step,q:`Stelle die Uhr auf ${wt}.`,h:'Der kurze Zeiger zeigt die Stunde, der lange Zeiger die Minuten. Bei „halb“ zeigt der lange Zeiger nach unten.'})}));
+zP.push(fxg(l=>{ /* Ende berechnen und einstellen */
+ const h=R(1,10),m=pk(l==0?[0,30]:[0,15,30,45]),d=pk(l==0?[30,60]:l==1?[45,60,75,90]:[25,35,50,55,70]),e=m+d,th=(h+Math.floor(e/60))%12||12,tm=e%60;
+ const f=(a,b)=>fm(a,b);
+ return clockTask({th,tm,start:[h,m],step:l==2?5:15,q:`Der Film beginnt um ${f(h,m)} und dauert ${d} Minuten. Stelle die Uhr auf das Ende des Films.`,h:'Rechne zuerst bis zur nächsten vollen Stunde. Dann rechnest du den Rest dazu.'})}));
+zP.push(fxg(l=>{ /* Geld legen */
+ let D,x,q;
+ if(l==0){D=[100,50,10];x=10*R(3,29);q=`Lege genau ${ZE(x)} auf den Tisch.`}
+ else if(l==1){D=[200,100,50,20,10,5];x=5*R(10,80);q=`Lege genau ${ZE(x)} auf den Tisch.`}
+ else{D=[500,200,100,50,20,10,5,2,1];const p=R(105,899),pay=pk([1000,2000].filter(v=>v>p)),n=pay-p;x=n;q=`Ein Buch kostet ${ZE(p)}. Du zahlst mit ${pay/100} €. Lege das Rückgeld auf den Tisch.`}
+ return coinTask({den:D,target:x,q,h:'Beginne mit der größten Münze, die noch passt. Danach kommt der Rest.'})}));
+zP.push(fxg(l=>{ /* Mit wenigen Münzen */
+ const D=[200,100,50,20,10],x=10*R(l==0?4:7,l==0?19:39);let r=x,n=0;for(const c of D)while(r>=c){r-=c;n++}
+ return coinTask({den:D,target:x,maxN:n+(l==0?1:0),q:`Lege ${ZE(x)} mit höchstens ${n+(l==0?1:0)} ${n+(l==0?1:0)==1?'Münze':'Münzen'}.`,h:'Nimm möglichst große Münzen. Zwei Euro, dann ein Euro, dann 50 Cent …'})}));
+zP.push(fxg(l=>{ /* Lineal */
+ let t,txt,o;
+ if(l==0){const c=R(3,12);t=c*10;txt=`${c} cm`;o={step:10,nudge:[-10,10]}}
+ else if(l==1){const c=R(2,11);t=c*10+5;txt=`${c} cm 5 mm`;o={step:5,nudge:[-10,-5,5,10]}}
+ else{const c=R(2,11),mm=R(1,9);t=c*10+mm;txt=`${c} cm ${mm} mm`;o={step:1,nudge:[-10,-1,1,10]}}
+ return nlTask({...o,ruler:1,min:0,max:120,minor:1,major:10,target:t,say:nlSay,nlab:nlLab,q:`Zeichne eine Linie, die ${txt} lang ist. Ziehe den roten Stift an die richtige Stelle am Lineal.`,h:'Lege den Anfang der Linie an die Null. Jeder große Strich ist 1 cm. Zwischen zwei Zentimetern liegen 10 Millimeter.'})}));
+/* Planet 3: Knobelix */
+knP.push(fxg(l=>{ /* Malaufgabe als Rechteck */
+ let a,b,q,tst,ans,sol,h='In einer Reihe liegen die Felder nebeneinander. Die Reihen liegen untereinander.';
+ if(l==0){a=R(2,4);b=R(2,5);q=`Zeichne ein Rechteck aus ${a} Reihen mit je ${b} Feldern.`;tst=(r,c)=>r==a&&c==b?true:(r==b&&c==a?'Du hast Reihen und Felder vertauscht. Schau noch einmal genau hin.':false);ans=`${a} Reihen mit je ${b} Feldern`;sol=[a,b]}
+ else if(l==1){do{a=R(3,7);b=R(3,8)}while(a==b);q=`Zeichne die Malaufgabe ${a} · ${b} als Rechteck: ${a} Reihen, in jeder Reihe ${b} Felder.`;tst=(r,c)=>r==a&&c==b?true:(r==b&&c==a?'Das ist die Tauschaufgabe. Hier sollen es '+a+' Reihen sein.':false);ans=`${a} Reihen mit je ${b} Feldern`;sol=[a,b]}
+ else{do{a=R(2,7);b=R(3,8)}while(a==b);q=`Zeichne ein Rechteck für die Tauschaufgabe zu ${a} · ${b}.`;tst=(r,c)=>r==b&&c==a?true:(r==a&&c==b?'Das ist die Aufgabe selbst. Bei der Tauschaufgabe tauschen die Zahlen die Plätze.':false);ans=`${b} Reihen mit je ${a} Feldern`;sol=[b,a];h='Die Tauschaufgabe zu 3 · 4 ist 4 · 3. Im Rechteck werden Reihen und Felder pro Reihe vertauscht.'}
+ return gridTask({q,h,test:tst,ans,sol})}));
+knP.push(fxg(l=>{ /* Rechteck mit Maßen / Umfang */
+ let w=R(3,9),hh=R(2,7),q,tst,ans,sol;if(w==hh)hh--;
+ if(l==0){q=`Zeichne ein Rechteck, das ${w} cm lang und ${hh} cm breit ist. (1 Kästchen sind 1 cm)`;tst=(r,c)=>c==w&&r==hh?true:(r==w&&c==hh?'Das Rechteck liegt gedreht. Lang ist die waagerechte Seite.':false);ans=`${w} Felder lang, ${hh} Felder breit`;sol=[hh,w]}
+ else if(l==1){const U=2*(w+hh);q=`Zeichne ein Rechteck mit dem Umfang ${U} cm. Es ist ${w} cm lang. (1 Kästchen sind 1 cm)`;tst=(r,c)=>c==w&&2*(c+r)==U?true:(2*(c+r)==U?'Der Umfang stimmt, aber die Länge nicht.':(c==w?'Die Länge stimmt, aber der Umfang nicht.':false));ans=`${w} cm lang und ${hh} cm breit (Umfang ${U} cm)`;sol=[hh,w]}
+ else{const U=2*(w+hh);q=`Zeichne ein Rechteck mit dem Umfang ${U} cm. Eine Seite ist ${hh} cm lang. (1 Kästchen sind 1 cm)`;tst=(r,c)=>2*(r+c)==U&&(r==hh||c==hh)?true:(2*(r+c)==U?'Der Umfang stimmt, aber keine Seite ist '+hh+' cm lang.':false);ans=`${w} cm und ${hh} cm Seitenlänge (Umfang ${U} cm)`;sol=[hh,w]}
+ return gridTask({q,h:'Der Umfang ist die Länge aller vier Seiten zusammen. Gegenüberliegende Seiten sind gleich lang.',test:tst,ans,sol})}));
+knP.push(fxg(l=>{ /* Genau n Felder */
+ const n=pk(l==0?[6,8,10,12]:l==1?[12,15,16,18,20,24]:[24,28,30,32,36]);let sol=null;for(let r=2;r<=8&&!sol;r++)if(n%r==0&&n/r>=2&&n/r<=10)sol=[r,n/r];
+ return gridTask({q:`Zeichne ein Rechteck aus genau ${n} Feldern. Beide Seiten sollen länger als 1 Feld sein.`,h:`Suche eine Malaufgabe mit dem Ergebnis ${n}. Die Zahlen der Aufgabe sind die Seiten des Rechtecks.`,test:(r,c)=>r*c==n&&r>1&&c>1?true:(r*c==n?'Eine Seite hat nur 1 Feld. Probiere ein anderes Rechteck.':(r*c<n?`Das sind erst ${r*c} Felder. Es fehlen noch Felder.`:`Das sind ${r*c} Felder. Das ist zu viel.`)),ans:`zum Beispiel ${sol[0]} Reihen mit je ${sol[1]} Feldern`,sol})}));
+knP.push(fxg(l=>{ /* Spiegelbild */
+ const[RR,H,N]=l==0?[4,3,4]:l==1?[5,4,6]:[6,5,9],L=new Set,k=(r,c)=>r+','+c;L.add(k(R(0,RR-1),H-1));
+ for(let i=0;i<500&&L.size<N;i++){const[r,c]=pk([...L]).split(',').map(Number),[dr,dc]=pk([[1,0],[-1,0],[0,-1],[0,-1]]),nr=r+dr,nc=c+dc;if(nr>=0&&nr<RR&&nc>=0&&nc<H)L.add(k(nr,nc))}
+ return symTask({rows:RR,half:H,left:L,q:'Spiegle das Bild an der roten Linie. Male die rechte Seite so an, dass beide Hälften gleich aussehen.',h:'Ein Feld direkt neben der roten Linie hat ein Spiegelfeld direkt auf der anderen Seite. Zähle die Felder von der Linie aus.'})}));
+knP.push(fxg(l=>{ /* Säulendiagramm */
+ const S=[['Tier',['Hund','Katze','Hase','Fisch','Vogel'],'Stimmen'],['Obst',['Äpfel','Birnen','Kirschen','Bananen','Trauben'],'Kinder'],['Sport',['Fußball','Schwimmen','Turnen','Tennis','Radfahren'],'Kinder'],['Essen',['Pizza','Nudeln','Suppe','Salat','Pommes'],'Stimmen']],s=pk(S),n=l==0?3:l==1?4:5,mx=l==0?6:l==1?8:10;
+ const vals=[];while(vals.length<n){const v=R(1,mx);if(l==2||!vals.includes(v))vals.push(v)}
+ const c=sh(s[1]).slice(0,n).map((x,i)=>[x,vals[i]]);
+ const tb=`<table class="dt"><tr><th>${s[0]}</th><th>${s[2]}</th></tr>${c.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`;
+ return barTask({cats:c,max:l==0?8:10,v:tb,q:'Baue das Säulendiagramm zur Tabelle.',h:'Die Zahl in der Tabelle sagt, wie hoch die Säule ist. Zähle die Kästchen von unten.'})}));
+
+/* ===================== Dienes-Aufgaben (Planet Rechni) ===================== */
+const dsp=n=>[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10];
+const dval=c=>c[0]*1000+c[1]*100+c[2]*10+c[3];
+const dwhy='Hunderter sind die blauen Platten, Zehner die grünen Stangen, Einer die gelben Würfel. 10 gleiche Blöcke sind so viel wie 1 größerer Block.';
+/* --- Bauen --- */
+rP.push(Object.assign(fxg(l=>{
+ let tg,q,n;
+ if(l==0){n=100*R(1,5)+10*R(1,5)+R(1,5);q=`Baue die Zahl ${n} mit dem Material. Tippe unten auf die Blöcke.`}
+ else if(l==1){n=pk([()=>100*R(1,9)+R(1,9),()=>100*R(1,9)+10*R(1,9),()=>100*R(1,9)+10*R(1,9)+R(1,9),()=>100*R(1,9)+10*R(1,9)+R(1,9)])();q=pk([`Baue die Zahl ${n}.`,`Baue die Zahl ${nw3(n)}.`])}
+ else{const m=pk([()=>{const x=100*R(1,4)+10*R(1,4)+R(1,4);return[x*2,`Baue das Doppelte von ${x}.`]},()=>{const x=2*(50*R(1,9)+5*R(1,9)+R(1,4)*2);return[x/2,`Baue die Hälfte von ${x}.`]},()=>{const x=100*R(1,8)+10*R(1,8)+R(1,9);return[x+10,`Baue die Zahl, die um 10 größer ist als ${x}.`]},()=>{const x=100*R(2,9)+10*R(1,8)+R(1,9);return[x-100,`Baue die Zahl, die um 100 kleiner ist als ${x}.`]}])();n=m[0];q=m[1]}
+ tg=[0,...dsp(n).slice(1)];
+ return pvTask({start:[0,0,0,0],target:tg,add:true,rm:true,q,h:'Beginne bei den Hunderten. Eine Zahl besteht aus Hundertern, Zehnern und Einern, zum Beispiel 354 = 3 blaue Platten, 5 grüne Stangen und 4 gelbe Würfel.',ans:`${tg[1]} Hunderter, ${tg[2]} Zehner, ${tg[3]} Einer`})}),{dn:1}));
+/* --- Plus mit Bündeln (Übertrag) --- */
+rP.push(Object.assign(fxg(l=>{
+ let a,b,x=0;
+ for(let k=0;k<4000;k++){a=R(101,899);b=R(101,Math.min(899,999-a));if(a+b>=1000)continue;
+  const ae=a%10,be=b%10,az=Math.floor(a/10)%10,bz=Math.floor(b/10)%10,ce=ae+be>=10?1:0,cz=az+bz+ce>=10?1:0,n=ce+cz;
+  if(l==0&&ce==1&&cz==0&&az+bz<9)break;if(l==1&&n==1)break;if(l==2&&n==2)break}
+ const A=dsp(a),B=dsp(b),st=[0,A[1]+B[1],A[2]+B[2],A[3]+B[3]],tg=[0,...dsp(a+b).slice(1)];
+ return pvTask({start:st,target:tg,ex:true,q:`Rechne ${a} + ${b}. Beide Zahlen liegen schon zusammen auf der Tafel. Tausche 10 gleiche Blöcke gegen einen größeren Block, bis es nicht mehr geht.`,h:'10 Einer sind 1 Zehner, und 10 Zehner sind 1 Hunderter. Fange bei den Einern an. Das Ergebnis ist die Zahl auf der Tafel.',ans:`${a+b}: ${tg[1]} Hunderter, ${tg[2]} Zehner, ${tg[3]} Einer`})}),{dn:1}));
+/* --- Minus mit Entbündeln --- */
+rP.push(Object.assign(fxg(l=>{
+ let a,b;
+ for(let k=0;k<4000;k++){a=R(201,999);b=R(11,a-100);const ae=a%10,be=b%10,az=Math.floor(a/10)%10,bz=Math.floor(b/10)%10,be1=ae<be?1:0,bz1=(az-be1)<bz?1:0,n=be1+bz1;
+  if(be1&&az==0)continue;if(a<=b)continue;
+  if(l==0&&n==0&&bz>0&&be>0&&b<a-100)break;if(l==1&&n==1)break;if(l==2&&n==2&&az>=2)break}
+ const A=dsp(a),tg=[0,...dsp(a-b).slice(1)];
+ return pvTask({start:[0,A[1],A[2],A[3]],target:tg,rm:true,ex:true,show:r=>`Weggenommen: ${r} von ${b}`,rmMsg:r=>r<b?`Du hast erst ${r} weggenommen. Es sollen ${b} sein.`:`Du hast schon ${r} weggenommen. Es sollen nur ${b} sein.`,
+  q:`Rechne ${a} − ${b}. Tippe auf Blöcke, um sie wegzunehmen. Wenn Blöcke fehlen, tausche einen größeren Block in kleine Blöcke um.`,h:'Nimm erst die Hunderter, dann die Zehner, dann die Einer weg. Fehlen Einer, tausche 1 Zehner gegen 10 Einer.',ans:`${a-b}: ${tg[1]} Hunderter, ${tg[2]} Zehner, ${tg[3]} Einer`})}),{dn:1}));
+/* --- Umwandeln / Tauschen --- */
+rP.push(Object.assign(fxg(l=>{
+ const v=l==0?pk([0,1]):l==1?pk([1,2]):pk([2,3]);let o;
+ if(v==0){const z=R(1,5),e=R(1,6);o={start:[0,0,z,e],target:[0,0,z-1,e+10],q:'Tausche eine Zehnerstange gegen Einerwürfel.',h:'1 Zehner sind 10 Einer. Tippe auf den Tauschknopf, bei dem von der grünen Stange ein Pfeil zu den gelben Würfeln zeigt.',ans:'1 Zehner weniger, dafür 10 Einer mehr'}}
+ else if(v==1){const h=R(1,2),z=R(0,4);o={start:[0,h,z,0],target:[0,0,10*h+z,0],q:`Zeige ${100*h+10*z} nur mit Zehnerstangen.`,h:'1 Hunderter sind 10 Zehner. Tausche jede blaue Platte gegen grüne Stangen.',ans:`${10*h+z} Zehner`}}
+ else if(v==2){let H,Z,E,n;do{H=R(1,6);Z=R(0,8)+R(10,15);E=R(0,9)+R(10,19);n=100*H+10*Z+E}while(n>=1000);const tg=[0,...dsp(n).slice(1)];o={start:[0,H,Z,E],target:tg,q:`Auf der Tafel liegen ${H} Hunderter, ${Z} Zehner und ${E} Einer. Zeige dieselbe Zahl mit möglichst wenigen Blöcken.`,h:'Tausche immer 10 gleiche Blöcke gegen einen größeren Block. Fange bei den Einern an.',ans:`${n}: ${tg[1]} Hunderter, ${tg[2]} Zehner, ${tg[3]} Einer`}}
+ else{const s=pk([[0,10,0,0],[0,9,10,0],[0,9,9,10],[0,8,20,0]]);o={start:s,target:[1,0,0,0],T:true,q:'Auf der Tafel liegt Material für 1000. Zeige 1000 mit nur einem Block.',h:'10 Hunderter sind 1 Tausender, der rote Würfel. Bündle von rechts nach links.',ans:'1 Tausender'}}
+ o.ex=true;return pvTask(o)}),{dn:1}));
+/* --- Ablesen und Vergleichen (statische Bilder) --- */
+rP.push(l=>{let c;if(l==0)c=[0,R(1,5),R(1,5),R(1,5)];else if(l==1)c=[0,R(1,9),R(0,9),R(0,9)];else c=[0,R(1,6),R(0,9),R(0,9)];const n=dval(c);
+ return IN('Welche Zahl ist mit dem Material dargestellt? (nur die Zahl)',n,'Zähle die Platten (Hunderter), Stangen (Zehner) und Würfel (Einer). Schreibe die Zahlen nebeneinander.',{v:dnPic(c)})});
+rP.push(l=>{let c;if(l==0)c=[0,R(1,5),R(1,5),R(1,5)];else if(l==1)c=[0,R(1,9),R(0,9),R(0,9)];else c=[0,R(1,9),R(0,9),R(0,9)];
+ return INS('Lies die Stellenwerttafel ab.',['Hunderter: ',{a:c[1]},'   Zehner: ',{a:c[2]},'   Einer: ',{a:c[3]}],'Die blauen Platten sind Hunderter. Die grünen Stangen sind Zehner. Die gelben Würfel sind Einer.',{v:dnPic(c)})});
+rP.push(l=>{let c;if(l==0)c=[0,0,R(2,9),R(1,9)];else if(l==1)c=[0,R(1,6),R(1,6),R(10,15)];else c=[0,R(1,6),R(10,15),R(10,16)];
+ return IN(l==0?'Welche Zahl ist mit dem Material dargestellt? (nur die Zahl)':'Welche Zahl ergibt das Material zusammen? Denke daran: 10 gleiche Blöcke sind ein größerer Block. (nur die Zahl)',dval(c),l==0?'Zähle die Zehner und die Einer.':'Rechne alles zusammen: Hunderter mal 100, Zehner mal 10 und die Einer dazu.',{v:dnPic(c)})});
+rP.push(l=>{let a,b;do{if(l==0){a=[0,R(1,9),R(0,9),R(0,9)];b=[0,R(1,9),R(0,9),R(0,9)]}else if(l==1){const h=R(1,9);a=[0,h,R(0,9),R(0,9)];b=[0,h,R(0,9),R(0,9)]}else{const h=R(1,9),z=R(0,9);a=[0,h,z,R(0,9)];b=[0,h,z,R(0,9)]}}while(dval(a)==dval(b)||(l==0&&a[1]==b[1]));
+ const big=R(0,1),A=dval(a)>dval(b);const mx=big?(A?'A':'B'):(A?'B':'A');
+ return MC(`Welche Zahl ist ${big?'größer':'kleiner'}? Material A oder Material B?`,mx,['A','B'].filter(x=>x!==mx),'Vergleiche zuerst die Platten, dann die Stangen, dann die Würfel.',{v:`<div class="dncmp">${dnPic(a,{lab:'A',small:1})}${dnPic(b,{lab:'B',small:1})}</div>`})});
+rP.push(l=>{
+ if(l==0){const h=R(1,8),z=R(1,8);return IN('Wie viele Zehnerstangen fehlen bis zum nächsten vollen Hunderter? (nur die Zahl)',9-z+1,'Ein Hunderter hat 10 Zehner. Wie viele Stangen liegen schon da?',{v:dnPic([0,h,z,0])})}
+ if(l==1){const h=R(1,8),z=R(1,8),e=R(1,9);return IN('Wie viele Einer fehlen bis zum nächsten vollen Zehner? (nur die Zahl)',10-e,'Ein Zehner hat 10 Einer. Wie viele Würfel liegen schon da?',{v:dnPic([0,h,z,e])})}
+ const h=R(1,8),z=R(0,8),e=R(0,9),n=100*h+10*z+e;return IN('Wie viel fehlt bis 1000? (nur die Zahl)',1000-n,'Ergänze zuerst bis zum nächsten Zehner, dann bis zum nächsten Hunderter, dann bis 1000.',{v:dnPic([0,h,z,e])})});
+})();
+/* ===== Strand: neue Aufgaben auf die Planeten verteilen ===== */
+(()=>{
+ const key=f=>{try{const t=f(1);if(!t)return'';
+  if(t.t=='fx'){
+   if(t.fx=='nl')return/startest/.test(t.q)?'nlcalc':/Mitte/.test(t.q)?'nlmid':'nlset';
+   if(t.fx=='pv'){const q=t.q;return t.cfg.add?'pvbuild':/^Rechne .* \+ /.test(q)?'pvplus':/^Rechne .* − /.test(q)?'pvminus':'pvex'}
+   if(t.fx=='pick')return/Zwanzigerfeld/.test(t.q)?'pickframe':/Kreis|Streifen/.test(t.q)?'pickfrac':'pickitems';
+   if(t.fx=='tiles')return/Muster/.test(t.q)?'tilepat':/Zahlenfolge/.test(t.q)?'tilenum':'tilex';
+   return t.fx}
+  if(t.v&&String(t.v).includes('dnp'))return'dnstatic';return''}catch(e){return''}};
+ const all=[...rP,...zP,...knP].map(f=>[key(f),f]).filter(x=>x[0]);
+ const take=(...ks)=>all.filter(x=>ks.includes(x[0])).map(x=>x[1]);
+ const into=(arr,fs)=>fs.forEach(f=>{if(!arr.includes(f))arr.push(f)});
+ into(z0,take('nlset','nlmid','dnstatic','pvbuild','pvex','tilenum','pickframe'));
+ into(z1,take('nlcalc','pvplus','pvminus','pvex','pickframe'));
+ into(z2,take('coin','pickitems',...(FXKL==4?['pickfrac']:[])));
+ into(z3,take('grid','sym','pickfrac','tilepat'));
+ into(z5,take('clock','coin','ruler'));
+ into(z6,take('bars'));
+ if(FXKL==3){ /* Brüche: ein Ganzes teilen */
+  const FI=[['🍎','Äpfeln'],['⭐','Sternen'],['🐟','Fischen'],['🍪','Keksen'],['🎈','Luftballons']];
+  const fr3=fxg(l=>{const n=pk(l==0?[2,4]:l==1?[3,5,6,8]:[2,3,4,5,6]);
+   if(l==0)return pickTask({n,layout:'circle',k:1,q:`Färbe ${fxFr(1,n)} (1/${n}) des Kreises.`,h:'Der Kreis ist in gleich große Teile geteilt. Ein Teil davon ist ein '+fxFrN[n]+'.',ans:'1 von '+n+' Teilen',lab:'Kreis',show:x=>`Gefärbt: ${x} von ${n}`});
+   if(l==1)return pickTask({n,layout:'bar',k:1,q:`Färbe ${fxFr(1,n)} (1/${n}) des Streifens.`,h:'Teile den Streifen in '+n+' gleich große Teile. Ein Teil ist ein '+fxFrN[n]+'.',ans:'1 von '+n+' Teilen',lab:'Streifen',show:x=>`Gefärbt: ${x}`});
+   const it=pk(FI),tot=n*R(2,4);return pickTask({n:tot,layout:'items',em:it[0],k:tot/n,q:`Tippe ${fxFr(1,n)} der ${tot} ${it[1]} an.`,h:`Teile die ${tot} ${it[1]} in ${n} gleiche Gruppen. Eine Gruppe ist ${fxFr(1,n)}.`,ans:`${tot/n} von ${tot}`,lab:it[1],show:x=>`Angetippt: ${x}`})});
+  z3.push(fr3);z2.push(fr3)}
+ if(FXKL>=3){ /* Beutel mit Kugeln: Chance festlegen */
+  const bag=fxg(l=>{const n=pk(l==0?[4,5,8,10]:[10,12,20]),k=l==0?pk([1,2,3].filter(x=>x<n)):R(2,n-2);
+   return pickTask({n,layout:'items',em:'🔴',k,q:`In einen Beutel kommen ${n} Kugeln. Die Chance auf Rot soll ${k} von ${n} sein. Tippe so viele Kugeln an, wie rot sein sollen.`,h:`„${k} von ${n}“ heißt: Von ${n} Kugeln sind ${k} rot. Die anderen Kugeln haben eine andere Farbe.`,ans:`${k} rote Kugeln`,lab:'Kugeln',show:x=>`Rot: ${x} von ${n}`,say:'Tippe die Kugeln an, die rot sein sollen.'})});
+  z6.push(bag)}
+})();
+
 const PL=[
 {n:'Muschelbank',e:'🐚',c:'#ff9db0',f:'Zahlen und Operationen',d:'Zahlen und Stellenwerte',g:l=>draw(z0,l,5)},
 {n:'Sandburg-Werkstatt',e:'🏰',c:'#ffe07a',f:'Zahlen und Operationen',d:'Rechnen und Rechenwege',g:l=>draw(z1,l,5)},
@@ -1212,7 +1834,7 @@ function sun(){if(!sunOpen()){$('#lk').innerHTML='🔒 Der Leuchtturm ist noch v
  const cnt={};P=-1;LV=0;T=sh([...draw(smP,0,3,cnt),...draw(sdP,0,3,cnt)]).map(norm);I=0;PT=0;RS=[];show()}
 
 function lv(i){P=i;const p=PL[i];M.innerHTML=`<div class="bar"><button class="sec bkb" onclick="map()">⬅ Zur Karte</button><b class="bt">${p.n}<small>${p.f}</small></b></div><div class="lvh"><div class="bigpl"><div class="gw" style="${gl(i)}">${pic(i)}</div></div><div><h1>${p.n}</h1><p>${p.f}: ${p.d}</p></div></div><div class="card lvc2" style="--pc:${p.c||'#ffd23f'}"><h2>Wähle deine Stufe</h2><div class="lvl">${L.map((x,l)=>`<button class="lvb" onclick="go(${l})"><span class="lvi">${LC[l]}</span><b>${x}</b><span class="lvs" aria-label="${st(i,l)} von 3 Sternen">${stars(st(i,l))}</span></button>`).join('')}</div><p><small>Du kannst jede Stufe so oft üben, wie du möchtest. Die Aufgaben ändern sich dabei.</small></p></div>`}
-const norm=t=>{t={...t};if(t.o)t.o=sh(t.o);
+const norm=t=>{if(t.t=='fx')return t;t={...t};if(t.o)t.o=sh(t.o);
  if((t.t=='dd'||t.t=='img')&&!t.ns)t.it=sh(t.it);
  if(t.t=='ord'){let a,n=0;do{a=sh(t.it);n++}while(n<20&&a.length>1&&a.every((x,i)=>x==t.s[i]));t.it=a}
  if(t.t=='mem')t.cards=sh(t.pr.flatMap((p,i)=>[{i,s:p[0]},{i,s:p[1]}]));
@@ -1225,8 +1847,9 @@ const fb=h=>{const e=$('#fb');if(!e)return;e.innerHTML=h;e.className=/^✅/.test
 const num=a=>/^\d+$/.test(String(a).split('|')[0])?'inputmode="numeric"':'';
 function show(){const t=T[I];tr=0;sel=null;pl={};sq=[];ms=new Set();clearTimeout(mt);
  M.innerHTML=`<div class="bar"><button class="sec bkb" onclick="${P<0?'map()':'lv('+P+')'}">⬅ Zurück</button><span class="bpl">${P<0?'<span class="pic"><span class="emo">💡</span></span>':pic(P)}</span><b class="bt">${P<0?'Leuchtturm':PL[P].n}<small>Aufgabe ${I+1} von ${T.length}</small></b><span class="pts">⭐ ${PT} Punkte</span></div><div class="prog" role="progressbar" aria-valuenow="${Math.round(I*100/T.length)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${I*100/T.length}%"></i></div><div class="card q" style="--pc:${P<0?'#ffd23f':(PL[P].c||'#ffd23f')}"><div class="qt"><button onclick="say()">🔊 Vorlesen</button><button onclick="tip()">💡 Tipp</button></div>${t.tx?(t.hid?`<details class="tx" id="dtx"><summary>📖 Text noch einmal lesen</summary><p>${t.tx}</p></details>`:`<p class="tx">${t.tx}</p>`):''}<h2>${t.q}</h2>${t.v||''}<div id="a">${ui(t)}</div><p id="fb" role="status" aria-live="polite"></p><p id="nx"></p></div>`;
- scrollTo(0,0);if(t.init)t.init();const i=$('#in')||$('.ins');if(i)i.focus()}
+ scrollTo(0,0);if(t.t=='fx'){t.locked=false;t.init($('#fxh'))}else if(t.init)t.init();const i=$('#in')||$('.ins');if(i)i.focus()}
 function ui(t){
+ if(t.t=='fx')return`<div id="fxh"></div><button onclick="chk()">✔ Prüfen</button>`;
  if(t.t=='cx')return t.html()+(t.nochk?'':'<p><button onclick="chk()">✔ Prüfen</button></p>');
  if(t.t=='mc')return`<div class="opts n${t.o.length}">${t.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${o}</button>`).join('')}</div>`;
  if(t.t=='in')return`<input id="in" ${nin()} maxlength="9" aria-label="Deine Antwort" onkeydown="if(event.key=='Enter')chk()"><button onclick="chk()">✔ Prüfen</button>${npad(hasC(t.a))}`;
@@ -1285,24 +1908,26 @@ function pairsDone(mis){tr=mis>2?1:0;fin(true,'','')}
 function pick(k){const t=T[I],ok=t.o[k]==t.a;if(!ok){const bb=document.querySelectorAll('.opt')[k];bb.disabled=true;bb.classList.add('bad')}fin(ok,t.a,t.o[k])}
 const eq=(v,a,cs)=>a.split('|').some(x=>cs?v==x:v.toLowerCase()==x.toLowerCase());
 function chk(){const t=T[I];let ok,ans,g;
- if(t.t=='cx'){const r=t.chk();if(r.msg)return fb(r.msg);ok=r.ok;ans=r.ans;g=r.g;if(!ok&&t.fix)t.fix()}
+ if(t.t=='fx'){const r=t.chk();if(r.empty)return fb(r.empty);FXM=r.ok?'':r.msg;ok=r.ok;ans=r.ans;g=r.g}
+ else if(t.t=='cx'){const r=t.chk();if(r.msg)return fb(r.msg);ok=r.ok;ans=r.ans;g=r.g;if(!ok&&t.fix)t.fix()}
  else if(t.t=='in'){const v=$('#in').value.trim();if(!v)return fb('Schreibe zuerst deine Antwort auf. ✏️');g=v;ans=t.a.split('|')[0];ok=eq(v,t.a,t.cs)}
  else if(t.t=='ins'){const v=[...document.querySelectorAll('.ins')].map(i=>i.value.trim());if(v.some(x=>!x))return fb('Fülle zuerst alle Lücken aus. ✏️');g=v.join(', ');ans=t.ans.map(a=>a.split('|')[0]).join(', ');ok=v.every((x,i)=>eq(x,t.ans[i]))}
  else if(t.t=='ord'){if(sq.length<t.it.length)return fb('Lege zuerst alle Karten in die Reihe. 😊');const w=sq.map(k=>t.it[k]);ok=w.every((x,i)=>x==t.s[i]);g=w.join(' → ');ans=t.s.join(' → ');if(!ok){let n=0;while(n<w.length&&w[n]==t.s[n])n++;sq=sq.slice(0,n);redo()}}
  else if(t.t=='img'){if(!ms.size)return fb('Tippe zuerst auf mindestens ein Feld. 👆');const good=t.it.map((x,k)=>x[2]?k:-1).filter(k=>k>=0),bad=[...ms].filter(k=>!good.includes(k));ok=!bad.length&&good.every(k=>ms.has(k));g=[...ms].map(k=>plain(t.it[k][1])).join(', ');ans=good.map(k=>plain(t.it[k][1])).join(', ');if(!ok){bad.forEach(k=>ms.delete(k));redo()}}
  else{if(Object.keys(pl).length<t.it.length)return fb('Sortiere zuerst alle Felder ein! 😊');const bad=t.it.map((x,k)=>k).filter(k=>pl[k]!==t.it[k][1]);ok=!bad.length;g=bad.map(k=>t.it[k][0]).join(', ');bad.forEach(k=>delete pl[k]);ans=t.it.map(x=>x[0]+' → '+t.b[x[1]]).join('<br>');if(!ok)redo()}
- fin(ok,ans,g)}
-function lock(){const t=T[I];document.querySelectorAll('#a button,#a input').forEach(b=>b.disabled=true);document.querySelectorAll('.opt').forEach(b=>{if(b.textContent==t.a)b.classList.add('good')});if(t.t=='img')document.querySelectorAll('.im').forEach(b=>{if(t.it[+b.dataset.k][2])b.classList.add('good')});$('#nx').innerHTML=`<button class="big" onclick="nxt()">${I<T.length-1?'Weiter ➡':'Fertig 🏁'}</button>`;$('#nx button').focus()}
+ fin(ok,ans,g);FXM=''}
+let FXM='';
+function lock(){const t=T[I];if(t.t=='fx')t.locked=true;document.querySelectorAll('#a button,#a input').forEach(b=>b.disabled=true);document.querySelectorAll('.opt').forEach(b=>{if(b.textContent==t.a)b.classList.add('good')});if(t.t=='img')document.querySelectorAll('.im').forEach(b=>{if(t.it[+b.dataset.k][2])b.classList.add('good')});$('#nx').innerHTML=`<button class="big" onclick="nxt()">${I<T.length-1?'Weiter ➡':'Fertig 🏁'}</button>`;$('#nx button').focus()}
 function fin(ok,ans,g){const t=T[I];tr++;if(!isAd()){if(ok||tr>1)U.n++;if(ok&&tr==1)U.r++;if(!ok)U.f.push({p:P,l:LV,q:plain(t.q).slice(0,90),a:plain(String(ans).replace(/<br>/g,'; ')),g:g||''});U.f=U.f.slice(-80);save()}
  if(ok){const p=tr==1?10:5;PT+=p;RS.push(tr);fb(`✅ ${['Super!','Toll gemacht!','Richtig!','Spitze!'][R(0,3)]} +${p} Punkte`);lock()}
- else if(tr==1)fb('🤔 Das war noch nicht richtig. Aus Fehlern lernt man! Versuche es noch einmal. Der Tipp 💡 hilft dir.');
- else{RS.push(0);fb(`Das war knifflig! Die richtige Lösung:<br><b>${ans}</b><br>💡 ${t.h}`);lock()}}
+ else if(tr==1)fb(FXM?'🤔 '+FXM+' Du darfst es noch einmal versuchen. Der Tipp 💡 hilft dir.':'🤔 Das war noch nicht richtig. Aus Fehlern lernt man! Versuche es noch einmal. Der Tipp 💡 hilft dir.');
+ else{RS.push(0);if(t.t=='fx'&&t.rv)t.rv();fb(`Das war knifflig! Die richtige Lösung:<br><b>${ans}</b><br>💡 ${t.h}`);lock()}}
 function nxt(){I++;I<T.length?show():res()}
 function tip(){fb('💡 '+T[I].h)}
 const optsOf=t=>t.t=='cx'?(t.say||[]):t.o?t.o:t.t=='dd'?t.it.map(x=>x[0]):t.t=='img'?t.it.map(x=>x[1]):t.t=='ord'?t.it:t.t=='mat'?[...t.pr.map(p=>p[0]),...t.rt.map(i=>t.pr[i][1])]:[];
 function speak(txt){if(!('speechSynthesis' in window)){return fb('Vorlesen geht in diesem Browser leider nicht. Bitte lies selbst oder lass dir vorlesen. 📖')}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=.85;speechSynthesis.speak(u)}
-function say(){const t=T[I],o=optsOf(t),extra=t.parts?' '+t.parts.map(p=>typeof p=='string'?p:' Lücke ').join(''):'',d=$('#dtx'),tx=t.tx&&(!t.hid||(d&&d.open))?t.tx:'';
+function say(){const t=T[I],o=optsOf(t),extra=t.sy?' '+t.sy:t.parts?' '+t.parts.map(p=>typeof p=='string'?p:' Lücke ').join(''):'',d=$('#dtx'),tx=t.tx&&(!t.hid||(d&&d.open))?t.tx:'';
  speak(plain(tx+' '+t.q+extra+(o.length?'. Felder: '+o.join(', '):'')).replace(/\+/g,' plus ').replace(/−/g,' minus ').replace(/=/g,' gleich ').replace(/€/g,' Euro ').replace(/_+/g,' Lücke ').replace(/×/g,' mal ').replace(/ : /g,' geteilt durch '))}
 function res(){const mx=T.length*10,s=PT>=mx*.9?3:PT>=mx*.6?2:PT>=mx*.3?1:0;POPQ=[];
  if(P>=0){const b0=nParts(total());D[''+P+LV]=Math.max(st(P,LV),s);U.c[P]=1;save();for(let k=b0;k<nParts(total());k++)POPQ.push(k)}
