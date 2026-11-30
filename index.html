@@ -1310,15 +1310,15 @@ async function status(){
   else set('','Offline nutzen','Zum Herunterladen brauchst du gerade eine Internetverbindung.',false,false);
   return}
  // schon einmal geladen: prüfen, ob noch alles da ist und ob es Neues gibt
- var have=await cached(),miss=0;
- if(LIST){LIST.dateien.forEach(function(e){if(!have[url(e[0])])miss++})}
+ var have=await cached(),miss=0,G=(s.g&&s.g.length)?s.g:[];
+ if(LIST){LIST.dateien.forEach(function(e){if(!have[url(e[0])]&&G.indexOf(e[0])<0)miss++})}
  var neu=LIST&&LIST.version!==s.v;
  if(LIST&&(neu||miss)){
   set('upd','Offline nutzen: Update',neu?'Es gibt neue Inhalte. Tippe auf „Aktualisieren“, damit sie auch offline bereitliegen. Schon geladene Audiodateien werden nicht noch einmal geladen.':
    'Es fehlen noch '+num(miss)+' Dateien (z. B. nach einem unterbrochenen Download oder weil das Gerät Speicher freigegeben hat). Tippe auf „Fertig laden“.',neu?'Aktualisieren':'Fertig laden',true);
  }else{
   set('ok','Offline bereit',
-   '✓ Alles liegt offline bereit'+(s.n?' ('+num(s.n)+' Dateien, '+mb(s.b||0)+' MB)':'')+'. Stand: '+(s.t||'')+'.'+(LIST?'':' <i>(Updates kann ich gerade nicht prüfen, weil keine Verbindung besteht.)</i>'),
+   '✓ Alles liegt offline bereit'+(s.n?' ('+num(s.n)+' Dateien, '+mb(s.b||0)+' MB)':'')+'. Stand: '+(s.t||'')+'.'+(LIST?'':' <i>(Updates kann ich gerade nicht prüfen, weil keine Verbindung besteht.)</i>')+(G.length?'<br><b>Hinweis:</b> Auf dem Server (GitHub) fehlen '+num(G.length)+' Dateien, die in der Liste stehen: <b>'+G.slice(0,8).join(', ')+(G.length>8?' …':'')+'</b>. Bitte diese Dateien hochladen. Alles andere funktioniert schon offline.':''),
    LIST?'Auf Updates prüfen':false,true);
  }
 }
@@ -1339,7 +1339,7 @@ async function run(){
   // Audio, das nicht mehr in der Liste steht, aufräumen
   var inL={};L.dateien.forEach(function(e){inL[url(e[0])]=1});
   (await U.keys()).forEach(function(r){if(!inL[r.url])U.delete(r)});
-  var done=0,bytes=0,fail=0,gone=0,all=todo.length,sumB=todo.reduce(function(a,e){return a+(e[1]||20000)},0),i=0;
+  var done=0,bytes=0,fail=0,gone=0,goneL=[],all=todo.length,sumB=todo.reduce(function(a,e){return a+(e[1]||20000)},0),i=0;
   bar.hidden=false;bar.value=0;go.hidden=true;del.hidden=true;
   function show(){var p=sumB?Math.min(99,Math.round(bytes/sumB*100)):0;bar.value=p;
    set('upd','Lädt … '+p+' %','Lädt … <b>'+p+' %</b> ('+num(done)+' von '+num(all)+' Dateien). Bitte den Bildschirm anlassen und diese Seite offen lassen.',false,false)}
@@ -1349,7 +1349,7 @@ async function run(){
    for(var t=0;t<3;t++){
     try{
      var r=await fetch(u,{cache:e[2]==='audio'?'default':'reload'});
-     if(r.status===404){gone++;return}
+     if(r.status===404){gone++;goneL.push(e[0]);return}
      if(!r.ok)throw new Error(r.status);
      await put(c,u,r);return
     }catch(err){if(t===2){fail++;return}await new Promise(function(s){setTimeout(s,600*(t+1))})}
@@ -1360,7 +1360,7 @@ async function run(){
   var mbT=total,nT=L.dateien.length;
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
   var d=new Date(),ts=d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-  if(!fail){sv({v:L.version,n:nT-gone,b:mbT,t:ts})}
+  if(!fail){sv({v:L.version,n:nT-gone,b:mbT,t:ts,g:goneL})}
   else sv({v:old?old.v:'unvollstaendig',n:0,b:0,t:ts});
   await status();
   if(fail)txt.innerHTML='Es konnten <b>'+num(fail)+'</b> Dateien nicht geladen werden (schwache Verbindung?). Tippe auf „Fertig laden“, dann werden nur diese noch geholt.';
