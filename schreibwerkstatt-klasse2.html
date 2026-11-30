@@ -439,8 +439,8 @@ const STN=[
  items:()=>sh([
   OR('Ordne den Bericht.',['Am Montag waren wir im Zoo.','Zuerst sahen wir die Affen.','Dann fütterten wir die Ziegen.','Zum Schluss aßen wir ein Eis.'],'Der Anfang sagt Wann und Wo. Dann folgt alles der Reihe nach.'),
   OR('Ordne: Wie macht man ein Brot mit Butter?',['Zuerst holst du ein Brot.','Dann nimmst du ein Messer.','Danach streichst du Butter auf das Brot.','Zum Schluss isst du es.'],'So steht es in der richtigen Reihenfolge.'),
-  GP('Setze die Wörter ein.',[G('Zuerst','Zum Schluss','Gestern'),' packte ich meine Tasche. ',G('Dann','Zum Schluss','Zuerst'),' ging ich zur Schule. ',G('Zum Schluss','Zuerst','Plötzlich'),' kam ich im Klassenzimmer an.'],'Diese Wörter zeigen die Reihenfolge.'),
-  MC('Welches Wort passt an den Anfang?','Zuerst',['Zum Schluss','Danach'],'Am Anfang steht „Zuerst“.','___ wasche ich meine Hände. Dann esse ich.')
+  GP('Setze die Wörter ein, die die Reihenfolge zeigen.',[G('Zuerst','Weil','Aber'),' packte ich meine Tasche. ',G('Dann','Weil','Aber'),' ging ich zur Schule. ',G('Zum Schluss','Weil','Aber'),' kam ich im Klassenzimmer an.'],'Diese Wörter zeigen die Reihenfolge.'),
+  MC('Welches Wort passt an den Anfang?','Zuerst',['Zum Schluss','Weil'],'Am Anfang steht „Zuerst“.','___ wasche ich meine Hände. Dann esse ich.')
  ])},
 {id:'jagd',h:'red',n:'Fehlerjagd',ic:'🔎',sub:'Großschreiben und Satzzeichen',merk:['Jeder Satz beginnt mit einem <b>Großbuchstaben</b>.','Am Ende steht ein Satzzeichen: ein <b>Punkt</b> ., ein <b>Fragezeichen</b> ? oder ein <b>Ausrufezeichen</b> !'],
  items:()=>sh([
@@ -465,7 +465,7 @@ const STN=[
 /* ---------- Geschichten-Fabrik ---------- */
 {id:'bog',h:'fab',n:'Anfang, Mitte, Ende',ic:'📈',sub:'Wie eine Geschichte gebaut ist',merk:['Eine Geschichte hat einen <b>Anfang</b>, eine <b>Mitte</b> und ein <b>Ende</b>.','Am Anfang: Wer ist dabei? Wo sind sie?','In der Mitte wird es spannend. Am Ende wird alles gut.'],
  items:()=>sh([
-  OR('Ordne die Geschichte.',['Lena sitzt zu Hause und langweilt sich.','Da hört sie ein Kratzen auf dem Dachboden.','Sie öffnet die Tür und sieht ein Eichhörnchen.','Lena bringt es nach draußen.'],'Anfang, Spannung, Höhepunkt, Ende.'),
+  OR('Ordne die Geschichte.',['Lena sitzt zu Hause und langweilt sich.','Da hört sie ein Kratzen auf dem Dachboden.','Sie öffnet die Tür und sieht ein Eichhörnchen.','Lena bringt es nach draußen.'],'Erst kommt der Anfang, dann wird es spannend, am Ende wird alles gut.'),
   CT('Wohin gehört der Satz?',['Anfang','Mitte','Ende'],[['Tim geht mit Opa zum See.',0],['Plötzlich zieht etwas an der Angel!',1],['Zufrieden gehen beide nach Hause.',2]],'Jeder Teil hat seine Aufgabe.'),
   MC('Welcher Satz passt an den Anfang?','Es war einmal ein kleiner Drache, der im Wald wohnte.',['Und dann gingen alle nach Hause.','Das war das Ende.'],'Am Anfang erfährst du, wer dabei ist und wo.'),
   MC('Welcher Satz macht die Geschichte spannend?','Auf einmal wurde es ganz dunkel.',['Es war ein schöner Tag.','Wir gingen heim.'],'Etwas Unerwartetes macht es spannend.')
@@ -480,8 +480,8 @@ const STN=[
  ])},
 {id:'anf',h:'fab',n:'Satzanfänge-Mixer',ic:'🌀',sub:'Nicht immer „Dann“',merk:['Wenn jeder Satz mit „Dann“ anfängt, klingt es langweilig.','Probiere: <b>Zuerst</b>, <b>Danach</b>, <b>Plötzlich</b>, <b>Am Abend</b>.'],
  items:()=>sh([
-  MC('Welcher Satzanfang passt am besten?','Plötzlich',['Dann','Weil'],'„Plötzlich“ zeigt, dass etwas Überraschendes passiert.','Es ist ganz still. ___ klingelt das Telefon.'),
-  GP('Setze verschiedene Satzanfänge ein.',[G('Zuerst','Danach','Gestern'),' packe ich meine Tasche. ',G('Danach','Zuerst','Im Winter'),' ziehe ich meine Schuhe an. ',G('Zum Schluss','Zuerst','Im Zoo'),' schließe ich die Tür.'],'So klingt der Text abwechslungsreich.'),
+  MC('Welcher Satzanfang zeigt, dass etwas Überraschendes passiert?','Plötzlich',['Dann','Weil'],'„Plötzlich“ zeigt, dass etwas Überraschendes passiert.','Es ist ganz still. ___ klingelt das Telefon.'),
+  GP('Setze Satzanfänge ein, die die Reihenfolge zeigen.',[G('Zuerst','Weil','Aber'),' packe ich meine Tasche. ',G('Danach','Weil','Aber'),' ziehe ich meine Schuhe an. ',G('Zum Schluss','Weil','Aber'),' schließe ich die Tür.'],'So klingt der Text abwechslungsreich.'),
   MC('Welcher Text klingt besser?','Am Samstag war ich bei Oma. Zuerst haben wir gebacken. Später haben wir gespielt.',['Dann war ich bei Oma. Dann haben wir gebacken. Dann haben wir gespielt.'],'Die Satzanfänge wechseln.'),
   CT('Zeit oder Ort?',['Zeit','Ort'],[['Am Morgen',0],['Im Wald',1],['Nach der Schule',0],['Hinter dem Haus',1]],'Mit Zeit oder Ort kannst du Sätze beginnen.')
  ])},
@@ -490,7 +490,7 @@ const STN=[
   CT('Welches Gefühl passt?',['froh','traurig','ängstlich'],[['Mia hüpft und lacht laut.',0],['Tom weint leise.',1],['Lena zittert und hält sich fest.',2],['Ben klatscht in die Hände.',0],['Anna lässt den Kopf hängen.',1],['Der Hund versteckt sich unter dem Tisch.',2]],'Man erkennt das Gefühl an dem, was jemand tut.'),
   MC('Welcher Satz zeigt, dass jemand froh ist?','Er springt in die Luft und lacht.',['Er sitzt still und weint.','Er versteckt sich im Schrank.'],'Springen und Lachen zeigen Freude.'),
   MC('Welcher Satz zeigt Angst?','Ihre Hände zittern.',['Sie hüpft vor Freude.','Sie lacht laut.'],'Zittern zeigt Angst.'),
-  GP('Wie fühlt sich Lisa? Setze ein.',['Lisa ',G('weint','lacht','tanzt'),' und ist ',G('traurig','froh','mutig'),'.'],'Weinen zeigt Traurigkeit.')
+  GP('Lisa ist traurig. Was tut sie? Setze ein.',['Lisa ist traurig. Sie ',G('weint','lacht','tanzt'),' leise vor sich hin.'],'Weinen zeigt Traurigkeit.')
  ])},
 {id:'sz',h:'fab',n:'Satzzeichen-Fabrik',ic:'⚙️',sub:'Punkt, Fragezeichen, Ausrufezeichen',merk:['Ein Satz, der etwas sagt, endet mit einem <b>Punkt</b>: .','Eine Frage endet mit einem <b>Fragezeichen</b>: ?','Ein Ausruf oder Befehl endet oft mit einem <b>Ausrufezeichen</b>: !'],
  items:()=>sh([
@@ -531,7 +531,7 @@ const STN=[
  items:()=>sh([
   CT('Höflich oder unhöflich?',['Höflich','Unhöflich'],[['Kannst du mir bitte helfen?',0],['Gib her!',1],['Vielen Dank!',0],['Das ist mir egal.',1]],'Freundliche Wörter machen einen Text höflich.'),
   MC('Welcher Satz ist höflicher?','Darf ich bitte mitspielen?',['Ich spiele mit.','Lass mich mitspielen!'],'Mit „bitte“ klingt es freundlich.'),
-  GP('Setze das höfliche Wort ein.',['Kannst du mir ',G('bitte','sofort','mal'),' helfen? ',G('Danke','Nein','Mal sehen'),'!'],'Bitte und danke sind höfliche Wörter.'),
+  GP('Setze das höfliche Wort ein.',['Kannst du mir ',G('bitte','sofort','endlich'),' helfen? ',G('Danke','Nein','Mal sehen'),'!'],'Bitte und danke sind höfliche Wörter.'),
   MC('Was sagst du, wenn jemand dir etwas schenkt?','Vielen Dank!',['Das will ich nicht.','Gib mehr!'],'Man bedankt sich.')
  ])},
 {id:'ppap',h:'post',n:'Post-Auftrag',ic:'✍️',sub:'Schreibe auf ein Blatt Papier',merk:['Hier schreibst du echte Post, auf <b>ein Blatt Papier</b>.','Denke an Anrede, Text, Gruß und Name.'],

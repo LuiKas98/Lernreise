@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Herzdorf · Klasse 4</title>
+<!--KFAV--><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=2"><link rel="shortcut icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><!--/KFAV-->
+<!--KPWA--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a1040"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lernreise"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script><!--/KPWA-->
+<style>
+:root{--ink:#3a2a4d;--ink2:#6a5a7a;--pk:#ff5c87;--sun:#ffb703;--mint:#27ae72;--sky:#3d9bff;--hc:#ff5c87;--hs:#ffe4ec;--r:26px;--fh:ui-rounded,"Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}html[data-k="1"]{font-size:19px}
+body{margin:0;min-height:100vh;font-family:var(--fh);color:var(--ink);background:linear-gradient(180deg,#dff2ff 0,#f4fbff 38%,#fff6e6 100%);background-attachment:fixed;line-height:1.45;overflow-x:hidden}
+h1,h2,h3{font-family:var(--fh);margin:0;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:4px solid #3d7bff;outline-offset:3px;border-radius:12px}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgfx i{position:absolute;bottom:-40px;font-style:normal;font-size:26px;opacity:.16;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-55vh) translateX(18px) rotate(8deg)}100%{transform:translateY(-115vh) rotate(-8deg)}}
+#app{position:relative;z-index:1}
+/* ---- Kopf ---- */
+#tbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid #fff;box-shadow:0 4px 18px rgba(80,60,120,.1)}
+#tbar .tl,#tbar .tr{flex:1 1 0;min-width:0}#tbar .tr{text-align:right}
+#tbar h1{flex:0 1 auto;font-size:1.25rem;display:flex;align-items:center;gap:8px;text-align:center}
+.tg{width:26px;height:24px;flex:none}
+.ghost{background:#fff;border:3px solid #e8e0f2;border-radius:999px;padding:7px 16px;font-weight:800;text-decoration:none;display:inline-block;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.ghost:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(80,60,120,.15)}
+.ghost.sm{padding:3px 12px;font-size:.85rem;margin-left:6px}
+.who{display:inline-block;background:#fff;border:3px solid #e8e0f2;border-radius:999px;padding:5px 14px;font-weight:800;font-size:.9rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.big{border:0;border-radius:999px;padding:15px 32px;font-weight:900;font-size:1.15rem;color:#fff;background:linear-gradient(180deg,#ff7aa0,#ff4d7d);box-shadow:0 6px 0 #d63a65,0 12px 20px rgba(255,77,125,.35);transition:transform .12s,box-shadow .12s}
+.big:hover{transform:translateY(-2px)}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #d63a65}
+.big.alt{background:linear-gradient(180deg,#8f7bff,#6d58e8);box-shadow:0 6px 0 #4f3ec0,0 12px 20px rgba(109,88,232,.3)}
+.big:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.spk{border:3px solid #e8e0f2;background:#fff;border-radius:50%;width:46px;height:46px;font-size:1.2rem;flex:none}
+.spk.sm{width:36px;height:36px;font-size:.95rem;margin-left:6px;vertical-align:middle}
+/* ---- Dorf ---- */
+.hubm{max-width:1100px;margin:0 auto;padding:0 14px 40px}
+.hero{margin:14px 0 6px;border-radius:30px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 34px rgba(60,100,160,.25);background:#9fd8ff}
+.vil{display:block;width:100%;height:auto;max-height:560px;overflow:visible}
+.cl{animation:cl linear infinite}@keyframes cl{from{transform:translateX(-1400px)}to{transform:translateX(1400px)}}
+.bird{animation:bird 44s linear infinite;transform:translate(-600px,-30px)}@keyframes bird{0%{transform:translate(-600px,-30px)}50%{transform:translate(400px,-60px)}100%{transform:translate(1400px,-20px)}}
+.bal{animation:bal 20s ease-in-out infinite}@keyframes bal{0%{transform:translate(400px,200px) scale(.5);opacity:0}12%{opacity:1}50%{transform:translate(440px,60px) scale(.9) rotate(4deg)}100%{transform:translate(400px,-110px) scale(1.1) rotate(-4deg);opacity:1}}
+.hrt{animation:hrt 5s ease-out infinite;opacity:0}@keyframes hrt{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-110px) scale(1.15);opacity:0}}
+.wr{animation:wr linear infinite}.wl{animation:wl linear infinite}
+@keyframes wr{from{transform:translateX(-70px)}to{transform:translateX(1030px)}}@keyframes wl{from{transform:translateX(1030px)}to{transform:translateX(-70px)}}
+.bob2{animation:bob2 .55s ease-in-out infinite}@keyframes bob2{50%{transform:translateY(-3px)}}
+.win{animation:win 4s ease-in-out infinite}@keyframes win{0%,100%{fill:#fff0a6}50%{fill:#ffdc5e}}
+.swing{animation:swing 2.4s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.sway{animation:sway 3.6s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.flag{animation:flag 1.6s ease-in-out infinite}@keyframes flag{0%,100%{transform:scaleX(1) skewY(0)}50%{transform:scaleX(.82) skewY(4deg)}}
+.rot{animation:rot var(--d,20s) linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.beat{animation:beat 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+.tw{animation:tw 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.3) rotate(18deg)}}
+.rip{animation:rip 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes rip{0%{transform:scale(.3);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.fly{animation:fly 4s ease-in-out infinite}@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(-26px,-14px)}50%{transform:translate(-8px,-26px)}75%{transform:translate(18px,-10px)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.wv{animation:wv 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 90%}@keyframes wv{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+.igb{animation:igb 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes igb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.975)}}
+.ig.jump .igb{animation:jump .9s ease-in-out infinite}@keyframes jump{0%,100%{transform:translateY(0) scale(1.02,.95)}50%{transform:translateY(-16px) scale(.97,1.05)}}
+.wel{display:flex;gap:18px;align-items:center;background:#fff;border-radius:var(--r);padding:16px 22px;margin:14px 0;box-shadow:0 8px 24px rgba(80,60,120,.12);border:4px solid #fff}
+.wel .fig{width:110px;flex:none}.wel h2{font-size:1.5rem;margin-bottom:4px}.wel p{margin:0;font-size:1.05rem}
+.fig svg,.fig2 svg{width:100%;height:auto;display:block}
+.mis{background:linear-gradient(135deg,#fff3c4,#ffe0ec);border-radius:var(--r);padding:14px 22px;margin:14px 0;border:4px solid #fff;box-shadow:0 8px 24px rgba(240,120,150,.18)}
+.mis h3{font-size:1.15rem;margin-bottom:8px}.mis ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mis li{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:10px 14px;font-weight:700}
+.chk{border:0;background:linear-gradient(180deg,#5fdc9d,#27ae72);color:#fff;font-weight:900;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 #1b8556;flex:none}
+.houses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+@media(max-width:820px){.houses{grid-template-columns:repeat(2,1fr)}.wel{flex-direction:column;text-align:center}}
+@media(max-width:520px){.houses{grid-template-columns:1fr}}
+.house{background:#fff;border:0;border-radius:var(--r);padding:12px 14px 16px;text-align:center;box-shadow:0 8px 0 var(--hs),0 14px 26px rgba(60,40,100,.14);border-top:8px solid var(--hc);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .18s,box-shadow .18s;animation:pop .6s both}
+.house:nth-child(2){animation-delay:.07s}.house:nth-child(3){animation-delay:.14s}.house:nth-child(4){animation-delay:.21s}.house:nth-child(5){animation-delay:.28s}.house:nth-child(6){animation-delay:.35s}
+@keyframes pop{from{transform:translateY(24px) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.house:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 8px 0 var(--hs),0 22px 34px rgba(60,40,100,.2)}
+.bd{display:block;width:150px;height:150px;background:var(--hs);border-radius:50%;padding:12px 10px 8px}.bd svg{width:100%;height:100%;overflow:visible}.bd.bdl{width:130px;height:130px;flex:none}
+.hn{font-size:1.2rem;font-weight:900;color:var(--hc)}.hsub{font-size:.9rem;color:var(--ink2);min-height:2.5em}
+.hrts{display:flex;gap:4px}.hrts i,.sst i{font-style:normal;color:#e4dcee;font-size:1.25rem;transition:transform .3s}.hrts i.on,.sst i.on{color:var(--pk);animation:hb 1.8s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+.hp{font-size:.86rem;font-weight:800;background:var(--hs);border-radius:999px;padding:4px 12px;color:var(--ink)}
+.foot{text-align:center;color:var(--ink2);font-weight:700;margin-top:22px}
+/* ---- Haus ---- */
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 50px}.wrap.narrow{max-width:760px}
+.hh{display:flex;gap:20px;align-items:center;background:#fff;border-radius:var(--r);padding:16px 22px;border:4px solid #fff;box-shadow:0 8px 24px rgba(80,60,120,.12);border-left:12px solid var(--hc);margin-bottom:20px}
+.hh h2{font-size:1.7rem;color:var(--hc)}.hh p{margin:4px 0 8px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.scard{background:#fff;border:0;border-radius:var(--r);padding:18px 16px;text-align:left;display:grid;gap:6px;box-shadow:0 7px 0 var(--hs),0 12px 22px rgba(60,40,100,.12);animation:pop .55s both;animation-delay:calc(var(--i)*.07s);transition:transform .18s}
+.scard:hover{transform:translateY(-5px) rotate(.5deg)}
+.si{width:62px;height:62px;border-radius:20px;background:var(--hs);display:grid;place-items:center;font-size:2rem}.si span{display:block;animation:bobi 3s ease-in-out infinite}@keyframes bobi{50%{transform:translateY(-4px) rotate(5deg)}}
+.stt{font-weight:900;font-size:1.12rem;color:var(--ink)}.ssub{font-size:.9rem;color:var(--ink2)}
+/* ---- Info ---- */
+.infocard{background:#fff;border-radius:30px;padding:26px 28px;border:4px solid #fff;box-shadow:0 12px 30px rgba(80,60,120,.15);border-top:10px solid var(--hc)}
+.infoh{display:flex;gap:14px;align-items:center;margin-bottom:10px}.infoh h2{flex:1;font-size:1.6rem}
+.infocard h3{color:var(--hc);margin:14px 0 6px}
+.merk{margin:0;padding:0;list-style:none;display:grid;gap:10px}.merk li{background:var(--hs);border-radius:18px;padding:12px 16px;font-size:1.05rem;position:relative;padding-left:44px}.merk li:before{content:"♥";position:absolute;left:15px;top:10px;color:var(--hc);font-size:1.15rem}
+.hint{background:#fff7d6;border:3px dashed #ffd35a;border-radius:18px;padding:10px 16px;margin:16px 0 0;font-weight:700}
+/* ---- Aufgaben ---- */
+.run{max-width:780px;margin:0 auto;padding:12px 14px 60px}
+.runtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dots{flex:1;display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.dots i{font-style:normal;font-size:1.4rem;color:#ddd4ea;transition:transform .3s,color .3s}.dots i.d{color:var(--pk)}.dots i.c{color:var(--sun);transform:scale(1.35);animation:hb 1.6s infinite}
+.stage{position:relative;padding-top:58px}
+.mg{position:absolute;left:14px;top:-4px;width:84px;z-index:2;pointer-events:none}.mg.hop svg{animation:hop .6s}@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) rotate(-6deg)}}
+.qcard{background:#fff;border-radius:30px;padding:26px 26px 28px;border:4px solid #fff;box-shadow:0 12px 30px rgba(80,60,120,.16);border-top:10px solid var(--hc);animation:cin .45s both}
+@keyframes cin{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.q{font-size:1.28rem;font-weight:900;margin:0 0 12px}html[data-k="1"] .q{font-size:1.5rem}
+.txt{background:var(--hs);border-radius:20px;padding:14px 18px;margin:0 0 14px;font-size:1.1rem;font-weight:600}
+.badge{display:inline-block;background:var(--hc);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:.85rem;margin-bottom:10px}.badge.talk{background:#8b5cf6}.badge.mis{background:var(--pk)}
+.opts{display:grid;gap:12px}
+.opt{background:#fff;border:4px solid #e8e0f2;border-radius:22px;padding:14px 18px;text-align:left;font-weight:800;font-size:1.08rem;display:flex;align-items:center;gap:12px;transition:transform .12s,border-color .12s,background .12s;box-shadow:0 4px 0 #e8e0f2}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--hc)}
+.opt.ok{border-color:#27ae72;background:#e2f8ec;box-shadow:0 4px 0 #27ae72;animation:okp .5s}.opt.no{border-color:#ff9a4a;background:#fff1e2;box-shadow:none;opacity:.7}
+@keyframes okp{50%{transform:scale(1.04)}}
+.opt:disabled{cursor:default}
+.fc{width:48px;height:48px;flex:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}.cats .opt{justify-content:center;text-align:center}
+.shake{animation:shake .45s}@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+.fb{margin-top:14px;min-height:1.6em;font-weight:700;color:var(--ink2)}.fb.good{color:#14804e;background:#e2f8ec;border-radius:18px;padding:10px 16px}.fb.soft{color:#a85a14;background:#fff1e2;border-radius:18px;padding:10px 16px}
+.next{margin-top:16px}
+.slots{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;counter-reset:s}.slots li{counter-increment:s;background:var(--hs);border:3px dashed #d4c8e6;border-radius:18px;padding:10px 14px 10px 46px;min-height:48px;position:relative}.slots li:before{content:counter(s);position:absolute;left:12px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--hc);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.9rem}.slots li.f{border-style:solid;border-color:#27ae72;background:#e2f8ec}
+.segs{display:flex;flex-wrap:wrap;gap:10px}.seg{background:#fff;border:4px solid #e8e0f2;border-radius:20px;padding:12px 16px;font-weight:800;font-size:1.05rem;text-align:left}.seg:hover{border-color:var(--hc)}.seg.found{border-color:#27ae72;background:#e2f8ec}.seg .why{display:block;font-size:.88rem;font-weight:600;margin-top:4px;color:#14804e}.seg.okk{opacity:.5}
+.gaptxt{font-size:1.2rem;font-weight:700;line-height:2.1}.gap{border:0;border-bottom:4px solid var(--hc);background:var(--hs);border-radius:10px 10px 0 0;min-width:96px;font:inherit;font-weight:900;color:var(--hc);padding:2px 10px}.gap.act{animation:hb 1.2s infinite;background:#fff0a6}.gap.ok{border-color:#27ae72;color:#14804e}
+.gopts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.catitem{background:var(--hs);border-radius:22px;padding:16px 20px;margin:10px 0}.catitem p{margin:6px 0 0;font-size:1.25rem;font-weight:900}.cnt{font-size:.8rem;font-weight:800;color:var(--ink2)}
+/* Situationen */
+.sits{display:grid;gap:12px}.so{display:grid;gap:8px}
+.opt.sit{border-color:#e0d8ee}.opt.sit.chosen{border-color:var(--hc);background:var(--hs)}
+.cq{border-radius:20px;padding:12px 16px 12px 62px;position:relative;font-weight:600;animation:cin .4s both}.cq p{margin:0}
+.cq .ci{position:absolute;left:14px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.2rem}
+.cq.sit0{background:#e2f8ec}.cq.sit0 .ci{background:#27ae72;animation:hb 1.5s infinite}.cq.sit1{background:#fff4d6}.cq.sit1 .ci{background:#f2a20f}.cq.sit2{background:#ffe9e1}.cq.sit2 .ci{background:#ff8a6b}
+.prompts{margin:0 0 6px;padding:0;list-style:none;display:grid;gap:10px}.prompts li{background:#efe8ff;border-radius:18px;padding:12px 16px 12px 46px;position:relative;font-weight:700}.prompts li:before{content:"💭";position:absolute;left:12px;top:9px}
+#td,#md{margin-top:16px}#ms{margin:16px 0 0 10px}
+/* Abschluss */
+.qcard.fin{text-align:center;position:relative;overflow:hidden}.qcard.fin h2{font-size:1.9rem;margin:6px 0}
+.fstage{display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:150px}.fstage .fig{width:130px}.bigheart{width:110px;animation:hbig 1.4s ease-in-out infinite}@keyframes hbig{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.18) rotate(4deg)}}
+.conf i{position:absolute;top:-30px;font-style:normal;font-size:1.6rem;animation:fall 3.4s linear infinite}@keyframes fall{to{transform:translateY(520px) rotate(300deg)}}
+.sp{position:fixed;z-index:99;pointer-events:none;font-style:normal;font-weight:900;animation:spk .95s ease-out forwards;transform:translate(-50%,-50%)}@keyframes spk{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+/* Anmeldung */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(58,42,77,.5);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.dlg{background:#fff;border-radius:30px;padding:24px 28px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .5s both}.dlg.ce{text-align:center}.dlg h2{font-size:1.5rem;margin:6px 0 10px}.fig2{display:block;width:104px;margin:-60px auto 0}
+.dlg input{width:100%;font:inherit;font-size:1.2rem;font-weight:800;text-align:center;border:4px solid #e0d8ee;border-radius:18px;padding:12px;margin-top:8px}.dlg input:focus{border-color:var(--pk);outline:none}
+.err{color:#d63a3a;font-weight:800;min-height:1.4em;margin:6px 0}.ctr2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.chipb{border:3px solid #e0d8ee;background:#fff;border-radius:999px;padding:8px 16px;font-weight:800}.sm2{font-size:.85rem;margin-top:12px}
+html.tst *,html.tst *:before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hrt{opacity:0}}
+@media(max-width:560px){.wel .fig{width:90px}.hh{flex-direction:column;text-align:center}.qcard{padding:18px 16px 22px}#tbar h1{font-size:1rem}.mg{width:66px}.stage{padding-top:48px}}
+#tbar .ghost{white-space:nowrap}#tbar .who{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+@media(max-width:560px){#tbar{padding:8px 10px;gap:6px}#tbar .tl,#tbar .tr{flex:0 1 auto}#tbar .tr{max-width:30%}#tbar .ghost{padding:8px 12px;font-size:.9rem}#tbar h1{font-size:.95rem;gap:5px;flex:1 1 auto;justify-content:center}#tbar .tg{display:none}.dots{flex-wrap:nowrap;gap:4px}.dots i{font-size:1.15rem}.runtop .ghost .t{display:none}}
+
+.wp{animation:wp linear infinite}@keyframes wp{from{offset-distance:0%}to{offset-distance:100%}}.wp{offset-rotate:0deg}
+.isl{animation:isl 7s ease-in-out infinite}@keyframes isl{50%{transform:translateY(-7px)}}
+</style></head>
+<body>
+<div id="app"></div>
+<script>
+/*KSHARED*/
+/* Gemeinsame Hilfen: Ton-Freischaltung am Handy, robustes Vorlesen, gemeinsame Anmeldung (Index-Seite) */
+(function(){
+ if(window.__ks)return;window.__ks=1;
+ var SKEY='kastner-user',au=null,warned=0;
+ window.ksU=function(){try{return (localStorage.getItem(SKEY)||'').trim()}catch(e){return ''}};
+ window.wechseln=function(){try{localStorage.removeItem(SKEY)}catch(e){}try{if(typeof DB!='undefined'){DB.cur='';if(typeof save=='function')save()}}catch(e){}location.href='index.html'};
+ function silent(){var n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(var i=0;i<n;i++)b[44+i]=128;return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+ function unlock(){
+  /* iPhone: Ton auch bei Stumm-Schalter erlauben (Web Audio und Vorlesen) */
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  try{if(!navigator.audioSession&&/iP(hone|ad|od)/.test(navigator.userAgent)&&!au){au=new Audio(silent());au.loop=true;au.play().catch(function(){au=null})}}catch(e){}
+  try{if(typeof ac=='function'){var a=ac();if(a&&!unlock.p&&a.state!=='closed'){unlock.p=1;var s=a.createBufferSource();s.buffer=a.createBuffer(1,1,22050);s.connect(a.destination);s.start(0)}}}catch(e){}
+  try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+ }
+ window.ksUnlock=unlock;
+ ['touchend','click','keydown'].forEach(function(ev){addEventListener(ev,unlock,{capture:true,passive:true})});
+ function note(msg){if(warned++>2)return;var d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:90vw;background:#fff;color:#1b1464;font:700 15px/1.3 system-ui,sans-serif;padding:12px 18px;border-radius:14px;border:3px solid #ffd23f;box-shadow:0 6px 0 #0004;text-align:center';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove()},5200)}
+ window.ksNote=note;
+ var ss=window.speechSynthesis;
+ if(ss&&ss.speak){
+  var _sp=ss.speak.bind(ss),_ca=ss.cancel.bind(ss),lastC=0,vo=null;
+  function pick(){try{var vs=ss.getVoices().filter(function(v){return /^de/i.test(v.lang)});if(vs.length)vo=vs.filter(function(v){return v.localService&&/de[-_]DE/i.test(v.lang)})[0]||vs.filter(function(v){return /de[-_]DE/i.test(v.lang)})[0]||vs[0]}catch(e){}}
+  pick();if(ss.addEventListener)ss.addEventListener('voiceschanged',pick);
+  ss.cancel=function(){if(ss.speaking||ss.pending)lastC=Date.now();_ca()};
+  ss.speak=function(u){
+   unlock();if(!vo)pick();if(vo&&!u.voice&&!/^en/i.test(u.lang||"")){u.voice=vo;u.lang=vo.lang}
+   var oe=u.onerror;u.onerror=function(e){if(e&&e.error&&e.error!=='interrupted'&&e.error!=='canceled')note('🔇 Vorlesen klappt nicht. Bitte Lautstärke und Stumm-Schalter prüfen.');oe&&oe.call(u,e)};
+   var go=function(){try{if(ss.paused)ss.resume();_sp(u)}catch(e){}},d=Date.now()-lastC;
+   /* Chrome auf Android: direkt nach cancel() geht das nächste speak() manchmal verloren */
+   if(d<150)setTimeout(go,160-d);else go()}
+ }
+})();
+
+/* Namensprüfung wie auf der Startseite */
+const ADM='herr kastner',nrm=s=>s.trim().replace(/\s+/g,' ');
+
+const NF=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/[äàá]/g,'a').replace(/[öòó]/g,'o').replace(/[üùú]/g,'u').replace(/[éè]/g,'e');
+const RN=new Set(NF("emma mia hannah hanna sophia sofia sophie emilia lina marie lea leonie lena anna clara klara johanna laura lara amelie mila ella nele charlotte maja maya luisa louisa paula pia lilly lilli lia julia sarah sara zoe nora greta frieda frida ida merle jana lisa katharina katja selina celina emily chiara elena eva jule finja fiona alina mara marlene tessa carla helena isabell isabella josefine leni matilda mathilda melina mira nina rosa ronja sina stella svenja theresa vanessa viktoria victoria yasmin zeynep ayla elif fatma aylin amira leyla alexandra anja andrea sabine petra monika claudia sandra nicole melanie christina kristina jessica jasmin anke birgit susanne katrin lotta emmi inga jette olivia sonja tina nadine miriam annika mareike noah ben leon elias paul finn fynn felix luis louis lukas luca luka jonas maximilian max henry henri emil anton theo oskar oscar moritz jakob jacob liam niklas nico nils tim tom jan jannik jannis david daniel julian samuel simon philipp tobias matteo mattis milan mohammed muhammad ali mustafa yusuf emir eren can ahmet mehmet alexander johannes fabian florian sebastian marcel dennis kevin patrick marvin lennard leonard linus levi mats malte marlon jonathan justus konstantin vincent karl carl hugo rafael raphael erik eric jannes jakub michael thomas stefan andreas christian peter markus frank jurgen klaus hans wolfgang uwe ralf dirk jens torsten bernd matthias martin sven kai lars timo dominik benjamin joshua jason ole juri tristan valentin ferdinand fritz otto ludwig bruno arthur adrian aaron leo leandro lenny luan noel nelson mika mikail enzo ismail ibrahim omar hamza murat kerem emre burak muller schmidt schneider fischer weber meyer wagner becker schulz hoffmann schafer koch bauer richter schroder neumann zimmermann kruger hofmann hartmann lange schmitt werner schmitz krause meier lehmann schmid schulze maier kohler herrmann konig walter mayer huber kaiser peters lang scholz moller schubert friedrich keller gunther berger winkler lorenz baumann franke albrecht schuster simon ludwig bohm kraus schumacher kramer vogt jager seidel heinrich brandt haas schreiber graf schulte dietrich ziegler kuhn pohl bergmann voigt sauer arnold pfeiffer yilmaz kaya demir sahin celik yildiz ozturk arslan dogan kilic aydin nowak kowalski wojcik kaminski lewandowski kastner").split(' '));
+const isReal=n=>n.replace(/([a-zäöüß])([A-ZÄÖÜ])/g,'$1 $2').split(/[^a-zA-ZäöüÄÖÜß]+/).map(NF).some(x=>x.length>1&&RN.has(x));
+const nameErr=v=>{if(v.toLowerCase()==ADM)return'';if(v.length<2)return'Bitte schreibe mindestens 2 Zeichen.';if(/\s/.test(v))return'Bitte nur ein Wort, ohne Leerzeichen. Beispiel: Sternenfuchs';if(/@|\d{4,}/.test(v))return'Bitte keine E-Mail-Adresse und keine Telefonnummer.';return isReal(v)?'Das sieht nach einem echten Namen aus. Denke dir einen Geheimnamen aus, zum Beispiel „Sternenfuchs“.':''};
+
+/* ===== Herzdorf · Kern und Aufgaben ===== */
+const KL=4,DKEY='herz'+KL,$=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+let DB={u:{},v:1};
+try{const d=JSON.parse(localStorage.getItem(DKEY));if(d&&d.u)DB=Object.assign(DB,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DB))}catch(e){}};
+let CUR='';
+const UD=()=>{const u=DB.u[CUR]||(DB.u[CUR]={st:{}});u.st=u.st||{};u.ms=u.ms||[];u.mc=u.mc||0;return u};
+/* ---- Ton (weich, freundlich) ---- */
+let AC=null;const ac=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+function tone(f,d,t0,type,v){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;const t=a.currentTime+(t0||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.11,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+/* ---- Herz-Funken ---- */
+let PX=0,PY=0;addEventListener('pointerdown',e=>{PX=e.clientX;PY=e.clientY},true);
+const HC=['#ff6b8b','#ffb703','#4cc9a0','#5aa9ff','#b388ff','#ff9a4a'];
+function burst(x,y,n,far,cols){if(RM)return;cols=cols||HC;for(let k=0;k<n;k++){const e=document.createElement('i');e.className='sp';e.textContent=k%3?'♥':'★';const a=Math.random()*6.283,d=(far||70)*(.4+Math.random()*.9);
+ e.style.left=x+'px';e.style.top=y+'px';e.style.color=cols[k%cols.length];e.style.fontSize=(12+Math.random()*12)+'px';e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+function cardMid(){const q=$('#qc');if(!q)return[innerWidth/2,innerHeight/2];const r=q.getBoundingClientRect();return[r.left+r.width/2,Math.min(innerHeight-60,Math.max(80,r.top+Math.min(r.height,420)/2))]}
+const sfx={tick:()=>{tone(698,.12);burst(PX||innerWidth/2,PY||innerHeight/2,5,45)},
+ ok:()=>{tone(523,.14);tone(659,.14,.11);tone(784,.24,.22);const m=cardMid();burst(m[0]-110,m[1],8,120);burst(m[0]+110,m[1],8,120);const g=$('#mg');if(g){g.classList.remove('hop');void g.offsetWidth;g.classList.add('hop')}},
+ no:()=>{tone(330,.2,0,'sine',.08)},
+ hm:()=>{tone(392,.16,0,'sine',.08);tone(349,.2,.12,'sine',.07)},
+ star:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,i*.11));[0,250,550,900,1300].forEach(t=>setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.3),18,170),t))}};
+/* ---- Vorlesen ---- */
+const plain=h=>String(h).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+function say(t){try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='de-DE';u.rate=KL===1?.8:.88;ss.speak(u)}catch(e){}}
+function stopSay(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+/* ---- Gesichter (selbst gezeichnet) ---- */
+const FM={froh:['#ffd84d','M30 58q20 20 40 0','m',1],traurig:['#8fc4ff','M32 66q18-14 36 0','t',0],wuetend:['#ff8a6b','M32 66q18-12 36 0','w',0],aengstlich:['#c7b6ff','M34 64q16-6 32 0','a',0],ueberrascht:['#ffb86b','','u',0],stolz:['#ffd84d','M30 58q20 20 40 0','s',1],muede:['#b8d8f5','M38 64h24','z',0],ruhig:['#a8e6cf','M34 60q16 12 32 0','r',1]};
+function face(m){const f=FM[m]||FM.froh;let eyes='',extra='';
+ const eye=(x)=>'<circle cx="'+x+'" cy="42" r="5" fill="#33241c"/>';
+ if(f[2]==='m'){eyes=eye(35)+eye(65)}
+ else if(f[2]==='t'){eyes=eye(35)+eye(65);extra='<path d="M70 50q5 9 0 14q-5-5 0-14z" fill="#6ab8ff"/><path d="M26 34l14 3M74 34l-14 3" stroke="#33241c" stroke-width="3" stroke-linecap="round"/>'}
+ else if(f[2]==='w'){eyes=eye(35)+eye(65);extra='<path d="M26 31l15 8M74 31l-15 8" stroke="#33241c" stroke-width="4.5" stroke-linecap="round"/>'}
+ else if(f[2]==='a'){eyes='<circle cx="35" cy="42" r="7" fill="#fff" stroke="#33241c" stroke-width="2.5"/><circle cx="65" cy="42" r="7" fill="#fff" stroke="#33241c" stroke-width="2.5"/><circle cx="36" cy="43" r="3" fill="#33241c"/><circle cx="64" cy="43" r="3" fill="#33241c"/>';extra='<path d="M25 30q10-6 18 0M57 30q10-6 18 0" stroke="#33241c" stroke-width="3" fill="none" stroke-linecap="round"/>'}
+ else if(f[2]==='u'){eyes='<circle cx="35" cy="42" r="7" fill="#fff" stroke="#33241c" stroke-width="2.5"/><circle cx="65" cy="42" r="7" fill="#fff" stroke="#33241c" stroke-width="2.5"/><circle cx="35" cy="42" r="3" fill="#33241c"/><circle cx="65" cy="42" r="3" fill="#33241c"/>';extra='<ellipse cx="50" cy="68" rx="7" ry="9" fill="#33241c"/>'}
+ else if(f[2]==='s'){eyes='<path d="M28 44q7-9 14 0M58 44q7-9 14 0" stroke="#33241c" stroke-width="4" fill="none" stroke-linecap="round"/>';extra='<path d="M50 4l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ff8fab" stroke="#fff" stroke-width="1.5"/>'}
+ else if(f[2]==='z'){eyes='<path d="M28 44h14M58 44h14" stroke="#33241c" stroke-width="4" stroke-linecap="round"/>';extra='<text x="70" y="26" font-size="17" font-weight="900" fill="#5a8fcf" font-family="Arial">z</text><text x="80" y="16" font-size="12" font-weight="900" fill="#5a8fcf" font-family="Arial">z</text>'}
+ else if(f[2]==='r'){eyes='<path d="M28 44q7 7 14 0M58 44q7 7 14 0" stroke="#33241c" stroke-width="4" fill="none" stroke-linecap="round"/>'}
+ const mouth=f[1]&&f[2]!=='u'?'<path d="'+f[1]+'" stroke="#33241c" stroke-width="4.5" fill="'+(f[2]==='m'||f[2]==='s'?'#fff':'none')+'" stroke-linecap="round" stroke-linejoin="round"/>':'';
+ return '<svg class="fc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="42" fill="'+f[0]+'" stroke="#33241c" stroke-width="4"/>'+(f[2]==='m'||f[2]==='s'?'<circle cx="26" cy="62" r="6" fill="#ff8fab" opacity=".55"/><circle cx="74" cy="62" r="6" fill="#ff8fab" opacity=".55"/>':'')+eyes+mouth+extra+'</svg>'}
+const lab=x=>{const m=String(x).match(/^@(\w+) (.*)$/);return m?face(m[1])+'<span>'+esc(m[2])+'</span>':'<span>'+esc(x)+'</span>'};
+const labP=x=>String(x).replace(/^@\w+ /,'');
+/* ---- Bausteine für Inhalte ---- */
+const MC=(q,a,w,e,txt)=>({t:'mc',q,a,w,e,txt});
+const OR=(q,items,e,txt)=>({t:'order',q,items,e,txt});
+const B=(x,why)=>({x,bad:1,why});
+const HU=(q,segs,e,m)=>({t:'hunt',q,segs:segs.map(s=>typeof s==='string'?{x:s}:s),e,m:m||'pick'});
+const G=(a,...w)=>({o:[a].concat(w),a:0});
+const GP=(q,parts,e)=>({t:'gap',q,parts,e});
+const CT=(q,cats,items,e)=>({t:'cat',q,cats,items,e});
+/* Situation: o = [[Text, Ton 0|1|2, Folge], ...]; 0 = hilft allen, 1 = klappt vielleicht, 2 = macht es schwerer */
+const SIT=(story,o,e)=>({t:'sit',q:story,txt:'',o:o.map(x=>({x:x[0],k:x[1],f:x[2]})),e});
+/* Gedanken-Frage ohne richtige Antwort */
+const TALK=(q,txt,prompts,e)=>({t:'talk',q,txt,prompts,e});
+const HOUSES=[
+ {id:'schule',n:'Schule am Regenbogen',s:'Schule',col:'#ff7a59',soft:'#ffe3da',sub:'Freunde finden, Streit lösen, zusammenhalten'},
+ {id:'herz',n:'Herzhaus',s:'Herzhaus',col:'#ee4d96',soft:'#ffdcec',sub:'Gefühle, Selbstwert und Abschied'},
+ {id:'heim',n:'Zuhause',s:'Zuhause',col:'#f2a20f',soft:'#fff0cc',sub:'Familie, Bedürfnisse und Wünsche'},
+ {id:'rat',n:'Rathaus',s:'Rathaus',col:'#3d7bff',soft:'#dce7ff',sub:'Regeln, Fairness und Ehrlichkeit'},
+ {id:'park',n:'Wiesenpark',s:'Park',col:'#27ae72',soft:'#d8f5e6',sub:'Natur, Tiere und Vielfalt'},
+ {id:'turm',n:'Mutturm',s:'Mutturm',col:'#8b5cf6',soft:'#e8defe',sub:'Ich, mein Körper und meine Grenzen'}];
+const HBY=Object.fromEntries(HOUSES.map(h=>[h.id,h]));
+document.documentElement.dataset.k=KL;
+const TST=new URLSearchParams(location.search).has('test');if(TST)document.documentElement.classList.add('tst');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+/* ---- Läufer ---- */
+function runStation(id,root,leave,again){
+ const st=STBY[id],items=st.items().slice();
+ if(st.mis&&st.mis.length)items.push({t:'mis',q:'Deine Herz-Mission',o:st.mis});
+ const n=items.length;let i=0;
+ root.innerHTML='<div class="run"><div class="runtop"><button class="ghost" id="rx" aria-label="Abbrechen">← <span class="t">Abbrechen</span></button><div class="dots" aria-hidden="true"></div><button class="spk" id="rs" aria-label="Vorlesen" title="Vorlesen">🔊</button></div><div class="stage"><div class="mg" id="mg" aria-hidden="true">'+igel('')+'</div><div class="qcard" id="qc"></div></div></div>';
+ const dots=$('.dots',root),qc=$('#qc',root);
+ $('#rx',root).onclick=()=>{stopSay();leave()};
+ let speak='';$('#rs',root).onclick=()=>say(speak);
+ const setDots=()=>{dots.innerHTML=items.map((_,k)=>'<i class="'+(k<i?'d':k===i?'c':'')+'">♥</i>').join('')};
+ function fin(card,msg,full){
+  const fb=$('.fb',card);fb.className='fb good';fb.innerHTML=msg+(full?' <button class="ghost sm" id="rr">🔊 Ganzen Text anhören</button>':'');
+  if(full){const b=$('#rr',card);b.onclick=()=>say(full)}
+  const b=document.createElement('button');b.className='big next';b.id='nx';b.textContent=i+1<n?'Weiter ▶':'Fertig ♥';
+  b.onclick=()=>{i++;stopSay();next()};card.appendChild(b);b.focus({preventScroll:true});sfx.ok()}
+ function soft(card,msg){const fb=$('.fb',card);fb.className='fb soft';fb.textContent=msg;sfx.no()}
+ const head=it=>'<p class="q">'+esc(it.q)+'</p>'+(it.txt?'<div class="txt">'+esc(it.txt)+'</div>':'');
+ function next(){
+  setDots();
+  if(i>=n){finish();return}
+  const it=items[i];qc.className='qcard t-'+it.t;qc.innerHTML='';qc.style.animation='none';void qc.offsetWidth;qc.style.animation='';
+  ({mc:rMC,order:rOrd,hunt:rHunt,gap:rGap,cat:rCat,sit:rSit,talk:rTalk,mis:rMis})[it.t](it,qc);
+  window.scrollTo&&window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+ function rMC(it,card){
+  const o=sh([it.a].concat(it.w));
+  card.innerHTML=head(it)+'<div class="opts">'+o.map((x,k)=>'<button class="opt" data-k="'+k+'">'+lab(x)+'</button>').join('')+'</div><div class="fb" aria-live="polite"></div>';
+  speak=it.q+'. '+(it.txt?it.txt+'. ':'')+o.map((x,k)=>'Antwort '+'ABCD'[k]+': '+labP(x)).join('. ');
+  $$('.opt',card).forEach(b=>b.onclick=()=>{
+   if(b.disabled)return;
+   if(o[+b.dataset.k]===it.a){b.classList.add('ok');$$('.opt',card).forEach(x=>x.disabled=true);fin(card,'<b>Genau!</b> '+esc(it.e||''))}
+   else{b.classList.add('no');b.disabled=true;soft(card,'Das passt nicht ganz. Probiere es noch einmal!')}});
+  card._auto=()=>$$('.opt',card).find(b=>o[+b.dataset.k]===it.a).click()}
+ function rOrd(it,card){
+  const o=sh(it.items);let k=0;
+  card.innerHTML=head(it)+'<ol class="slots">'+it.items.map(()=>'<li><span></span></li>').join('')+'</ol><div class="opts ord">'+o.map((x,j)=>'<button class="opt" data-j="'+j+'">'+esc(x)+'</button>').join('')+'</div><div class="fb" aria-live="polite">Tippe der Reihe nach.</div>';
+  speak=it.q+'. '+o.join('. ');
+  const sl=$$('.slots li span',card);
+  $$('.opt',card).forEach(b=>b.onclick=()=>{
+   if(b.disabled)return;const t=o[+b.dataset.j];
+   if(t===it.items[k]){sl[k].textContent=t;sl[k].parentNode.classList.add('f');b.disabled=true;b.classList.add('ok');k++;sfx.tick();
+    if(k===it.items.length)fin(card,'<b>So passt es!</b> '+esc(it.e||''),it.items.join(' '));else{const fb=$('.fb',card);fb.className='fb';fb.textContent='Gut! Was kommt als Nächstes?'}}
+   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);soft(card,'Das kommt erst später. Probiere eine andere Karte!')}});
+  card._auto=()=>{it.items.forEach(t=>$$('.opt',card).find(b=>!b.disabled&&o[+b.dataset.j]===t).click())}}
+ function rHunt(it,card){
+  const nb=it.segs.filter(s=>s.bad).length,pick=it.m==='pick';let got=0;
+  card.innerHTML=head(it)+'<div class="segs">'+it.segs.map((s,k)=>'<button class="seg" data-k="'+k+'"><span>'+esc(s.x)+'</span></button>').join('')+'</div><div class="fb" aria-live="polite">'+(pick?'Tippe auf die richtige Stelle.':'Tippe auf jede passende Stelle. Es sind '+nb+'.')+'</div>';
+  speak=it.q+'. '+it.segs.map(s=>s.x).join(' ');
+  $$('.seg',card).forEach(b=>b.onclick=()=>{
+   const s=it.segs[+b.dataset.k];if(b.classList.contains('found')||b.classList.contains('okk'))return;
+   if(s.bad){b.classList.add('found');if(s.why){const w=document.createElement('span');w.className='why';w.textContent=s.why;b.appendChild(w)}got++;sfx.tick();
+    if(got===nb)fin(card,'<b>'+(pick?'Genau!':'Alle gefunden!')+'</b> '+esc(it.e||''));else{const fb=$('.fb',card);fb.className='fb';fb.textContent='Gefunden! Noch '+(nb-got)+'.'}}
+   else{b.classList.add('okk');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);soft(card,'Hier nicht. Suche weiter!')}});
+  card._auto=()=>$$('.seg',card).forEach((b,k)=>{if(it.segs[k].bad)b.click()})}
+ function rGap(it,card){
+  const gaps=it.parts.map((p,k)=>typeof p==='string'?null:{k,o:sh(p.o),a:p.o[0],done:false}).filter(Boolean);
+  let act=0;
+  const full=()=>it.parts.map(p=>typeof p==='string'?p:p.o[0]).join('');
+  card.innerHTML=head(it)+'<p class="gaptxt">'+it.parts.map((p,k)=>typeof p==='string'?esc(p):'<button class="gap" data-k="'+k+'" aria-label="Lücke">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</button>').join('')+'</p><div class="opts gopts"></div><div class="fb" aria-live="polite">Tippe die Wörter, die passen.</div>';
+  speak=it.q+'. '+it.parts.map(p=>typeof p==='string'?p:'…').join('');
+  const gb=$$('.gap',card),go=$('.gopts',card);
+  const show=()=>{gb.forEach((b,j)=>b.classList.toggle('act',j===act&&!gaps[j].done));const g=gaps[act];go.innerHTML=g&&!g.done?g.o.map(x=>'<button class="opt" data-w="'+esc(x)+'">'+esc(x)+'</button>').join(''):'';
+   $$('.opt',go).forEach(b=>b.onclick=()=>{
+    if(b.dataset.w===g.a){g.done=true;gb[act].textContent=g.a;gb[act].classList.add('ok');gb[act].classList.remove('act');sfx.tick();
+     const nx=gaps.findIndex(x=>!x.done);
+     if(nx<0){go.innerHTML='';fin(card,'<b>Geschafft!</b> '+esc(it.e||''),full())}else{act=nx;show();const fb=$('.fb',card);fb.className='fb';fb.textContent='Gut! Weiter mit der nächsten Lücke.'}}
+    else{b.classList.add('no');b.disabled=true;soft(card,'Das passt hier nicht so gut. Probiere ein anderes Wort!')}})};
+  gb.forEach((b,j)=>b.onclick=()=>{if(gaps[j].done)return;act=j;show()});
+  show();
+  card._auto=()=>{let g;while((g=gaps.find(x=>!x.done))){act=gaps.indexOf(g);show();$$('.opt',go).find(b=>b.dataset.w===g.a).click()}}}
+ function rCat(it,card){
+  const L=sh(it.items);let k=0;
+  card.innerHTML=head(it)+'<div class="catitem" aria-live="polite"></div><div class="cats">'+it.cats.map((c,j)=>'<button class="opt cat" data-j="'+j+'">'+lab(c)+'</button>').join('')+'</div><div class="fb" aria-live="polite">Wohin gehört das?</div>';
+  const ci=$('.catitem',card),show=()=>{ci.innerHTML='<span class="cnt">'+(k+1)+' von '+L.length+'</span><p>'+esc(L[k][0])+'</p>';speak=it.q+'. '+L[k][0]+'. Zur Auswahl: '+it.cats.map(labP).join(' oder ')};
+  show();
+  $$('.cat',card).forEach(b=>b.onclick=()=>{
+   if(k>=L.length)return;
+   if(+b.dataset.j===L[k][1]){k++;sfx.tick();if(k===L.length){ci.innerHTML='<p>♥ Alles sortiert!</p>';$$('.cat',card).forEach(x=>x.disabled=true);fin(card,'<b>Alles passt!</b> '+esc(it.e||''))}else{show();const fb=$('.fb',card);fb.className='fb';fb.textContent='Richtig!'}}
+   else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500);soft(card,'Überlege noch einmal: Wohin gehört das wirklich?')}});
+  card._auto=()=>{while(k<L.length){const j=L[k][1];$$('.cat',card)[j].click()}}}
+ /* Situation: Was würdest du tun? */
+ const TT=[['Das hilft allen!','sit0'],['Das könnte klappen, aber …','sit1'],['Hm, das macht es schwerer.','sit2']];
+ function rSit(it,card){
+  const o=sh(it.o);let good=false;
+  card.innerHTML='<div class="badge">Was würdest du tun?</div>'+head(it)+'<div class="sits">'+o.map((x,k)=>'<div class="so"><button class="opt sit" data-k="'+k+'">'+esc(x.x)+'</button><div class="cq" hidden></div></div>').join('')+'</div><div class="fb" aria-live="polite">Tippe auf eine Idee. Du siehst, was dann passiert. Du darfst alle ausprobieren.</div>';
+  speak=it.q+'. '+(it.txt?it.txt+'. ':'')+o.map((x,k)=>'Idee '+(k+1)+': '+x.x).join('. ');
+  $$('.opt',card).forEach(b=>b.onclick=()=>{
+   const x=o[+b.dataset.k],tt=TT[x.k],box=b.nextElementSibling;
+   b.classList.add('chosen',tt[1]);box.hidden=false;box.className='cq '+tt[1];box.innerHTML='<span class="ci" aria-hidden="true">'+(x.k===0?'♥':x.k===1?'?':'☁')+'</span><p><b>'+tt[0]+'</b> '+esc(x.f)+'</p>';
+   if(!RM){box.style.animation='none';void box.offsetWidth;box.style.animation=''}
+   speak=it.q+'. '+x.x+'. '+tt[0]+' '+x.f;say(speak);
+   if(x.k===0){good=true;if(!$('#nx',card)){fin(card,'<b>Gut gedacht!</b> '+esc(it.e||''))}else sfx.tick()}
+   else{if(!good){const fb=$('.fb',card);fb.className='fb soft';fb.textContent='Probiere auch eine andere Idee. Was würde noch helfen?';sfx.hm()}}});
+  card._auto=()=>$$('.opt',card).find(b=>o[+b.dataset.k].k===0).click()}
+ function rTalk(it,card){
+  card.innerHTML='<div class="badge talk">Gedanken-Frage · Es gibt keine falsche Antwort</div>'+head(it)+(it.prompts&&it.prompts.length?'<ul class="prompts">'+it.prompts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+'<div class="fb" aria-live="polite">Sprecht in der Klasse oder mit deinem Nachbarn darüber. Hört einander gut zu.</div><button class="big" id="td">Wir haben darüber gesprochen ♥</button>';
+  speak=it.q+'. '+(it.txt?it.txt+'. ':'')+(it.prompts||[]).join('. ');
+  $('#td',card).onclick=()=>{$('#td',card).remove();fin(card,'<b>Danke fürs Nachdenken!</b> '+esc(it.e||''))};
+  card._auto=()=>$('#td',card).click()}
+ function rMis(it,card){
+  let sel=-1;
+  card.innerHTML='<div class="badge mis">Herz-Mission</div><p class="q">Was machst du heute oder morgen? Wähle eine Mission.</p><div class="sits">'+it.o.map((x,k)=>'<div class="so"><button class="opt sit" data-k="'+k+'">'+esc(x)+'</button></div>').join('')+'</div><div class="fb" aria-live="polite">Das kannst du ganz allein schaffen. Auf dem Startbildschirm kannst du später abhaken.</div><button class="big" id="md" disabled>Das mache ich ♥</button><button class="ghost" id="ms">Heute nicht</button>';
+  speak='Deine Herz-Mission. Was machst du heute oder morgen? '+it.o.map((x,k)=>'Mission '+(k+1)+': '+x).join('. ');
+  $$('.opt',card).forEach(b=>b.onclick=()=>{sel=+b.dataset.k;$$('.opt',card).forEach(x=>x.classList.toggle('chosen',x===b));$('#md',card).disabled=false;sfx.tick()});
+  $('#md',card).onclick=()=>{const U=UD();U.ms=U.ms.filter(m=>m.s!==id||m.done);U.ms.push({s:id,x:it.o[sel],d:today(),done:0});U.ms=U.ms.slice(-12);save();$('#md',card).remove();$('#ms',card).remove();fin(card,'<b>Super Idee!</b> Deine Mission wartet auf dem Startbildschirm.')};
+  $('#ms',card).onclick=()=>{i++;stopSay();next()};
+  card._auto=()=>{$$('.opt',card)[0].click();$('#md',card).click()}}
+ function finish(){
+  const U=UD();U.st[id]=Math.max(U.st[id]||0,1);save();
+  qc.className='qcard fin';
+  qc.innerHTML='<div class="fstage"><span class="fig" aria-hidden="true">'+igel('jump')+'</span><svg class="bigheart" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C14 56 4 38 4 24 4 11 14 3 26 3c10 0 19 6 24 15C55 9 64 3 74 3c12 0 22 8 22 21 0 14-10 32-46 60z" fill="#ff5c87" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M22 20q4-8 12-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/></svg></div><h2>Herz gesammelt!</h2><p>Du hast „'+esc(st.n)+'“ geschafft. Das war toll!</p><div class="btnrow" style="justify-content:center"><button class="big" id="ag">Nochmal</button><button class="big alt" id="bk">Weiter</button></div>'+(TST?'':'<div class="conf" aria-hidden="true">'+Array.from({length:14},(_,k)=>'<i style="left:'+(k*7+2)+'%;animation-delay:'+(k%5*.35)+'s;color:'+HC[k%HC.length]+'">♥</i>').join('')+'</div>');
+  sfx.star();$('#ag',qc).onclick=again;$('#bk',qc).onclick=leave;$('#bk',qc).focus()}
+ if(TST)window.__qc=()=>qc;
+ next();
+}
+
+/* ===== Herzdorf · Inhalte Klasse 4 ===== */
+const STN=[
+/* ---------- Schule am Regenbogen ---------- */
+{id:'fre',h:'schule',n:'Freunde finden',ic:'🤝',sub:'Gute Freunde und neue Kontakte',merk:['Freunde findet man, indem man freundlich auf andere zugeht und zuhört.','Ein guter Freund ist ehrlich, hilft dir und hält zu dir. Er darf aber auch mal mit anderen spielen.'],
+ items:()=>[
+  SIT('Ein neues Kind sitzt in der Pause allein auf der Bank. Du kennst es noch nicht.',[['Ich setze mich dazu und frage, wie es heißt.',0,'Das Kind lächelt erleichtert. Ihr kommt ins Gespräch, und es darf beim Spiel mitmachen.'],['Ich warte, bis es von selbst zu uns kommt.',1,'Vielleicht traut es sich. Vielleicht sitzt es aber noch lange allein, weil es schüchtern ist.'],['Ich denke: Das ist mir zu peinlich.',2,'Das Kind bleibt allein, und du verpasst vielleicht einen neuen Freund.']],'Der erste Schritt ist oft der schwerste. Ein freundliches Wort reicht.'),
+  CT('Was macht eine gute Freundschaft aus?',['Gehört zu guter Freundschaft','Gehört nicht dazu'],[['Man hört einander zu.',0],['Man hilft sich, wenn jemand Hilfe braucht.',0],['Man erzählt die Geheimnisse des anderen herum.',1],['Man zwingt den anderen, alles mitzumachen.',1],['Man darf auch mal verschiedener Meinung sein.',0],['Man ist nur Freund, wenn man Geschenke bekommt.',1]],'Freundschaft heißt: ehrlich sein, helfen und Grenzen achten.'),
+  TALK('Darf ein guter Freund auch mal mit anderen spielen?','Mia ist traurig, weil ihre beste Freundin Lea heute mit anderen Kindern spielt.',['Wie fühlt sich Mia?','Was könnte Mia sagen, ohne Lea Vorwürfe zu machen?','Warum kann man mehrere Freunde haben?'])],
+ mis:['Frage heute ein Kind: „Was spielst du gern?“','Sag einem Freund, was du an ihm magst.','Lade ein Kind zum Mitspielen ein, das oft allein ist.']},
+{id:'str',h:'schule',n:'Streit lösen',ic:'✋',sub:'Stopp, sagen, zuhören, einigen',merk:['Streit gehört zum Leben. Wichtig ist, wie wir ihn lösen: ohne Hauen und ohne Beleidigungen.','Hilfreich ist: Stopp sagen, eine Ich-Botschaft („Ich bin sauer, weil …“), zuhören, eine Lösung finden.','Klappt es nicht, holt man Hilfe von einem Erwachsenen. Das ist kein Petzen.'],
+ items:()=>[
+  OR('Bringe die Schritte zur Streitlösung in eine sinnvolle Reihenfolge.',['Stopp sagen und kurz Abstand nehmen.','Sagen, was mich ärgert: „Ich bin sauer, weil …“','Dem anderen ruhig zuhören.','Gemeinsam eine Lösung suchen.','Die Hand reichen oder sich entschuldigen.'],'So bleibt der Streit klein.'),
+  CT('Ich-Botschaft oder Du-Vorwurf?',['Ich-Botschaft','Du-Vorwurf'],[['Ich ärgere mich, weil du mein Heft zerknickt hast.',0],['Du bist so dumm!',1],['Ich möchte, dass du fragst, bevor du mein Spiel nimmst.',0],['Immer machst du alles kaputt!',1],['Mir tut es weh, wenn du über mich lachst.',0],['Du nervst total.',1]],'Ich-Botschaften beschreiben mein Gefühl und machen keine Vorwürfe.'),
+  SIT('Du hast aus Versehen den Turm von Lina umgestoßen. Lina ist wütend und schreit dich an.',[['Ich sage: „Das tut mir leid, es war keine Absicht. Ich helfe dir beim Neubauen.“',0,'Lina beruhigt sich, und ihr baut den Turm gemeinsam neu.'],['Ich schreie zurück: „Selber schuld, warum stellst du ihn dahin!“',2,'Der Streit wird lauter, und beide sind noch wütender.'],['Ich gehe einfach weg, ohne etwas zu sagen.',1,'Lina bleibt wütend und traurig zurück. Der Streit ist nicht gelöst.']])],
+ mis:['Wenn du heute ärgerlich bist: Sage „Stopp“ und atme dreimal tief durch.','Sage einmal „Ich ärgere mich, weil …“ statt zu schimpfen.','Entschuldige dich bei jemandem, dem du wehgetan hast.']},
+{id:'aus',h:'schule',n:'Keiner bleibt allein',ic:'🌈',sub:'Ausgrenzung und Mobbing erkennen',merk:['Mobbing ist, wenn jemand immer wieder absichtlich geärgert, ausgelacht oder ausgeschlossen wird. Es ist mehr als ein einmaliger Streit.','Zuschauer sind wichtig: Sie können zu Helfern werden.','Hilfe holen ist mutig und richtig.'],hint:'Wenn dir oder jemand anderem so etwas passiert: Erzähle es einem Erwachsenen, dem du vertraust.',
+ items:()=>[
+  CT('Streit oder Mobbing?',['Streit','Mobbing'],[['Zwei Kinder streiten einmal um einen Ball.',0],['Ein Kind wird jede Woche von mehreren ausgelacht und darf nie mitspielen.',1],['Zwei Freunde sind sich bei einem Spiel nicht einig und lösen es.',0],['Jemand schreibt immer wieder gemeine Nachrichten über ein Kind in der Klassengruppe.',1],['Zwei Kinder rempeln sich aus Versehen an und entschuldigen sich.',0],['Ein Kind wird absichtlich nie eingeladen, und alle lachen darüber.',1]],'Beim Mobbing passiert es immer wieder, absichtlich und gegen jemanden, der sich schwer wehren kann.'),
+  SIT('Du siehst, wie drei Kinder ein anderes Kind auslachen und ihm die Mütze wegnehmen.',[['Ich sage laut „Hört auf!“ und hole eine Lehrerin.',0,'Die Kinder hören auf. Das Kind ist erleichtert, weil ihm jemand geholfen hat.'],['Ich gehe zu dem Kind und frage, ob es mit mir weggeht.',0,'Das Kind ist nicht mehr allein. Zusammen holt ihr danach Hilfe.'],['Ich schaue zu, aber ich lache nicht mit.',1,'Du hast nicht mitgemacht, aber geholfen hast du auch nicht. Das Kind bleibt allein.'],['Ich lache mit, damit sie mich nicht auch auslachen.',2,'Das Kind fühlt sich noch schlechter. Mitlachen macht Mobbing stärker.']],'Wegschauen hilft den Betroffenen nicht. Hilfe holen ist kein Petzen.'),
+  TALK('Warum trauen sich viele Kinder nicht zu helfen?','',['Wie fühlt sich ein Kind, das ausgelacht wird?','Was kann man tun, auch wenn man Angst hat?','Was ist der Unterschied zwischen Petzen und Hilfe holen?'])],
+ mis:['Lade heute ein Kind zum Spielen ein, das oft allein ist.','Frage jemanden, der traurig wirkt: „Wie geht es dir?“','Wenn jemand ausgelacht wird: Sage „Hör auf!“ oder hole Hilfe.']},
+{id:'wor',h:'schule',n:'Freundliche Worte',ic:'💬',sub:'Worte können trösten oder wehtun',merk:['Worte können wehtun, auch wenn man niemanden anfasst.','Mit freundlichen Worten kann man trösten, loben und Mut machen.','Auch im Chat und in Nachrichten gelten diese Regeln.'],
+ items:()=>[
+  CT('Aufbauend oder verletzend?',['Aufbauend','Verletzend'],[['Das hast du richtig gut gemacht!',0],['Du kannst gar nichts.',1],['Danke, dass du mir geholfen hast.',0],['Alle finden dich blöd.',1],['Das war nicht schlimm. Probier es noch einmal!',0],['Geh weg, dich mag keiner.',1]],'Verletzende Worte können lange wehtun.'),
+  SIT('Ein Kind aus deiner Klasse hat sich beim Vorlesen verhaspelt. Einige lachen.',[['Ich sage: „Das kann jedem passieren. Mach weiter, du schaffst das!“',0,'Das Kind atmet auf und liest zu Ende. Die anderen hören auf zu lachen.'],['Ich lache nicht, sage aber auch nichts.',1,'Du hast nicht gelacht. Aber das Kind fühlt sich trotzdem unsicher.'],['Ich lache mit, weil es lustig klingt.',2,'Das Kind schämt sich und will vielleicht nie wieder vorlesen.']]),
+  MC('Du schreibst in der Klassengruppe. Welche Nachricht ist in Ordnung?','Danke für die Hilfe bei den Hausaufgaben!',['Schau mal, wie komisch Tims Foto aussieht! Hahaha!','Schickt das Bild von Mia herum, aber sagt es ihr nicht.','Mit Lea spielt doch eh keiner.'],'Schreibe nur Nachrichten, die du auch jemandem ins Gesicht sagen würdest.')],
+ mis:['Mach heute drei Menschen ein ehrliches Kompliment.','Sage „Danke“ zu jemandem, dem du lange nicht gedankt hast.','Bevor du etwas Gemeines sagst: Zähle bis drei und sage etwas Freundliches.']},
+/* ---------- Herzhaus ---------- */
+{id:'gef',h:'herz',n:'Gefühle erkennen',ic:'🎭',sub:'Alle Gefühle sind erlaubt',merk:['Es gibt viele Gefühle: Freude, Wut, Angst, Traurigkeit, Stolz und mehr. Alle Gefühle dürfen da sein.','Gefühle zeigen sich im Körper: Herzklopfen, Bauchweh, rote Wangen, feuchte Hände.','Wenn ich mein Gefühl benenne, kann ich besser damit umgehen.'],
+ items:()=>[
+  CT('Welches Gefühl passt am besten?',['@froh Freude','@traurig Traurigkeit','@wuetend Wut','@aengstlich Angst'],[['Deine Oma kommt dich überraschend besuchen.',0],['Dein bester Freund ist weggezogen, und du vermisst ihn.',1],['Jemand schubst dich absichtlich und lacht dich aus.',2],['Ein großer, fremder Hund rennt bellend auf dich zu.',3],['Du darfst heute mit deinen Freunden ins Schwimmbad.',0],['Dein Lieblingsspielzeug ist kaputt und lässt sich nicht mehr reparieren.',1]],'Wir haben hier das Gefühl gesucht, das am besten passt. Manchmal fühlt man auch mehrere Gefühle zugleich.'),
+  MC('Dein Herz klopft schnell, und deine Hände sind feucht, kurz bevor du auf die Bühne gehst. Wie nennt man das Gefühl?','Aufregung',['Langeweile','Müdigkeit','Gleichgültigkeit'],'Der Körper zeigt dir, wie du dich fühlst.'),
+  TALK('Gibt es gute und schlechte Gefühle?','',['Welche Gefühle sind unangenehm? Dürfen sie trotzdem da sein?','Woran merkst du in deinem Körper, dass du wütend oder aufgeregt bist?','Was hilft dir, wenn ein Gefühl sehr groß ist?'],'Alle Gefühle sind erlaubt. Wichtig ist, was wir damit tun.')],
+ mis:['Frage heute jemanden: „Wie fühlst du dich gerade?“','Achte heute darauf, wie sich dein Körper bei einem Gefühl anfühlt.','Sage heute einmal laut: „Ich bin gerade …“']},
+{id:'wut',h:'herz',n:'Wut und Ärger',ic:'🌋',sub:'Stopp, atmen, Dampf ablassen',merk:['Wut ist ein erlaubtes Gefühl. Aber wir dürfen niemandem wehtun.','Was hilft: Stopp sagen, tief atmen, bis zehn zählen, sich bewegen, malen oder mit jemandem sprechen.','Wenn die Wut abgekühlt ist, kann man ruhiger reden.'],
+ items:()=>[
+  CT('Hilft das gegen Wut?',['Hilft','Hilft nicht'],[['Tief durchatmen und bis zehn zählen.',0],['Einen Mitschüler schlagen.',1],['Laut in ein Kissen schreien.',0],['Absichtlich etwas kaputt machen.',1],['Kurz rausgehen und rennen.',0],['Andere beleidigen.',1]],'Gut ist, was niemandem wehtut und die Wut kleiner macht.'),
+  SIT('Du bist wütend, weil dich jemand beim Spielen unfair behandelt hat. Dein Herz klopft, und du möchtest schreien.',[['Ich sage „Stopp“, atme dreimal tief durch und gehe kurz zur Seite.',0,'Nach kurzer Zeit wird die Wut kleiner. Du kannst ruhig sagen, was dich ärgert.'],['Ich schreie den anderen an.',2,'Der andere erschrickt oder schreit zurück. Der Streit wird größer.'],['Ich hole eine Lehrerin und erzähle, was los ist.',0,'Eine Erwachsene hilft euch, ruhig darüber zu sprechen.']]),
+  OR('Wut-Notfallplan: Bringe die Schritte in die richtige Reihenfolge.',['Ich merke: Mein Körper wird heiß, ich bin wütend.','Ich sage „Stopp“ und gehe kurz weg.','Ich atme dreimal tief ein und aus.','Wenn ich ruhig bin, sage ich, was mich geärgert hat.'],'Erst runterkommen, dann reden.')],
+ mis:['Probiere heute das tiefe Atmen aus: ein … zwei … drei, aus … zwei … drei.','Male oder schreibe auf, wenn du wütend bist, statt zu streiten.','Sage einmal „Ich bin wütend, weil …“, ohne zu schimpfen.']},
+{id:'selb',h:'herz',n:'Ich bin wertvoll',ic:'🌟',sub:'Stärken, Stolz und Fehler dürfen sein',merk:['Jeder Mensch hat Stärken und Dinge, die er noch lernen kann.','Fehler gehören zum Lernen dazu. Niemand ist perfekt.','Ich muss mich nicht mit anderen vergleichen. Ich bin gut, so wie ich bin.'],
+ items:()=>[
+  SIT('Du hast bei einer Aufgabe einen Fehler gemacht, und einige lachen. Du schämst dich.',[['Ich denke: Fehler passieren jedem. Ich probiere es nochmal.',0,'Du merkst, dass du daraus lernst. Beim zweiten Mal klappt es besser.'],['Ich sage mir: „Ich bin so dumm.“',2,'Du fühlst dich noch schlechter und traust dich nächstes Mal weniger.'],['Ich bitte die Lehrerin um einen Tipp.',0,'Du bekommst Hilfe und verstehst es jetzt.']],'Fehler sind Lernschritte.'),
+  MC('Welcher Satz macht dir Mut, wenn dir etwas misslungen ist?','Das habe ich noch nicht geschafft, aber ich übe weiter.',['Ich kann das nie.','Alle anderen sind besser als ich.','Ich gebe sofort auf.']),
+  TALK('Worauf bist du stolz?','',['Was kannst du gut? Auch kleine Dinge zählen!','Was hilft dir, wenn du an dir zweifelst?','Wie kannst du einem Freund Mut machen, der an sich zweifelt?'])],
+ mis:['Schreibe drei Dinge auf, die du gut kannst.','Sage dir heute Abend: „Das habe ich heute gut gemacht.“','Lobe einen Mitschüler für etwas, das er gut kann.']},
+{id:'abs',h:'herz',n:'Abschied und Trauer',ic:'🧸',sub:'Wenn etwas oder jemand fehlt',merk:['Trauer ist ein Gefühl, wenn wir etwas oder jemanden verlieren oder vermissen, zum Beispiel ein Haustier, einen Freund, der wegzieht, oder ein geliebtes Spielzeug.','Jeder trauert anders: Manche weinen, manche sind still, manche wollen spielen. Alles ist in Ordnung.','Trauer wird mit der Zeit leichter. Reden, Erinnern und Trost helfen.'],hint:'Wenn dich etwas sehr traurig macht, sprich mit einem Erwachsenen, dem du vertraust.',
+ items:()=>[
+  CT('Was kann trösten?',['Hilft beim Trost','Hilft nicht'],[['Jemanden in den Arm nehmen, wenn er das möchte.',0],['Sagen: „Hör auf zu heulen, ist doch nicht so schlimm.“',1],['Zuhören und da sein.',0],['Ein Bild malen oder eine Erinnerung aufschreiben.',0],['Tun, als wäre nichts gewesen.',1],['Fragen: „Magst du erzählen, wie es dir geht?“',0]],'Trost heißt: da sein und zuhören.'),
+  SIT('Dein Freund Ben ist traurig, weil sein Hamster gestorben ist. Er sitzt still in der Pause.',[['Ich setze mich zu ihm und frage: „Magst du mir von deinem Hamster erzählen?“',0,'Ben erzählt und weint ein bisschen. Danach geht es ihm etwas besser, weil jemand für ihn da war.'],['Ich sage: „Dann kriegst du halt einen neuen.“',2,'Ben fühlt sich nicht verstanden. Ein neuer Hamster ersetzt den alten nicht.'],['Ich bleibe in der Nähe und frage, ob er mit mir spielen mag, wenn er möchte.',1,'Das ist freundlich. Es kann ihm helfen, wenn er nicht reden will. Zuhören wäre vielleicht noch besser.']]),
+  TALK('Was hilft, wenn man traurig ist?','',['Was kann man tun, wenn man jemanden vermisst?','Wer kann dir helfen, wenn du sehr traurig bist?','Warum ist es okay zu weinen?'])],
+ mis:['Frage jemanden, der traurig wirkt: „Magst du reden?“','Male ein Bild für jemanden, der traurig ist.','Sprich mit jemandem, dem du vertraust, über ein Gefühl, das dich bedrückt.']},
+/* ---------- Zuhause ---------- */
+{id:'fam',h:'heim',n:'Meine Familie',ic:'🏡',sub:'Familien sind verschieden',merk:['Familien sehen verschieden aus: Manche haben Mama und Papa, manche nur Mama oder Papa, manche zwei Mamas oder zwei Papas. Manche leben bei Oma und Opa oder in einer Patchworkfamilie.','Eine Familie macht aus: Liebe, Fürsorge und Zusammenhalt. Nicht, wie sie aussieht.','Jede Familie ist gleich wichtig.'],
+ items:()=>[
+  MC('Was macht eine Familie aus?','Dass sich Menschen lieb haben und füreinander sorgen.',['Dass Mama, Papa und zwei Kinder zusammen wohnen.','Dass alle gleich aussehen.','Dass sie ein großes Haus hat.']),
+  TALK('Familien sind unterschiedlich','Mia lebt mit ihrer Mama und ihrer Oma. Tim hat zwei Papas. Lena lebt abwechselnd bei Mama und bei Papa.',['Was haben diese Familien gemeinsam?','Was ist in deiner Familie wichtig?','Wie sorgen wir dafür, dass sich kein Kind wegen seiner Familie schlecht fühlt?']),
+  SIT('Du hörst, wie ein Kind zu einem anderen sagt: „Du hast ja keinen Papa. Das ist keine richtige Familie!“',[['Ich sage: „Jede Familie ist richtig, wenn man sich lieb hat.“',0,'Das Kind überlegt. Der Mitschüler fühlt sich verstanden.'],['Ich lache mit.',2,'Der Mitschüler ist verletzt. So ein Spruch tut weh.'],['Ich schweige, weil ich nicht weiß, was ich sagen soll.',1,'Das ist verständlich. Du kannst später zu dem Mitschüler gehen und freundlich sein.']])],
+ mis:['Sag heute jemandem in deiner Familie, was du an ihm magst.','Frage ein Familienmitglied nach einer Erinnerung aus seiner Kindheit.','Male ein Bild von dem, was dir an deiner Familie gefällt.']},
+{id:'bed',h:'heim',n:'Brauchen oder wünschen?',ic:'🍎',sub:'Was ich brauche und was ich mir wünsche',merk:['Bedürfnisse sind Dinge, die jeder Mensch zum Leben braucht: Essen, Trinken, Schlaf, Sicherheit, Liebe, Gesundheit.','Wünsche sind schön, aber man kann auch ohne sie gut leben: ein Spielzeug, ein Handy, neue Schuhe.','Manchmal kann man nicht jeden Wunsch erfüllen.'],
+ items:()=>[
+  CT('Bedürfnis oder Wunsch?',['Bedürfnis (brauche ich)','Wunsch (wäre schön)'],[['Trinken und Essen',0],['Ein neues Computerspiel',1],['Ein sicheres Zuhause',0],['Die neuesten Turnschuhe',1],['Liebe und Zuwendung',0],['Ein eigenes Handy',1],['Schlaf',0],['Ein riesiges Eis mit Sahne',1]],'Bedürfnisse braucht jeder Mensch. Wünsche machen das Leben bunt, sind aber nicht lebenswichtig.'),
+  SIT('Du wünschst dir sehnlichst ein teures Spiel. Deine Eltern sagen, dass es gerade nicht geht.',[['Ich frage, ob ich es mir zum Geburtstag wünschen darf oder dafür sparen kann.',0,'Deine Eltern finden die Idee gut. Du hast ein Ziel und lernst, geduldig zu sein.'],['Ich bin den ganzen Tag beleidigt und schreie.',2,'Alle sind genervt, und das Spiel bekommst du trotzdem nicht.'],['Ich frage, warum es nicht geht, und höre zu.',0,'Du verstehst die Gründe. Es ist okay, enttäuscht zu sein.']]),
+  TALK('Warum können nicht alle Wünsche erfüllt werden?','',['Was ist dir wirklich wichtig?','Was brauchen alle Kinder auf der Welt, auch wenn sie wenig haben?','Wie fühlt es sich an, wenn ein Wunsch nicht erfüllt wird? Was hilft?'])],
+ mis:['Überlege heute: Was brauchst du wirklich, und was wünschst du dir nur?','Sage heute „Danke“ für etwas, das du zum Leben brauchst.','Schenke jemandem etwas, das nichts kostet, zum Beispiel Zeit.']},
+{id:'hel',h:'heim',n:'Zu Hause helfen',ic:'🧹',sub:'Gemeinsam anpacken',merk:['In einer Familie gehören die Aufgaben allen. Man hilft sich gegenseitig.','Wer mithilft, zeigt Verantwortung und Dankbarkeit.','Ein „Danke“ macht jede Arbeit leichter.'],
+ items:()=>[
+  SIT('Es ist Abend. Deine Eltern sind müde, und in der Küche steht noch das Geschirr.',[['Ich frage: „Soll ich beim Abräumen helfen?“',0,'Deine Eltern freuen sich. Zu zweit ist die Arbeit schneller fertig.'],['Ich gehe in mein Zimmer und tue so, als sähe ich nichts.',2,'Die Eltern müssen allein aufräumen und sind erschöpft.'],['Ich räume nur meinen eigenen Teller weg.',1,'Das ist ein kleiner Schritt. Mit mehr Hilfe wäre es noch besser.']]),
+  CT('Wer kann das übernehmen?',['Das kann ich schon','Das machen Erwachsene'],[['Mein Zimmer aufräumen',0],['Die Steuererklärung machen',1],['Den Tisch decken',0],['Das Auto zur Werkstatt bringen',1],['Die Spülmaschine ausräumen',0],['Eine Wohnung kaufen',1]],'Kinder können vieles im Haushalt übernehmen. Die großen Aufgaben tragen Erwachsene.'),
+  TALK('Ist das fair verteilt?','Lena muss jeden Tag spülen, ihr Bruder muss nichts tun.',['Was könnte Lena sagen?','Wie könnte die Familie die Aufgaben fair aufteilen?','Welche Aufgabe machst du gern?'])],
+ mis:['Übernimm heute eine Aufgabe zu Hause, ohne dass man dich fragt.','Sage heute „Danke“ für etwas, das deine Familie für dich tut.','Frage: „Wobei kann ich dir helfen?“']},
+{id:'wun',h:'heim',n:'Wünsche aushandeln',ic:'🗣️',sub:'Miteinander reden und Lösungen finden',merk:['Wenn mehrere etwas wollen, hilft es, darüber zu reden.','Ein Kompromiss heißt: Jeder gibt ein bisschen nach, und alle sind einverstanden.','Zuhören ist genauso wichtig wie Sprechen.'],
+ items:()=>[
+  SIT('Du und deine Schwester wollt beide den Fernseher: Du willst einen Tierfilm, sie einen Zeichentrickfilm.',[['Ich schlage vor: Heute dein Film, morgen meiner.',0,'Beide sind einverstanden. Jeder kommt an die Reihe.'],['Ich nehme die Fernbedienung und schalte um.',2,'Deine Schwester schreit, und es gibt Streit.'],['Ich schlage vor, erst den Tierfilm und danach den Zeichentrickfilm zu schauen.',0,'Ihr einigt euch auf eine Reihenfolge. Beide kommen dran.']]),
+  MC('Was ist ein Kompromiss?','Jeder gibt ein bisschen nach, und alle können damit leben.',['Einer bekommt alles, der andere nichts.','Der Lauteste gewinnt.','Man streitet so lange, bis einer aufgibt.']),
+  TALK('Wann habt ihr zuletzt einen Kompromiss gefunden?','',['Wer musste nachgeben?','Wie habt ihr euch gefühlt?','Was könnte man beim nächsten Mal sagen?'])],
+ mis:['Suche heute bei einer Meinungsverschiedenheit einen Kompromiss.','Höre jemandem heute zu, ohne ihn zu unterbrechen.','Sage heute: „Wie wäre es, wenn wir …?“']},
+/* ---------- Rathaus ---------- */
+{id:'reg',h:'rat',n:'Regeln',ic:'📜',sub:'Wozu gibt es Regeln?',merk:['Regeln helfen uns, gut zusammenzuleben und sicher zu sein.','Gute Regeln sind fair, verständlich und gelten für alle.','Wenn man eine Regel für ungerecht hält, kann man darüber sprechen und sie ändern lassen.'],
+ items:()=>[
+  MC('Wozu sind Regeln da?','Damit alle sicher und fair miteinander leben können.',['Damit Erwachsene bestimmen können.','Damit niemand Spaß hat.','Damit man bestraft werden kann.']),
+  SIT('Der Ball ist über den Zaun zur Straße gerollt. Die Regel sagt: Nicht über den Zaun klettern.',[['Ich sage einer Lehrerin Bescheid, sie holt den Ball.',0,'Der Ball ist wieder da, und niemand ist in Gefahr geraten.'],['Ich klettere schnell über den Zaun.',2,'Auf der Straße können Autos fahren. Die Regel schützt dich.'],['Ich lasse den Ball liegen, er ist nicht so wichtig.',1,'Das ist sicher, aber mit Hilfe könnte das Spiel weitergehen.']],'Regeln können uns vor Gefahren schützen.'),
+  TALK('Welche Regeln findest du gut, welche nicht?','',['Welche Klassenregel ist besonders wichtig?','Gibt es Regeln, die man ändern könnte? Wie macht man das?','Was passiert, wenn sich niemand an Regeln hält?'])],
+ mis:['Halte dich heute bewusst an eine Regel, die dir schwerfällt.','Erkläre jemandem, warum eine Regel wichtig ist.','Mache einen Vorschlag für eine neue Klassenregel.']},
+{id:'fai',h:'rat',n:'Fair oder unfair?',ic:'⚖️',sub:'Gerechtigkeit im Alltag',merk:['Fair heißt gerecht: Niemand wird ungerecht behandelt.','Gerecht ist nicht immer gleich: Ein Kind mit gebrochenem Arm braucht beim Tragen mehr Hilfe als ein anderes.','Wer unfair behandelt wird, darf das sagen.'],
+ items:()=>[
+  CT('Fair oder unfair?',['Fair','Unfair'],[['Alle dürfen beim Spiel mal Anführer sein.',0],['Ein Kind wird immer als Letztes in die Mannschaft gewählt.',1],['Jeder bekommt gleich viele Süßigkeiten.',0],['Ein Kind schummelt bei einem Spiel.',1],['Man wechselt sich bei der Schaukel ab.',0],['Ein Kind bekommt eine schlechtere Note, weil man es nicht mag.',1]]),
+  SIT('Beim Fußball schummelt ein Mitspieler heimlich beim Zählen, um zu gewinnen.',[['Ich sage freundlich: „Das ist nicht fair. So zählen wir nicht.“',0,'Er gibt zu, dass er geschummelt hat, und ihr spielt fair weiter.'],['Ich schummle auch, dann ist es wieder gleich.',2,'Das Spiel macht keinen Spaß mehr, und alle streiten.'],['Ich sage nichts, weil ich keinen Streit will.',1,'Das Schummeln bleibt, und du ärgerst dich noch länger.']]),
+  MC('Maya kann wegen eines gebrochenen Arms ihre Schultasche nicht tragen. Was ist gerecht?','Ein Kind trägt ihr die Tasche, bis der Arm geheilt ist.',['Alle müssen ihre Taschen selbst tragen, ohne Ausnahme.','Maya darf nicht mehr zur Schule kommen.','Sie muss einfach stärker sein.'],'Gerechtigkeit heißt auch: Wer Hilfe braucht, bekommt sie.')],
+ mis:['Achte heute darauf, wo etwas unfair ist, und sprich es freundlich an.','Lass heute jemanden bei einem Spiel zuerst dran.','Teile heute etwas gerecht.']},
+{id:'ehr',h:'rat',n:'Ehrlich sein',ic:'🔍',sub:'Wahrheit und Vertrauen',merk:['Ehrlich sein heißt, die Wahrheit zu sagen, auch wenn es schwer ist.','Wer ehrlich ist, kann sich auf andere verlassen, und andere auf ihn.','Fehler zugeben ist mutig. Meist wird dann schneller wieder alles gut.'],
+ items:()=>[
+  SIT('Du hast beim Spielen aus Versehen eine Vase kaputt gemacht. Niemand hat es gesehen.',[['Ich gehe zu meinen Eltern und sage: „Ich war es, es tut mir leid.“',0,'Die Eltern sind traurig über die Vase, aber froh über deine Ehrlichkeit. Gemeinsam findet ihr eine Lösung.'],['Ich verstecke die Scherben und tue, als wüsste ich von nichts.',2,'Die Vase wird vermisst. Wenn die Wahrheit herauskommt, ist das Vertrauen kleiner.'],['Ich sage, dass es die Katze war.',2,'Du hast die Katze beschuldigt, und die Wahrheit kommt vielleicht doch heraus. Das macht es schlimmer.']]),
+  MC('Warum ist es wichtig, ehrlich zu sein?','Weil man sich dann auf dich verlassen kann.',['Weil man sonst bestraft wird.','Weil man so mehr Geschenke bekommt.','Weil es die Lehrer so wollen.']),
+  TALK('Ist eine Notlüge manchmal okay?','Du bekommst von Oma ein Geschenk, das dir nicht gefällt.',['Was könntest du sagen, ohne zu lügen und ohne zu verletzen?','Wann tut die Wahrheit weh? Wie kann man sie freundlich sagen?'])],
+ mis:['Sage heute einmal die Wahrheit, auch wenn es schwerfällt.','Gib einen Fehler zu, ohne eine Ausrede zu suchen.','Halte ein Versprechen, das du gegeben hast.']},
+{id:'ver',h:'rat',n:'Verantwortung',ic:'🗳️',sub:'Mitbestimmen und Verantwortung übernehmen',merk:['Verantwortung heißt: Ich kümmere mich darum, dass etwas gut klappt, und stehe zu dem, was ich tue.','In einer Gemeinschaft darf jeder mitbestimmen, zum Beispiel im Klassenrat.','Bei einer Abstimmung entscheidet die Mehrheit. Die Minderheit wird trotzdem respektiert.'],
+ items:()=>[
+  SIT('Im Klassenrat wird abgestimmt: Die meisten möchten einen Ausflug in den Zoo. Du hättest lieber das Museum gewählt.',[['Ich akzeptiere das Ergebnis und freue mich auf den Zoo.',0,'Die Klasse hat gemeinsam entschieden. Vielleicht ist beim nächsten Mal dein Vorschlag dran.'],['Ich bin beleidigt und mache nicht mit.',2,'Du verpasst den Ausflug, und die Stimmung ist schlecht.'],['Ich schlage vor, beim nächsten Mal das Museum zu wählen.',0,'Gute Idee: So kommen alle Wünsche irgendwann dran.']]),
+  MC('Was bedeutet „Verantwortung übernehmen“?','Zu dem stehen, was man tut, und sich um etwas kümmern.',['Immer nur das tun, was andere sagen.','Anderen die Schuld geben.','Nur machen, was Spaß macht.']),
+  TALK('Wofür bist du in deiner Klasse verantwortlich?','',['Welche Aufgaben haben Kinder in der Klasse, zum Beispiel Tafel wischen oder Pflanzen gießen?','Wie fühlt es sich an, wenn sich jemand auf dich verlässt?','Worüber sollte die Klasse gemeinsam entscheiden?'])],
+ mis:['Übernimm heute freiwillig eine Aufgabe in der Klasse.','Mache einen Vorschlag für den Klassenrat.','Kümmere dich heute um etwas, das du sonst vergisst.']},
+/* ---------- Wiesenpark ---------- */
+{id:'nat',h:'park',n:'Natur schützen',ic:'🌳',sub:'Was ich für die Umwelt tun kann',merk:['Die Natur gibt uns Luft, Wasser, Nahrung und Erholung. Wir müssen sie schützen.','Jeder kann etwas tun: Müll trennen, Wasser und Strom sparen, zu Fuß gehen.','Auch kleine Schritte helfen, wenn viele mitmachen.'],
+ items:()=>[
+  CT('Hilft das der Natur?',['Hilft der Natur','Schadet der Natur'],[['Müll in den Mülleimer werfen',0],['Das Licht brennen lassen, wenn niemand im Raum ist',1],['Wasser beim Zähneputzen abdrehen',0],['Kurze Strecken mit dem Auto fahren, die man laufen könnte',1],['Altpapier richtig entsorgen',0],['Essen wegwerfen, weil es nicht schmeckt',1]]),
+  SIT('Beim Spaziergang im Park siehst du ein Eispapier auf der Wiese. Niemand sieht dich.',[['Ich hebe es auf und werfe es in den Mülleimer.',0,'Der Park bleibt sauber. Auch kleine Dinge helfen.'],['Ich lasse es liegen, es ist ja nur ein Papier.',2,'Wenn alle so denken, liegt bald überall Müll.'],['Ich sammle gleich noch mehr Müll mit meiner Familie ein.',0,'Der Park wird noch schöner. Gemeinsam schafft ihr viel.']]),
+  TALK('Was kannst du für die Umwelt tun?','',['Was machst du schon für die Umwelt?','Was könnte deine Klasse gemeinsam tun?','Warum ist es wichtig, dass auch Kinder die Natur schützen?'])],
+ mis:['Spare heute Wasser, zum Beispiel beim Zähneputzen.','Hebe heute ein Stück Müll auf und entsorge es.','Mache heute das Licht aus, wenn du einen Raum verlässt.']},
+{id:'tie',h:'park',n:'Tiere achten',ic:'🐾',sub:'Tiere haben Gefühle',merk:['Tiere sind Lebewesen mit Gefühlen. Sie spüren Schmerz, Freude und Angst.','Wer ein Tier hat, ist für Futter, Wasser, Pflege und Zuwendung verantwortlich.','Wildtiere lässt man in Ruhe: nicht jagen, nicht quälen, nicht mitnehmen.'],
+ items:()=>[
+  CT('Gut für das Tier oder nicht?',['Gut für das Tier','Nicht gut für das Tier'],[['Dem Hund täglich Wasser und Futter geben',0],['Eine Katze am Schwanz ziehen',1],['Mit dem Hund spazieren gehen',0],['Ein Vogelnest anfassen und die Eier mitnehmen',1],['Einem Tier Ruhe lassen, wenn es schlafen will',0],['Das Haustier vergessen, wenn es langweilig wird',1]]),
+  SIT('Du findest im Garten einen jungen Vogel, der am Boden sitzt und noch nicht fliegen kann.',[['Ich rufe meine Eltern, wir beobachten aus der Ferne und holen Hilfe, wenn nötig.',0,'Oft sind die Vogeleltern in der Nähe. Mit Abstand schützt man ihn am besten.'],['Ich nehme ihn mit ins Haus, um ihn zu behalten.',2,'Das Tier hat Stress und wird vielleicht krank. Junge Vögel gehören meist zu ihren Eltern.'],['Ich gehe weg, ohne es jemandem zu sagen.',1,'Wenn der Vogel verletzt ist, kann ihm niemand helfen. Erzähle es einem Erwachsenen.']]),
+  TALK('Wie sollen wir mit Tieren umgehen?','',['Warum dürfen wir Tiere nicht quälen?','Was braucht ein Tier, damit es ihm gut geht?','Wie kannst du Tiere in der Natur schützen?'])],
+ mis:['Gib heute einem Tier frisches Wasser, wenn du ein Haustier hast.','Beobachte draußen fünf Minuten lang ein Tier, ohne es zu stören.','Erzähle jemandem, was du Tolles über ein Tier gelernt hast.']},
+{id:'vie',h:'park',n:'Alle sind anders',ic:'🌍',sub:'Vielfalt und Respekt',merk:['Menschen sind verschieden: Sie haben unterschiedliche Sprachen, Familien, Hautfarben, Hobbys und Fähigkeiten.','Vielfalt macht uns reicher. Alle haben die gleiche Würde und die gleichen Rechte.','Ein Vorurteil ist eine feste Meinung über jemanden, den man gar nicht kennt. Wir bauen Vorurteile ab, indem wir einander kennenlernen.'],
+ items:()=>[
+  CT('Vorurteil oder Tatsache?',['Vorurteil','Tatsache'],[['Kinder mit Brille sind langweilig.',0],['Manche Kinder sprechen zu Hause eine andere Sprache.',1],['Mädchen können kein Fußball spielen.',0],['Menschen haben unterschiedliche Hautfarben.',1],['Wer gut in Mathe ist, hat keine Freunde.',0],['Jedes Kind kann etwas besonders gut.',1]],'Ein Vorurteil stimmt für alle gar nicht.'),
+  SIT('Ein neues Kind aus einem anderen Land kommt in deine Klasse. Es spricht noch wenig Deutsch.',[['Ich zeige ihm das Klassenzimmer und frage, was es gern spielt.',0,'Das Kind fühlt sich willkommen. Mit Händen, Bildern und Lächeln versteht ihr euch.'],['Ich lache über seine Aussprache.',2,'Das Kind traut sich nicht mehr zu sprechen und fühlt sich ausgegrenzt.'],['Ich warte ab, bis es auf mich zukommt.',1,'Das Kind ist vielleicht schüchtern. Ein freundlicher Schritt von dir würde helfen.']]),
+  TALK('Was macht unsere Klasse bunt?','',['Welche Sprachen, Hobbys und Familien gibt es bei uns?','Was können wir von anderen lernen?','Was hilft, wenn man jemanden noch nicht kennt?'])],
+ mis:['Frage heute jemanden nach seinem Lieblingshobby.','Lerne ein Wort in einer anderen Sprache.','Spiele heute mit jemandem, mit dem du noch nie gespielt hast.']},
+{id:'gem',h:'park',n:'Gemeinsam anpacken',ic:'🌱',sub:'Zusammen schaffen wir mehr',merk:['Gemeinsam kann man mehr schaffen als allein: einen Garten pflegen, den Schulhof sauber halten, Menschen helfen.','Jeder bringt etwas mit: Der eine kann gut planen, die andere gut anpacken, der dritte gut trösten.','Teilen und Helfen machen die Gemeinschaft stark.'],
+ items:()=>[
+  OR('Ordne die Schritte für ein Gemeinschaftsprojekt: den Schulhof verschönern.',['Wir sammeln gemeinsam Ideen.','Wir stimmen ab und planen.','Jeder übernimmt eine Aufgabe.','Wir arbeiten zusammen.','Wir freuen uns über das Ergebnis.'],'So kann jeder mithelfen.'),
+  SIT('Deine Klasse will den Schulgarten pflegen. Ein Kind sagt: „Das ist mir zu anstrengend.“',[['Ich sage: „Wir teilen die Arbeit auf, dann ist es für alle leichter.“',0,'Das Kind macht mit, weil die Aufgabe kleiner wird.'],['Ich sage: „Dann machst du halt gar nichts.“',2,'Das Kind fühlt sich ausgeschlossen. Der Garten wird weniger gepflegt.'],['Ich helfe dem Kind bei seinem Teil der Arbeit.',0,'Gemeinsam ist es leichter, und das Kind lernt, dass Teamarbeit Spaß macht.']]),
+  TALK('Was kannst du für andere tun?','',['Wem hast du schon einmal geholfen?','Wie fühlt es sich an, wenn man gemeinsam etwas schafft?','Welche Stärke bringst du in eine Gruppe mit?'])],
+ mis:['Hilf heute jemandem bei etwas, ohne dass er fragt.','Schlage deiner Klasse eine gemeinsame Aktion vor.','Teile heute etwas mit jemandem.']},
+/* ---------- Mutturm ---------- */
+{id:'kor',h:'turm',n:'Mein Körper gehört mir',ic:'🛡️',sub:'Ich bestimme, was für mich okay ist',merk:['Mein Körper gehört mir. Ich bestimme, wer mich anfasst, umarmt oder küsst.','Ich darf Nein sagen, auch zu Menschen, die ich kenne und mag.','Mein Bauchgefühl hilft mir: Wenn sich etwas komisch oder falsch anfühlt, darf ich Stopp sagen und weggehen.'],hint:'Wenn dir etwas passiert ist, das sich komisch anfühlt, erzähle es einer Person, der du vertraust.',
+ items:()=>[
+  CT('Bauchgefühl: gut oder komisch?',['Fühlt sich gut an','Fühlt sich komisch an'],[['Ein Freund umarmt dich, und du magst das.',0],['Jemand fasst dich an, obwohl du Nein gesagt hast.',1],['Oma fragt: „Darf ich dich drücken?“, und du sagst Ja.',0],['Jemand kommt dir zu nah, und du möchtest Abstand.',1],['Du darfst selbst entscheiden, wen du umarmst.',0],['Jemand sagt: „Wenn du Nein sagst, bist du unhöflich.“',1]],'Dein Gefühl zeigt dir, was für dich in Ordnung ist.'),
+  SIT('Ein Verwandter möchte dich zur Begrüßung küssen, aber du willst das nicht.',[['Ich sage freundlich, aber klar: „Nein, ich möchte das nicht. Ich gebe dir lieber die Hand.“',0,'Er akzeptiert das. Du darfst bestimmen, was für dich in Ordnung ist.'],['Ich lasse es zu, damit er nicht beleidigt ist.',1,'Du fühlst dich vielleicht unwohl. Du musst niemanden küssen, nur um höflich zu sein.'],['Ich laufe weg und sage nichts.',1,'Das ist verständlich. Sagen kannst du es später immer noch, am besten einer Vertrauensperson.']]),
+  TALK('Nein sagen: Wie geht das?','',['Wie kann man deutlich „Nein“ sagen? Mit Stimme, Haltung und Worten.','Warum ist es okay, Nein zu sagen, auch wenn andere traurig sind?','Welchen Erwachsenen vertraust du?'])],
+ mis:['Übe vor dem Spiegel ein klares „Nein“ und „Stopp!“.','Überlege dir drei Personen, denen du vertraust.','Respektiere heute, wenn jemand „Nein“ oder „Stopp“ sagt.']},
+{id:'geh',h:'turm',n:'Gute und schlechte Geheimnisse',ic:'🤫',sub:'Welche Geheimnisse darf ich verraten?',merk:['Gute Geheimnisse machen Freude, zum Beispiel eine Überraschung zum Geburtstag. Man erfährt sie bald.','Schlechte Geheimnisse machen Angst, Bauchweh oder ein schlechtes Gefühl. Sie soll man nicht für sich behalten.','Wenn jemand sagt „Das darfst du niemandem sagen!“ und dir ist dabei komisch, erzähle es einer Vertrauensperson. Das ist kein Petzen.'],hint:'Du darfst so lange weitererzählen, bis dir jemand hilft.',
+ items:()=>[
+  CT('Gutes oder schlechtes Geheimnis?',['Gutes Geheimnis','Schlechtes Geheimnis'],[['Eine Überraschungsparty für Mama planen.',0],['Ein Erwachsener sagt: „Das ist unser Geheimnis, du darfst es niemandem sagen“, und du hast Angst.',1],['Das Geschenk für Papa verstecken.',0],['Ein Kind droht dir: „Wenn du es verrätst, passiert dir was.“',1],['Ein Versteck im Wald, das nur ihr zwei kennt, und niemand kommt zu Schaden.',0],['Ein Geheimnis, bei dem du Bauchweh bekommst und niemand davon wissen darf.',1]],'Gute Geheimnisse machen Freude und werden bald verraten. Schlechte machen Angst.'),
+  SIT('Ein Kind sagt: „Ich erzähle dir ein Geheimnis, aber du darfst es niemandem sagen.“ Dann erzählt es etwas, das dir Angst macht.',[['Ich sage: „Das ist zu schwer für mich allein. Ich muss es einem Erwachsenen sagen.“',0,'Erwachsene können helfen. Du hast das Richtige getan, auch wenn es schwerfällt.'],['Ich behalte es für mich, weil ich es versprochen habe.',2,'Du trägst eine schwere Last allein. Bei einem Geheimnis, das Angst macht, darfst du dein Versprechen brechen.'],['Ich erzähle es anderen Kindern weiter.',2,'Das hilft nicht. Besser ist ein Erwachsener, der wirklich helfen kann.']],'Hilfe holen ist wichtig und richtig.'),
+  TALK('Warum ist Hilfe holen kein Petzen?','',['Was ist der Unterschied zwischen Petzen und Hilfe holen?','Wem kannst du ein schlechtes Geheimnis erzählen?','Was tust du, wenn dir die erste Person nicht zuhört?'])],
+ mis:['Überlege dir, wem du ein Geheimnis anvertrauen würdest, das dir Angst macht.','Plane mit deiner Familie ein gutes Geheimnis, zum Beispiel eine Überraschung.','Sage jemandem: „Du kannst mir immer sagen, wenn dich etwas bedrückt.“']},
+{id:'hil',h:'turm',n:'Hilfe holen',ic:'🆘',sub:'Vertrauenspersonen und Notruf',merk:['Wenn ich Hilfe brauche, darf ich sie holen. Das ist mutig.','Vertrauenspersonen sind Menschen, bei denen ich mich sicher fühle: Eltern, Lehrkräfte, Schulsozialarbeit, Großeltern, Trainer.','Es gibt die „Nummer gegen Kummer“ für Kinder: 116 111. Der Anruf ist kostenlos und anonym. In einem Notfall rufst du 112 an.'],
+ items:()=>[
+  MC('Welche Nummer wählst du bei einem Notfall, zum Beispiel bei einem Brand oder schweren Unfall?','112',['555','123','0 800'],'Die 112 ist der Notruf. Er ist kostenlos.'),
+  SIT('Du fühlst dich seit Tagen traurig und weißt nicht, mit wem du reden sollst.',[['Ich spreche mit einer Person, der ich vertraue, zum Beispiel meiner Mutter oder meiner Lehrerin.',0,'Du fühlst dich leichter, weil jemand zuhört und helfen kann.'],['Ich rufe die „Nummer gegen Kummer“ an: 116 111.',0,'Dort hört dir jemand zu. Der Anruf ist kostenlos, und man muss seinen Namen nicht sagen.'],['Ich behalte es für mich, weil es sowieso nichts bringt.',2,'Das Gefühl bleibt groß. Wer redet, bekommt oft Hilfe.']]),
+  TALK('Wem vertraust du?','',['Wer in deinem Leben hört dir gut zu?','Was macht einen Menschen zu einer Vertrauensperson?','Was kannst du tun, wenn eine Person dir nicht glaubt?'])],
+ mis:['Schreibe auf, wem du vertraust und wo du diese Person erreichst.','Merke dir die Nummern 112 und 116 111.','Frage jemanden, dem du vertraust: „Hast du kurz Zeit für mich?“']},
+{id:'pfl',h:'turm',n:'Gut für mich sorgen',ic:'🌙',sub:'Schlaf, Bewegung und Pausen',merk:['Gut zu mir selbst zu sein heißt: genug schlafen, gesund essen, trinken, mich bewegen und mich waschen.','Auch Ruhe und Pausen gehören dazu, zum Beispiel weniger Bildschirmzeit und mehr Zeit zum Spielen.','Ich darf Nein sagen, wenn mir etwas zu viel wird, und um Ruhe bitten.'],
+ items:()=>[
+  CT('Tut mir das gut?',['Tut mir gut','Tut mir nicht gut'],[['Genug schlafen',0],['Die ganze Nacht Videos schauen',1],['Obst und Gemüse essen',0],['Nur Süßigkeiten essen',1],['Nach draußen gehen und bewegen',0],['Stundenlang ohne Pause am Tablet sitzen',1]]),
+  SIT('Du bist müde, hast viele Hausaufgaben gemacht und möchtest trotzdem noch weiter am Tablet spielen.',[['Ich lege das Tablet weg und gehe früh ins Bett.',0,'Du schläfst gut und bist morgen fit.'],['Ich spiele noch eine Stunde.',2,'Du bist am Morgen müde und kannst dich schlechter konzentrieren.'],['Ich mache eine Pause draußen und spiele später kurz.',0,'Die Bewegung tut dir gut, und du bist danach wacher.']]),
+  TALK('Was tut dir gut?','',['Was hilft dir, dich zu entspannen?','Wie viel Bildschirmzeit ist gut für dich?','Was machst du, wenn dir alles zu viel wird?'])],
+ mis:['Gehe heute eine halbe Stunde nach draußen.','Lege eine Stunde vor dem Schlafen das Tablet weg.','Trinke heute genug Wasser.']}
+];
+const sOfDummy=0;
+
+/* ===== Herzdorf · Dorf-Oberfläche ===== */
+const app=$('#app');
+const STBY=Object.fromEntries(STN.map(s=>[s.id,s]));
+const sOf=id=>(UD().st[id]||0);
+const spk=(t,lab)=>'<button class="spk sm" data-say="'+esc(plain(t))+'" aria-label="'+(lab||'Vorlesen')+'" title="Vorlesen">🔊</button>';
+function bindSay(root){$$('[data-say]',root).forEach(b=>b.onclick=()=>say(b.dataset.say))}
+function setMain(h){stopSay();app.innerHTML=h;window.scrollTo(0,0)}
+const K='#3a2a4d';
+/* ---------- Igel, der Begleiter ---------- */
+function igel(cls){
+ let sp='';for(let i=0;i<=22;i++){const a=Math.PI+i/22*Math.PI,r=i%2?39:51;sp+=(i?'L':'M')+(60+Math.cos(a)*r).toFixed(1)+' '+(66+Math.sin(a)*r*.98).toFixed(1)}
+ return '<svg class="ig '+(cls||'')+'" viewBox="0 0 120 112" aria-hidden="true" focusable="false"><ellipse cx="60" cy="108" rx="36" ry="4" fill="#3a2a4d" opacity=".15"/>'+
+ '<g class="igb"><path d="'+sp+'L111 78Q60 96 9 78Z" fill="#8a5a3c" stroke="'+K+'" stroke-width="3.2" stroke-linejoin="round"/>'+
+ '<ellipse cx="46" cy="104" rx="11" ry="6" fill="#8a5a3c" stroke="'+K+'" stroke-width="3"/><ellipse cx="74" cy="104" rx="11" ry="6" fill="#8a5a3c" stroke="'+K+'" stroke-width="3"/>'+
+ '<ellipse cx="60" cy="82" rx="34" ry="24" fill="#f6d8b4" stroke="'+K+'" stroke-width="3.2"/>'+
+ '<circle cx="34" cy="52" r="9" fill="#f0b98d" stroke="'+K+'" stroke-width="3"/><circle cx="86" cy="52" r="9" fill="#f0b98d" stroke="'+K+'" stroke-width="3"/>'+
+ '<ellipse cx="60" cy="66" rx="30" ry="26" fill="#f9e1c2" stroke="'+K+'" stroke-width="3.2"/>'+
+ '<g class="blink"><circle cx="48" cy="62" r="4.6" fill="'+K+'"/><circle cx="72" cy="62" r="4.6" fill="'+K+'"/><circle cx="49.6" cy="60.4" r="1.5" fill="#fff"/><circle cx="73.6" cy="60.4" r="1.5" fill="#fff"/></g>'+
+ '<circle cx="39" cy="73" r="5" fill="#ff8fab" opacity=".6"/><circle cx="81" cy="73" r="5" fill="#ff8fab" opacity=".6"/>'+
+ '<ellipse cx="60" cy="71" rx="5.4" ry="4" fill="'+K+'"/><path d="M52 77q8 8 16 0" stroke="'+K+'" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+ '<path d="M38 90q22 12 44 0l-2 8q-20 9 -40 0z" fill="#ff5c87" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/><path d="M60 100c-6-4-8-6-8-9 0-2 2-3 4-3 2 0 3 1 4 2 1-1 2-2 4-2 2 0 4 1 4 3 0 3-2 5-8 9z" fill="#fff" opacity=".9" transform="translate(0 -4) scale(1)"/>'+
+ '<g class="wv"><ellipse cx="97" cy="86" rx="7" ry="10" fill="#f6d8b4" stroke="'+K+'" stroke-width="3" transform="rotate(-24 97 86)"/></g></g></svg>'}
+/* ---------- Gebäude (lokal 0..140 breit, Boden bei y=140) ---------- */
+const win=(x,y,w,h,d)=>'<rect class="win" style="animation-delay:'+(d||0)+'s" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="#fff0a6" stroke="'+K+'" stroke-width="2.6"/><path d="M'+(x+w/2)+' '+y+'v'+h+'M'+x+' '+(y+h/2)+'h'+w+'" stroke="'+K+'" stroke-width="1.8" opacity=".55"/>';
+const flowerbox=(x,y,w)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="7" rx="2" fill="#a0613a" stroke="'+K+'" stroke-width="2"/>'+[0,1,2,3].map(k=>'<circle cx="'+(x+7+k*(w-14)/3)+'" cy="'+(y-3)+'" r="4" fill="'+['#ff6b8b','#ffd84d','#fff','#ff9a4a'][k]+'" stroke="'+K+'" stroke-width="1.4"/>').join('');
+function bld(h){
+ const hh=(x,y,s,c,cl)=>'<g class="'+(cl||'')+'" transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 8C-12-2-14-9-14-13c0-5 4-8 8-8 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 3 8 8 0 4-2 11-14 21z" fill="'+c+'" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/></g>';
+ if(h==='schule')return '<rect x="52" y="24" width="36" height="42" rx="4" fill="#ffc2ae" stroke="'+K+'" stroke-width="3"/><path d="M46 28L70 6l24 22z" fill="#d94f3a" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<g class="swing" style="transform-origin:70px 36px"><path d="M62 52q0-12 8-12t8 12z" fill="#ffd84d" stroke="'+K+'" stroke-width="2.4"/><circle cx="70" cy="54" r="2.6" fill="'+K+'"/></g>'+
+  '<rect x="8" y="58" width="124" height="82" rx="7" fill="#ff8a6a" stroke="'+K+'" stroke-width="3"/><path d="M4 62L70 38l66 24z" fill="#d94f3a" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'+
+  win(18,78,22,24,0)+win(100,78,22,24,.7)+win(18,108,22,22,1.4)+win(100,108,22,22,2.1)+
+  '<path d="M50 140V112q20-24 40 0v28z" fill="#ffd84d" stroke="'+K+'" stroke-width="3"/><path d="M42 140V110q28-34 56 0v30" fill="none" stroke="#ff4d6d" stroke-width="4" opacity=".0"/>'+
+  '<path d="M36 92q34-34 68 0" fill="none" stroke="#ff4d6d" stroke-width="4" stroke-linecap="round"/><path d="M41 96q29-28 58 0" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/><path d="M46 100q24-23 48 0" fill="none" stroke="#4cc9a0" stroke-width="4" stroke-linecap="round"/><path d="M51 104q19-18 38 0" fill="none" stroke="#5aa9ff" stroke-width="4" stroke-linecap="round"/>'+
+  '<circle cx="82" cy="128" r="2.4" fill="'+K+'"/>';
+ if(h==='herz')return '<rect x="14" y="48" width="112" height="92" rx="14" fill="#ff8fc0" stroke="'+K+'" stroke-width="3"/><path d="M8 54Q70 6 132 54z" fill="#ee4d96" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<g class="beat" style="transform-origin:70px 80px"><path d="M70 100c-22-16-28-26-28-35 0-8 6-13 13-13 6 0 11 3 15 9 4-6 9-9 15-9 7 0 13 5 13 13 0 9-6 19-28 35z" fill="#ffe0ee" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/></g>'+
+  hh(70,32,.6,'#fff','')+
+  win(22,96,22,24,0)+win(96,96,22,24,1)+
+  '<path d="M56 140V114q14-16 28 0v26z" fill="#fff0a6" stroke="'+K+'" stroke-width="3"/>'+flowerbox(20,124,26)+flowerbox(94,124,26);
+ if(h==='heim')return '<rect x="96" y="14" width="18" height="42" fill="#c76b4a" stroke="'+K+'" stroke-width="3"/><rect x="92" y="10" width="26" height="9" rx="2" fill="#a9553a" stroke="'+K+'" stroke-width="3"/>'+
+  '<rect x="12" y="62" width="116" height="78" rx="8" fill="#ffd36b" stroke="'+K+'" stroke-width="3"/><path d="M4 68L70 16l66 52z" fill="#e8553f" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<circle cx="70" cy="50" r="10" fill="#fff0a6" stroke="'+K+'" stroke-width="3"/><path d="M70 42v16M62 50h16" stroke="'+K+'" stroke-width="2" opacity=".6"/>'+
+  win(24,82,28,28,0)+win(88,82,28,28,1.2)+
+  '<path d="M58 140V102q12-14 24 0v38z" fill="#c76b4a" stroke="'+K+'" stroke-width="3"/><circle cx="76" cy="124" r="2.4" fill="#ffd84d" stroke="'+K+'" stroke-width="1.2"/>'+
+  flowerbox(22,116,32)+flowerbox(86,116,32);
+ if(h==='rat')return '<path d="M6 54L70 14l64 40z" fill="#7aa2ff" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="54" width="116" height="86" rx="3" fill="#a9c2ff" stroke="'+K+'" stroke-width="3"/>'+
+  '<circle cx="70" cy="40" r="13" fill="#fff" stroke="'+K+'" stroke-width="3"/><g class="rot" style="--d:60s;transform-origin:70px 40px"><path d="M70 40V31" stroke="'+K+'" stroke-width="2.6" stroke-linecap="round"/></g><g class="rot" style="--d:720s;transform-origin:70px 40px"><path d="M70 40h6" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/></g>'+
+  '<path d="M70 14V-6" stroke="'+K+'" stroke-width="3"/><path class="flag" style="transform-origin:70px 0" d="M70 -6h22l-6 6 6 6H70z" fill="#ff6b8b" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>'+
+  [24,50,84,110].map((x,k)=>'<rect x="'+(x-5)+'" y="62" width="10" height="64" fill="#fff" stroke="'+K+'" stroke-width="2.6"/>').join('')+
+  win(30,70,14,22,0)+
+  '<path d="M60 140V104q10-14 20 0v36z" fill="#3d7bff" stroke="'+K+'" stroke-width="3"/><rect x="4" y="126" width="132" height="14" rx="3" fill="#dfe6ff" stroke="'+K+'" stroke-width="3"/><rect x="-2" y="134" width="144" height="8" rx="3" fill="#c7d3ff" stroke="'+K+'" stroke-width="2.6"/>';
+ if(h==='park')return '<ellipse cx="96" cy="136" rx="40" ry="9" fill="#7fd4ff" stroke="'+K+'" stroke-width="3"/><ellipse class="rip" cx="96" cy="136" rx="16" ry="3.4" fill="none" stroke="#fff" stroke-width="2"/>'+
+  '<g class="sway" style="transform-origin:34px 130px"><rect x="29" y="70" width="12" height="62" rx="4" fill="#a0613a" stroke="'+K+'" stroke-width="3"/><circle cx="34" cy="54" r="30" fill="#3fc28a" stroke="'+K+'" stroke-width="3"/><circle cx="14" cy="72" r="19" fill="#4ed49b" stroke="'+K+'" stroke-width="3"/><circle cx="54" cy="72" r="19" fill="#34b57f" stroke="'+K+'" stroke-width="3"/><circle cx="26" cy="46" r="4" fill="#ff6b8b"/><circle cx="46" cy="60" r="4" fill="#ffd84d"/><circle cx="22" cy="68" r="4" fill="#fff"/></g>'+
+  '<rect x="60" y="112" width="40" height="7" rx="3" fill="#c98a52" stroke="'+K+'" stroke-width="2.6"/><path d="M64 119v14M96 119v14" stroke="'+K+'" stroke-width="3.4" stroke-linecap="round"/>'+
+  [[8,134,'#ff6b8b'],[52,138,'#ffd84d'],[120,128,'#b388ff'],[128,138,'#ff6b8b']].map(f=>'<g class="sway" style="transform-origin:'+f[0]+'px 140px"><path d="M'+f[0]+' 140v-12" stroke="#2a8f5f" stroke-width="2.6"/><circle cx="'+f[0]+'" cy="126" r="5" fill="'+f[2]+'" stroke="'+K+'" stroke-width="1.8"/><circle cx="'+f[0]+'" cy="126" r="1.8" fill="#fff"/></g>').join('')+
+  '<g class="fly"><path d="M100 90q-8-8-14 0q8 3 14 0zM100 90q8-8 14 0q-8 3-14 0z" fill="#ff9a4a" stroke="'+K+'" stroke-width="1.8" stroke-linejoin="round"/></g>';
+ return '<rect x="40" y="46" width="60" height="94" rx="6" fill="#b9a2ff" stroke="'+K+'" stroke-width="3"/><path d="M34 52L70 -2l36 54z" fill="#6f42d9" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M70 -2V-20" stroke="'+K+'" stroke-width="3"/><path class="flag" style="transform-origin:70px -18px" d="M70 -20h22l-6 6 6 6H70z" fill="#ffd84d" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>'+
+  '<path class="tw" d="M70 20l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffd84d" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>'+
+  win(58,58,24,24,0)+win(58,92,24,18,1.3)+
+  '<path d="M58 140V118q12-18 24 0v22z" fill="#6f42d9" stroke="'+K+'" stroke-width="3"/><rect x="26" y="108" width="88" height="32" rx="6" fill="#cdbcff" stroke="'+K+'" stroke-width="3"/><path d="M26 108h88" stroke="'+K+'" stroke-width="3"/>'+[34,48,92,106].map(x=>'<rect x="'+(x-3)+'" y="100" width="6" height="8" fill="#cdbcff" stroke="'+K+'" stroke-width="2"/>').join('')+
+  '<path d="M70 132c-6-4-8-6-8-9 0-2 2-3 4-3 2 0 3 1 4 2 1-1 2-2 4-2 2 0 4 1 4 3 0 3-2 5-8 9z" fill="#fff"/>'}
+const bsvg=h=>'<svg viewBox="-4 -26 148 172" aria-hidden="true" focusable="false">'+bld(h)+'</svg>';
+/* ---------- das große Dorf ---------- */
+function hero(){
+ const cloud=(x,y,s,d,dl)=>'<g class="cl" style="animation-duration:'+(d*2.2)+'s;animation-delay:-'+(dl*2.2)+'s"><g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-30 12q-16 0-16-12 0-12 14-12 4-12 20-12 14 0 18 10 4-4 12-4 14 0 14 14 0 16-16 16z" fill="#fff"/></g></g>';
+ const kid=(c,hair,sk,d,dl,ph,rev)=>'<g class="wp" style="offset-path:path(\''+RING+'\');offset-distance:'+ph+'%;animation-duration:'+d+'s;animation-delay:-'+dl+'s'+(rev?';animation-direction:reverse':'')+'"><g transform="scale(.62) translate(0 -2)"><g class="bob2"><ellipse cx="0" cy="4" rx="13" ry="3" fill="#3a2a4d" opacity=".18"/><rect x="-9" y="-22" width="18" height="24" rx="8" fill="'+c+'" stroke="'+K+'" stroke-width="2.6"/><circle cx="0" cy="-30" r="9" fill="'+sk+'" stroke="'+K+'" stroke-width="2.6"/><path d="M-9 -32q9-12 18 0q-4-3-9-3t-9 3z" fill="'+hair+'" stroke="'+K+'" stroke-width="2"/><circle cx="-3" cy="-29" r="1.5" fill="'+K+'"/><circle cx="3" cy="-29" r="1.5" fill="'+K+'"/><path d="M-6 3v-5M6 3v-5" stroke="'+K+'" stroke-width="3" stroke-linecap="round"/></g></g></g>';
+ const hrt=(x,y,d,c)=>'<g class="hrt" style="animation-delay:'+d+'s"><path transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')" d="M0 7C-9 0-10-5-10-8c0-4 3-6 6-6 2 0 3 1 4 3 1-2 2-3 4-3 3 0 6 2 6 6 0 3-1 8-10 15z" fill="'+c+'" stroke="#fff" stroke-width="1.6"/></g>';
+ const tree=(x,y,s,c)=>'<g class="sway" style="transform-origin:'+x+'px '+y+'px"><g transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="2" rx="16" ry="4" fill="#3a2a4d" opacity=".15"/><rect x="-3.5" y="-16" width="7" height="18" rx="2" fill="#a0613a" stroke="'+K+'" stroke-width="2.2"/><circle cx="0" cy="-26" r="15" fill="'+(c||'#3fc28a')+'" stroke="'+K+'" stroke-width="2.4"/><circle cx="-6" cy="-30" r="4" fill="#fff" opacity=".25"/></g></g>';
+ /* Herzform: Umriss, Ring-Straße und Plätze liegen auf einer Herz-Kurve */
+ const P=[[400,650],[150,470],[30,330],[30,210],[30,100],[115,30],[215,30],[290,30],[360,70],[400,140],[440,70],[510,30],[585,30],[685,30],[770,100],[770,210],[770,330],[650,470],[400,650]];
+ const sc=(p,s)=>[400+(p[0]-400)*s,340+(p[1]-340)*s],f=n=>n.toFixed(1);
+ const hp=s=>{const q=P.map(p=>sc(p,s));let d='M'+f(q[0][0])+' '+f(q[0][1]);for(let k=0;k<6;k++)d+='C'+[1,2,3].map(j=>f(q[3*k+j][0])+' '+f(q[3*k+j][1])).join(' ');return d+'Z'};
+ const at=(k,t,s)=>{const [a,b,c,d]=[0,1,2,3].map(j=>sc(P[3*k+j],s)),u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return[w[0]*a[0]+w[1]*b[0]+w[2]*c[0]+w[3]*d[0],w[0]*a[1]+w[1]*b[1]+w[2]*c[1]+w[3]*d[1]]};
+ const RS=.74,RING=hp(RS);
+ const pos={schule:at(1,.5,RS),rat:at(4,.5,RS),heim:at(0,.5,RS),park:at(5,.5,RS),turm:at(0,0,RS),herz:[400,412]};
+ const sz={schule:.6,rat:.6,heim:.6,park:.62,turm:.62,herz:.8};
+ const house=h=>{const p=pos[h],s=sz[h],y=p[1]+(h==='turm'?2:6);return '<ellipse cx="'+f(p[0])+'" cy="'+f(y+2)+'" rx="'+f(52*s)+'" ry="'+f(8*s)+'" fill="#3a2a4d" opacity=".16"/><g transform="translate('+f(p[0]-70*s)+' '+f(y-140*s)+') scale('+s+')">'+bld(h)+'</g>'};
+ const spoke=h=>'<path d="M400 420L'+f(pos[h][0])+' '+f(pos[h][1]+4)+'"/>';
+ const star=(x,y,r,d)=>'<g class="tw2" style="animation-delay:'+d+'s"><path d="M'+x+' '+(y-r)+'l'+(r*.3)+' '+(r*.7)+' '+(r*.7)+' '+(r*.3)+'-'+(r*.7)+' '+(r*.3)+'-'+(r*.3)+' '+(r*.7)+'-'+(r*.3)+'-'+(r*.7)+'-'+(r*.7)+'-'+(r*.3)+' '+(r*.7)+'-'+(r*.3)+'z" fill="#fff" opacity=".9"/></g>';
+ const flw=(x,y,c)=>'<g class="sway" style="transform-origin:'+x+'px '+y+'px"><path d="M'+x+' '+y+'v-9" stroke="#2a8f5f" stroke-width="2.4"/><circle cx="'+x+'" cy="'+(y-10)+'" r="4.6" fill="'+c+'" stroke="'+K+'" stroke-width="1.6"/></g>';
+ const T=(k,t,s,sz2,c)=>{const p=at(k,t,s);return tree(f(p[0]),f(p[1]),sz2,c)};
+ return '<section class="hero" aria-hidden="true"><svg class="vil" viewBox="0 -50 800 730" preserveAspectRatio="xMidYMid meet" focusable="false">'+
+ '<defs><linearGradient id="sk" gradientUnits="userSpaceOnUse" x1="0" y1="-50" x2="0" y2="680"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".6" stop-color="#d7f1ff"/><stop offset="1" stop-color="#ffe9f2"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect x="-700" y="-500" width="2200" height="1700" fill="url(#sk)"/>'+
+ '<circle cx="716" cy="-12" r="86" fill="url(#sg)"/><g class="rot" style="--d:40s;transform-origin:716px -12px">'+Array.from({length:12},(_,k)=>'<path d="M716 -12l'+(Math.cos(k*.5236)*40).toFixed(1)+' '+(Math.sin(k*.5236)*40).toFixed(1)+'" stroke="#ffd84d" stroke-width="7" stroke-linecap="round" transform="translate('+(Math.cos(k*.5236)*34).toFixed(1)+' '+(Math.sin(k*.5236)*34).toFixed(1)+')"/>').join('')+'</g>'+
+ '<circle cx="716" cy="-12" r="30" fill="#ffd84d" stroke="#f2a20f" stroke-width="4"/><circle cx="706" cy="-16" r="3.4" fill="'+K+'"/><circle cx="728" cy="-16" r="3.4" fill="'+K+'"/><path d="M704 -4q12 11 24 0" stroke="'+K+'" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="698" cy="-6" r="5" fill="#ff8fab" opacity=".6"/><circle cx="734" cy="-6" r="5" fill="#ff8fab" opacity=".6"/>'+
+ cloud(90,-30,1,70,5)+cloud(380,-50,.8,90,38)+cloud(150,330,.7,100,60)+cloud(700,520,.9,85,20)+cloud(60,600,.8,95,70)+
+ '<g class="bird" style="animation-delay:-9s"><path d="M0 0q8-9 16 0q8-9 16 0" stroke="'+K+'" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g class="bird" style="animation-delay:-30s;animation-duration:56s"><path d="M0 0q6-7 12 0q6-7 12 0" stroke="'+K+'" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'+
+ '<g class="bal"><path d="M0 0c-18-10-22-22-22-30 0-8 6-14 13-14 5 0 8 3 9 6 1-3 4-6 9-6 7 0 13 6 13 14 0 8-4 20-22 30z" transform="translate(0 4)" fill="#ff5c87" stroke="'+K+'" stroke-width="2.4"/><path d="M0 4v32" stroke="'+K+'" stroke-width="1.8"/></g>'+
+ '<g class="isl">'+
+ '<path d="'+hp(1)+'" transform="translate(0 20)" fill="#3a2a4d" opacity=".14"/>'+
+ '<path d="'+hp(1)+'" fill="#8fdcab" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="'+hp(1)+'" fill="none" stroke="'+K+'" stroke-width="3.4" stroke-linejoin="round"/>'+
+ '<path d="'+hp(.9)+'" fill="#a9e8bf" opacity=".75"/>'+
+ '<path d="'+RING+'" fill="none" stroke="'+K+'" stroke-width="40" stroke-linejoin="round" opacity=".5"/><path d="'+RING+'" fill="none" stroke="#e4dac3" stroke-width="34" stroke-linejoin="round"/><path d="'+RING+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" opacity=".8"/>'+
+ '<g fill="none" stroke-linecap="round"><g stroke="'+K+'" stroke-width="22" opacity=".5">'+['schule','rat','heim','park','turm'].map(spoke).join('')+'</g><g stroke="#e4dac3" stroke-width="17">'+['schule','rat','heim','park','turm'].map(spoke).join('')+'</g></g>'+
+ '<ellipse cx="400" cy="418" rx="132" ry="36" fill="#d2c6aa" stroke="'+K+'" stroke-width="3"/><ellipse cx="400" cy="414" rx="116" ry="28" fill="#efe6cf"/>'+
+ /* Dekoration im Inneren und am Rand */
+ tree(300,318,1.05)+tree(500,318,1.05,'#4fcf8a')+tree(318,500,.9,'#4fcf8a')+tree(482,500,.9)+tree(400,255,.8,'#f6a6c4')+
+ T(1,.15,.9,.8)+T(2,.3,.88,.85,'#4fcf8a')+T(4,.85,.9,.8)+T(3,.7,.88,.85,'#4fcf8a')+T(0,.85,.92,.8)+T(5,.15,.92,.8,'#4fcf8a')+
+ [[250,420,'#ff6b8b'],[262,432,'#ffd84d'],[550,420,'#b388ff'],[538,432,'#ff6b8b'],[350,560,'#ffd84d'],[450,560,'#ff6b8b'],[340,232,'#ff6b8b'],[462,232,'#ffd84d']].map(a=>flw(a[0],a[1],a[2])).join('')+
+ ['schule','rat','heim','park','herz','turm'].map(house).join('')+
+ kid('#ff6b8b','#6b3a1f','#f6c9a0',90,0,0)+kid('#5aa9ff','#2a1a12','#e6ad84',110,40,25,1)+kid('#4cc9a0','#e8a23a','#f6c9a0',100,70,50)+kid('#ffb703','#1f1f1f','#b9774e',120,20,75,1)+
+ '<g class="wp" style="offset-path:path(\''+RING+'\');offset-distance:12%;animation-duration:150s;animation-delay:-18s">'+igel('').replace('class="ig ','width="58" height="54" x="-29" y="-50" class="ig ')+'</g>'+
+ hrt(pos.heim[0]+22,pos.heim[1]-72,0,'#ff5c87')+hrt(pos.heim[0]+22,pos.heim[1]-72,2.4,'#ffb703')+hrt(400,300,1,'#ff8fc0')+hrt(pos.turm[0],pos.turm[1]-95,3,'#b388ff')+hrt(pos.schule[0],pos.schule[1]-80,4,'#ff7a59')+hrt(pos.park[0],pos.park[1]-95,1.6,'#ff6b8b')+hrt(pos.rat[0],pos.rat[1]-85,3.4,'#3d7bff')+
+ '</g></svg></section>'}
+/* ---------- Kopf ---------- */
+function topbar(title,back){
+ return '<header id="tbar"><div class="tl">'+(back?'<button class="ghost" id="tb">← '+esc(back[0])+'</button>':'<a class="ghost" href="index.html">← Startseite</a>')+'</div><h1><svg class="tg beat" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 84C14 56 4 38 4 24 4 11 14 3 26 3c10 0 19 6 24 15C55 9 64 3 74 3c12 0 22 8 22 21 0 14-10 32-46 60z" fill="#ff5c87"/></svg>'+title+'</h1><div class="tr"><span class="who">'+esc(CUR)+'</span></div></header>'}
+function bindTop(back){const b=$('#tb');if(b&&back)b.onclick=back[1]}
+/* ---------- Anmeldung ---------- */
+function loginDlg(){
+ setMain('<main class="hubm">'+hero()+'</main>');
+ const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','lgh');
+ const names=Object.keys(DB.u).filter(n=>n&&!nameErr(n));
+ ov.innerHTML='<div class="dlg ce"><span class="fig2" aria-hidden="true">'+igel('')+'</span><h2 id="lgh">Willkommen in Herzdorf!</h2><p>Denke dir einen <b>Geheimnamen</b> aus, zum Beispiel „Sternenfuchs“.</p><p><b>Schreibe nicht deinen echten Namen!</b></p>'+
+  '<input type="text" id="lgi" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Dein Geheimname"><p id="lge" role="alert" class="err"></p>'+
+  '<div class="ctr2"><button class="big" id="lgb">Los geht’s</button></div>'+
+  (names.length?'<p>Schon dabei? Tippe auf deinen Namen:</p><div class="ctr2">'+names.map(n=>'<button class="chipb" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>':'')+
+  '<p class="sm2"><a href="index.html">Zur Startseite</a></p></div>';
+ document.body.appendChild(ov);
+ const go=n=>{try{localStorage.setItem('kastner-user',n)}catch(e){}CUR=n;const k=Object.keys(DB.u).find(x=>x.toLowerCase()===CUR.toLowerCase());if(k)CUR=k;UD();save();ov.remove();start()};
+ const ok=()=>{const v=nrm($('#lgi',ov).value),e=nameErr(v);$('#lge',ov).textContent=v?e:'Bitte schreibe deinen Geheimnamen.';if(v&&!e)go(v)};
+ $('#lgb',ov).onclick=ok;$('#lgi',ov).addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+ $$('[data-n]',ov).forEach(b=>b.onclick=()=>go(b.dataset.n));$('#lgi',ov).focus()}
+/* ---------- Das Dorf (Startseite) ---------- */
+const hStat=h=>{const L=STN.filter(s=>s.h===h);const d=L.filter(s=>sOf(s.id)>0).length;return{d,n:L.length,all:d===L.length}};
+const heartsH=h=>'<div class="hrts" aria-hidden="true">'+STN.filter(s=>s.h===h).map(s=>'<i class="'+(sOf(s.id)>0?'on':'')+'">♥</i>').join('')+'</div>';
+function missions(){
+ const U=UD(),L=U.ms.filter(m=>!m.done);
+ if(!L.length)return '';
+ return '<section class="mis" aria-label="Deine Herz-Missionen"><h3>♥ Deine Herz-Missionen</h3><ul>'+L.map((m,k)=>'<li><span>'+esc(m.x)+'</span><button class="chk" data-m="'+U.ms.indexOf(m)+'">Geschafft ✔</button></li>').join('')+'</ul></section>'}
+function hub(){
+ const tot=STN.filter(s=>sOf(s.id)>0).length,U=UD();
+ const wtxt='Hallo '+CUR+'! Ich bin Igel Hugo. Willkommen in Herzdorf. Hier lernst du, wie wir gut miteinander umgehen. Besuche die sechs Häuser. Du darfst nachdenken, ausprobieren und mit anderen reden.';
+ setMain(topbar('Herzdorf · Klasse '+KL)+'<main class="hubm">'+hero()+
+  '<section class="wel"><span class="fig" aria-hidden="true">'+igel('')+'</span><div><h2>Hallo '+esc(CUR)+'!</h2><p>Ich bin Igel Hugo und zeige dir Herzdorf. Hier lernst du, wie wir gut miteinander umgehen. Besuche die sechs Häuser. Du darfst nachdenken, ausprobieren und reden. '+spk(wtxt)+'</p></div></section>'+
+  missions()+
+  '<section class="houses" aria-label="Die sechs Häuser">'+HOUSES.map(h=>{const s=hStat(h.id);return '<button class="house" data-h="'+h.id+'" style="--hc:'+h.col+';--hs:'+h.soft+'"><span class="bd">'+bsvg(h.id)+'</span><span class="hn">'+esc(h.n)+'</span><span class="hsub">'+esc(h.sub)+'</span>'+heartsH(h.id)+'<span class="hp">'+(s.all?'♥ Alles besucht':s.d+' von '+s.n+' Herzen gesammelt')+'</span></button>'}).join('')+'</section>'+
+  '<p class="foot">'+(tot?'Du hast schon '+tot+' von '+STN.length+' Herzen gesammelt. ':'')+(U.mc?'Missionen geschafft: '+U.mc+'. ':'')+'Deine Herzen bleiben nur auf diesem iPad.</p></main>');
+ bindTop();bindSay(app);
+ $$('.house').forEach(b=>b.onclick=()=>house(b.dataset.h));
+ $$('.chk').forEach(b=>b.onclick=()=>{const r=b.getBoundingClientRect();const u=UD();const m=u.ms[+b.dataset.m];if(!m)return;m.done=1;u.mc++;save();burst(r.left+r.width/2,r.top+r.height/2,16,130);sfx.star();setTimeout(hub,700)});
+ const f=$('.house');f&&f.focus({preventScroll:true})}
+function house(h){
+ const H=HBY[h],L=STN.filter(s=>s.h===h),s=hStat(h);
+ setMain(topbar(esc(H.n),['Dorf',hub])+'<main class="wrap" style="--hc:'+H.col+';--hs:'+H.soft+'"><section class="hh"><span class="bd bdl">'+bsvg(h)+'</span><div><h2>'+esc(H.n)+'</h2><p>'+esc(H.sub)+'. '+(s.all?'♥ Du hast alle Herzen gesammelt!':'Sammle in jeder Station ein Herz.')+'</p>'+heartsH(h)+'</div></section><div class="sgrid">'+
+  L.map((x,k)=>'<button class="scard" style="--i:'+k+'" data-s="'+x.id+'"><span class="si" aria-hidden="true"><span>'+x.ic+'</span></span><span class="stt">'+esc(x.n)+'</span><span class="sst" aria-label="'+(sOf(x.id)?'Herz gesammelt':'Noch kein Herz')+'"><i class="'+(sOf(x.id)?'on':'')+'">♥</i></span><span class="ssub">'+esc(x.sub)+'</span></button>').join('')+'</div></main>');
+ bindTop(['Dorf',hub]);
+ $$('.scard').forEach(b=>b.onclick=()=>intro(b.dataset.s));
+ const f=$('.scard');f&&f.focus({preventScroll:true})}
+function intro(id){
+ const s=STBY[id],H=HBY[s.h];
+ setMain(topbar(esc(s.n),[H.n,()=>house(s.h)])+'<main class="wrap narrow" style="--hc:'+H.col+';--hs:'+H.soft+'"><section class="infocard"><div class="infoh"><span class="si" aria-hidden="true">'+s.ic+'</span><h2>'+esc(s.n)+'</h2>'+spk(s.n+'. '+s.merk.join('. ')+(s.hint?'. '+s.hint:''))+'</div>'+
+  '<h3>Worum geht es?</h3><ul class="merk">'+s.merk.map(m=>'<li>'+m+'</li>').join('')+'</ul>'+(s.hint?'<p class="hint"><span aria-hidden="true">💬</span> '+esc(s.hint)+'</p>':'')+
+  '<div class="btnrow"><button class="big" id="go">Los geht’s ▶</button><button class="big alt" id="bk">Zurück</button></div></section></main>');
+ bindTop([H.n,()=>house(s.h)]);bindSay(app);
+ const go2=()=>{setMain('<main class="wrap narrow" style="--hc:'+H.col+';--hs:'+H.soft+'"></main>');runStation(id,$('main'),()=>house(s.h),go2)};
+ $('#go').onclick=go2;
+ $('#bk').onclick=()=>house(s.h);$('#go').focus({preventScroll:true})}
+(function(){const f=document.createElement('div');f.className='bgfx';f.setAttribute('aria-hidden','true');
+ f.innerHTML=Array.from({length:9},(_,k)=>'<i style="left:'+(5+k*11)+'%;animation-delay:-'+(k*3.1)+'s;animation-duration:'+(22+k%4*5)+'s;color:'+HC[k%HC.length]+'">♥</i>').join('');document.body.appendChild(f)})();
+function start(){CUR=ksU();if(!CUR||nameErr(CUR)){loginDlg();return}const k=Object.keys(DB.u).find(x=>x.toLowerCase()===CUR.toLowerCase());if(k)CUR=k;UD();save();hub()}
+start();
+
+</script>
+</body></html>
